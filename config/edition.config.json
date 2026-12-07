@@ -51,6 +51,12 @@
         "name": "Niihau",
         "hub": null,
         "coverage_rule": "Only publicly available, independently verifiable reporting"
+      },
+      {
+        "id": "kahoolawe",
+        "name": "Kahoolawe",
+        "hub": null,
+        "coverage_rule": "Only authorized, publicly verifiable reporting; respect access restrictions"
       }
     ]
   },
