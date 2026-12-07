@@ -1,19 +1,34 @@
 # 808.news
 
-Independent Hawaii regional news edition covering Oahu, Maui, Hawaii Island, Kauai, Molokai, Lanai, Niihau, and Kahoolawe.
+**Independent Hawaii regional news edition.**
 
-This repository is the standalone home for the 808.news edition. It is intentionally separate from the 423.news production repository and must use its own Cloudflare deployment, secrets, and Supabase project.
+808.news covers all eight Hawaiian island areas in one publication:
 
-## Project status
+- Oahu
+- Maui
+- Hawaii Island
+- Kauai
+- Molokai
+- Lanai
+- Niihau
+- Kahoolawe
 
-The initial migration source is being transferred from the 808 edition workspace. The site is not considered production-ready until the full application, bilingual editorial workflow, isolated backend, domain routing, and live health checks have been validated.
+English and Spanish editions are part of the initial build.
 
-## Structure
+## Repository layout
 
-- `application/` — public website and static application assets
-- `docs/` — migration, parity, and deployment notes
-- `.github/workflows/` — 808-only CI and deployment automation (to be added after isolation checks)
+- `application/` — public website, editorial interface, island pages, Spanish pages, and static assets
+- `config/` — 808 edition configuration
+- `docs/` — migration scope, parity inventory, deployment checklist, and status
+- `scripts/` — repository validation tools
+- `.github/workflows/` — 808-only validation automation
 
-## Deployment safety
+## Current status
 
-Never deploy this repository using 423.news credentials, secrets, database, or production routes.
+The standalone repository has been created and the initial application foundation has been imported. The sitemap contains 34 canonical 808.news URLs, and every sitemap route currently maps to a file in `application/`.
+
+This is **not yet a production launch**. Remaining work includes completing the full asset and runtime transfer, auditing all copied Tennessee/423 references, verifying bilingual publishing, provisioning independent 808 Cloudflare and Supabase resources, and testing the live domain.
+
+## Isolation requirement
+
+This repository must use its own GitHub Actions secrets, Cloudflare Worker and zone, and Supabase project. Never deploy this code with 423.news production credentials, databases, or routes.
