@@ -1,0 +1,15 @@
+{
+  "generated_at": null,
+  "generator": "808.news/independent-editorial-feed",
+  "publication": {
+    "name": "808.news",
+    "role": "independent Hawaii newsroom",
+    "byline": "808.news Editorial Team"
+  },
+  "claudia": {
+    "status": "not-connected",
+    "on_air": false,
+    "line": "Claudia's Hawaii newsroom feed will appear after the independent 808 services are configured."
+  },
+  "reports": []
+}
