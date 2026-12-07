@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Canonical feature and homepage URLs are submitted to IndexNow by the repository workflow. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://808.news/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/"/>
+    <changefreq>always</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://808.news/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/"/>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://808.news/news</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/news"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/noticias"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/news"/>
+    <changefreq>hourly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://808.news/live-wire</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/live-wire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/claudia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/live-wire"/>
+    <changefreq>always</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://808.news/whats-happening-now</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://808.news/traffic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/traffic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/trafico"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/traffic"/>
+    <changefreq>hourly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://808.news/checkpoints</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.90</priority>
+  </url>
+<url>
+    <loc>https://808.news/community</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/community"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/comunidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/community"/>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://808.news/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/events"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/eventos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/events"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/noticias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/noticias"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/news"/>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/trafico</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/trafico"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/traffic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/traffic"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/deportes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/deportes"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/comunidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/comunidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/community"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/community"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/eventos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/eventos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/events"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/events"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/reportes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/reportes"/>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/claudia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/claudia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/live-wire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/live-wire"/>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://808.news/outdoors</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/outdoors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/outdoors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/outdoors"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/outdoors</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/outdoors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/outdoors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/outdoors"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  
+  
+  <url>
+    <loc>https://808.news/arcade/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://808.news/arcade/games/chess</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://808.news/arcade/games/chess-masterclass</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://808.news/perks</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/perks"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/perks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/perks"/>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://808.news/es/perks</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://808.news/perks"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://808.news/es/perks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://808.news/perks"/>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://808.news/utility-watch</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- DYNAMIC-STORIES:START -->
+  <!-- DYNAMIC-STORIES:END -->
+  <url>
+    <loc>https://808.news/areas.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://808.news/oahu.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/maui.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/hawaii-island.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/kauai.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/molokai.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/lanai.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/niihau.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://808.news/kahoolawe.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+</urlset>
