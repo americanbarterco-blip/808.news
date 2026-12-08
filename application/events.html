@@ -13,26 +13,87 @@
 #map{height:320px;border-radius:14px;border:1px solid var(--line,#24384a);margin-bottom:12px}</style>
 <script src="translate.js" defer></script></head><body>
 <header><div class="wrap"><div class="bar"><a href="index.html" class="logo" aria-label="808.news home"><span class="wm"><span><b>808</b>.news</span></span></a></div><nav id="nav"><a href="index.html#/home">Home</a><a href="index.html#/alerts">🚨 Alerts</a><a href="index.html#/news">News</a><a href="live-wire.html">Claudia Green</a><a href="index.html#/forecast">Forecast</a><a href="/events">808 Events</a><a href="hotspots.html">Hot Spots</a><a href="checkpoints.html">Checkpoints</a><a href="index.html#/sports">Local Sports</a><a href="index.html#/scores">Scores &amp; Live</a><a href="index.html#/outdoors">Outdoors</a><a href="index.html#/classifieds">Classifieds</a><a href="index.html#/yardsales">Yard Sales</a><a href="index.html#/perks">🎁 Perks</a><a href="index.html#/community">citizen808report</a><a href="index.html#/government">Government</a></nav></div></header>
-<main><div class="wrap"><h1>Local Events Across the Hawaiian Islands</h1><p>Find community gatherings, school activities, festivals, outdoor events, public meetings and local happenings across Hawaii. Event listings include dates, locations and organizer information when supplied. Check details with the organizer before traveling, as schedules can change.</p><p><strong>Browse local areas:</strong> <a href="/cleveland-news">Hilo</a> · <a href="/bradley-county-news">Maui County</a> · <a href="/polk-county-news">Kauai</a> · <a href="/areas">808 coverage map</a>. Looking for news instead? Visit <a href="/news">808.news local news</a>.</p><div class="chips" id="chips"></div><div id="list"><p class="muted">Loading…</p></div></div></main>
+<main><div class="wrap"><h1>Local Events Across the Hawaiian Islands</h1><p>Find community gatherings, school activities, festivals, outdoor events, public meetings and local happenings across Hawaii. Event listings include dates, locations and organizer information when supplied. Check details with the organizer before traveling, as schedules can change.</p><p><strong>Browse local areas:</strong> <a href="/cleveland-news">Hawaii Island</a> · <a href="/maui.html">Maui</a> · <a href="/kauai.html">Kauai</a> · <a href="/areas">808 coverage map</a>. Looking for news instead? Visit <a href="/news">808.news local news</a>.</p><section class="panel" style="background:var(--panel,#0f1d2c);border:1px solid var(--line,#24384a);border-radius:14px;padding:16px;margin:18px 0">
+<h2 style="margin-top:0">Submit a community event</h2>
+<p class="muted">Sign in to send an event listing. Submissions are reviewed before they appear publicly.</p>
+<p id="eventAuthNotice"><a href="index.html" style="color:var(--accent,#ff5a0a);font-weight:700">Sign in or create a free 808.news account</a>, then return here.</p>
+<form id="eventForm" hidden>
+<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<label>Event title<input name="title" required maxlength="160" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+<label>Island<select name="area" required style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"><option>Oahu</option><option>Maui</option><option>Hawaii Island</option><option>Kauai</option><option>Molokai</option><option>Lanai</option><option>Niihau</option><option>Kahoolawe</option></select></label>
+<label>Town / city<input name="city" maxlength="100" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+<label>Venue / location<input name="location" maxlength="180" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+<label>Starts<input name="starts_at" type="datetime-local" required style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+<label>Ends (optional)<input name="ends_at" type="datetime-local" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+<label>Event / organizer link<input name="link_url" type="url" placeholder="https://" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></label>
+</div>
+<label style="display:block;margin-top:10px">Description<textarea name="description" rows="3" maxlength="3000" style="display:block;width:100%;padding:10px;border-radius:8px;background:#07111d;color:#fff;border:1px solid #294158"></textarea></label>
+<button class="submit-btn" type="submit" style="margin-top:12px">Submit for review</button>
+<p id="eventFormMsg" role="status" class="muted"></p>
+</form>
+</section>
+<div class="chips" id="chips"></div><div id="list"><p class="muted">Loading island events…</p></div></div></main>
 <footer><div class="wrap">© 808.news — Local reporting, local sports, and community voices.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="edition-config.js"></script>
 <script>
-var SUPA_URL='', SUPA_KEY=''; /* same project URL and public (anon) key your site already uses */
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function https(u){return /^https:\/\//i.test(u||'')?u:''}
-function get(path){if(/PASTE_/.test(SUPA_URL+SUPA_KEY))return Promise.reject(new Error('setup'));
-  return fetch(SUPA_URL+'/rest/v1/'+path,{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
-function chips(el,names,cur,cb){el.innerHTML=names.map(function(n){return'<button type="button" data-n="'+esc(n)+'" aria-pressed="'+(n===cur)+'">'+esc(n)+'</button>'}).join('');
-  el.onclick=function(e){var b=e.target.closest('[data-n]');if(b)cb(b.getAttribute('data-n'))}}
-function card(img,title,meta,desc,link){return'<div class="ecard">'+(https(img)?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+'<div><h3>'+esc(title)+'</h3>'+meta+(desc?'<p>'+esc(desc)+'</p>':'')+
-  (https(link)?'<a class="go" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">More info</a>':'')+'</div></div>'}
-function fail(el,e){el.innerHTML='<p class="muted">'+(e&&e.message==='setup'?'This page needs the Supabase URL and key set at the top of the page.':'Could not load right now. Try again soon.')+'</p>'}
-var rows=[],city='All',list=document.getElementById('list');
-function paint(){var cities=['All'].concat(rows.map(function(r){return r.city}).filter(function(c,i,a){return c&&a.indexOf(c)===i}).sort());
-  chips(document.getElementById('chips'),cities,city,function(n){city=n;paint()});
-  var show=rows.filter(function(r){return city==='All'||r.city===city});
-  list.innerHTML=show.length?'<div class="cards">'+show.map(function(r){var d=new Date(r.starts_at).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-    return card(r.image_url,r.title,'<small>'+esc(d)+'</small><small>'+esc([r.location,r.city].filter(Boolean).join(' · '))+'</small>',r.description,r.link_url)}).join('')+'</div>':'<p class="muted">No upcoming events yet.</p>'}
-get('events?select=*&starts_at=gte.'+encodeURIComponent(new Date(Date.now()-12*36e5).toISOString())+'&order=starts_at.asc&limit=200').then(function(r){rows=r;paint()}).catch(function(e){fail(list,e)});
+(function(){
+  var cfg=window.EDITION_CONFIG||{}, list=document.getElementById('list'), chipsEl=document.getElementById('chips');
+  var form=document.getElementById('eventForm'), notice=document.getElementById('eventAuthNotice'), msg=document.getElementById('eventFormMsg');
+  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){list.innerHTML='<p class="muted">808 event services are not configured yet.</p>';return;}
+  var client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey), rows=[], area='All';
+  var areas=['All','Oahu','Maui','Hawaii Island','Kauai','Molokai','Lanai','Niihau','Kahoolawe'];
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function https(v){return /^https:\/\//i.test(v||'')?v:'';}
+  function date(v){return new Date(v).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+  function drawChips(){
+    chipsEl.innerHTML=areas.map(function(a){return '<button type="button" data-area="'+esc(a)+'" aria-pressed="'+(a===area)+'">'+esc(a)+'</button>';}).join('');
+  }
+  function render(){
+    drawChips();
+    var show=rows.filter(function(r){return area==='All'||r.area===area;});
+    list.innerHTML=show.length?'<div class="cards">'+show.map(function(r){
+      var where=[r.location,r.city,r.area].filter(Boolean).join(' · ');
+      var link=https(r.link_url);
+      return '<article class="ecard"><div><small>'+esc(date(r.starts_at))+'</small><h3>'+esc(r.title)+'</h3><small>'+esc(where)+'</small>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+(link?'<a class="go" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+'</div></article>';
+    }).join('')+'</div>':'<p class="muted">No upcoming published events for this island yet. Submit one above to help build the community calendar.</p>';
+  }
+  function load(){
+    list.innerHTML='<p class="muted">Loading island events…</p>';
+    client.from('808_news_events').select('id,title,description,area,city,location,starts_at,ends_at,link_url,organizer')
+      .eq('status','published').gte('starts_at',new Date(Date.now()-12*3600e3).toISOString())
+      .order('starts_at',{ascending:true}).limit(200)
+      .then(function(r){if(r.error)throw r.error;rows=r.data||[];render();})
+      .catch(function(e){list.innerHTML='<p class="muted">Events could not load: '+esc(e.message||'connection error')+'</p>';});
+  }
+  client.auth.getSession().then(function(r){
+    if(r.data&&r.data.session){form.hidden=false;notice.hidden=true;}
+    else{form.hidden=true;notice.hidden=false;}
+  });
+  client.auth.onAuthStateChange(function(_event,session){form.hidden=!session;notice.hidden=!!session;});
+  chipsEl.addEventListener('click',function(e){var b=e.target.closest('[data-area]');if(!b)return;area=b.getAttribute('data-area');render();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();msg.textContent='';
+    var fd=new FormData(form), start=new Date(fd.get('starts_at')), end=fd.get('ends_at')?new Date(fd.get('ends_at')):null, link=(fd.get('link_url')||'').toString().trim();
+    if(!Number.isFinite(start.getTime())){msg.textContent='Choose a valid start date and time.';return;}
+    if(end&&end<start){msg.textContent='The end time must be after the start time.';return;}
+    if(link&&!https(link)){msg.textContent='Event links must start with https://';return;}
+    var b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Submitting…';
+    client.from('808_news_events').insert({
+      title:(fd.get('title')||'').toString().trim(),area:fd.get('area'),
+      city:(fd.get('city')||'').toString().trim()||null,
+      location:(fd.get('location')||'').toString().trim()||null,
+      starts_at:start.toISOString(),ends_at:end?end.toISOString():null,
+      description:(fd.get('description')||'').toString().trim()||null,
+      link_url:link||null
+    }).then(function(r){
+      b.disabled=false;b.textContent='Submit for review';
+      if(r.error){msg.textContent=r.error.message||'Could not submit the event.';return;}
+      form.reset();msg.textContent='Thank you. Your event was submitted for editorial review.';
+    });
+  });
+  load();
+})();
 </script>
 <script src="ads.js"></script>
 </body></html>
