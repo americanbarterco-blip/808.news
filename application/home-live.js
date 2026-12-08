@@ -25,7 +25,8 @@
       { name: 'Hawaii Island · Kona', lat: 19.6390, lon: -155.9969 },
       { name: 'Kauai · Lihue', lat: 21.9811, lon: -159.3711 },
       { name: 'Molokai · Kaunakakai', lat: 21.0936, lon: -157.0281 },
-      { name: 'Lanai · Lanai City', lat: 20.8270, lon: -156.9234 }
+      { name: 'Lanai · Lanai City', lat: 20.8270, lon: -156.9234 },
+      { name: 'Kahoolawe · Hakioawa', lat: 20.55, lon: -156.62 }
     ],
 
     /* Commercials on the news feed: ad plays for adMinutes after every liveMinutes of live video.
@@ -349,7 +350,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
     var chips = root.querySelector('.hl-chips'), list = root.querySelector('.hl-list'), stamp = root.querySelector('.hl-stamp');
     if (!window.TomTom || !window.TomTom.incidents) {
       chips.innerHTML = '';
-      list.innerHTML = '<div class="hl-note">The traffic snapshot service is unavailable. Check the standalone <a href="/traffic.html" style="text-decoration:underline">808 Traffic Center</a> or <a href="https://smartway.tn.gov" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">TDOT SmartWay</a>.</div>';
+      list.innerHTML = '<div class="hl-note">The traffic snapshot service is unavailable. Check the standalone <a href="/traffic.html" style="text-decoration:underline">808 Traffic Center</a> or <a href="https://hidot.hawaii.gov/highways/traffic/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Hawaii DOT traffic resources</a>.</div>';
       return;
     }
     var names = ['All'].concat(CFG.hubs.map(function (h) { return h.name; }));
@@ -367,8 +368,8 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
     var html;
     if (!loaded) html = '<div class="hl-note">Loading traffic…</div>';
     else if (rows.length) html = rows.map(rowHtml).join('');
-    else if (failed < results.length) html = '<div class="hl-note">No incidents are listed in the current TomTom snapshot ' + (hubFilter === 'All' ? 'across the regional sample points' : 'within the sample area around ' + esc(hubFilter)) + '. This is not confirmation that roads are clear.</div>';
-    else html = '<div class="hl-note">No traffic readings could be loaded for this view. Check the standalone Traffic Center or TDOT SmartWay.</div>';
+    else if (failed < results.length) html = '<div class="hl-note">No incidents are listed in the current TomTom snapshot ' + (hubFilter === 'All' ? 'across the Hawaii island sample locations' : 'within the sample area around ' + esc(hubFilter)) + '. This is not confirmation that roads are clear.</div>';
+    else html = '<div class="hl-note">No traffic readings could be loaded for this view. Check the standalone Traffic Center or Hawaii DOT traffic resources.</div>';
     if (failed) { var why = ''; results.some(function (r) { if (!r.ok) { why = r.error; return true; } });
       html += '<div class="hl-note">' + (failed === results.length ? 'Live traffic could not be loaded. ' : failed + ' area' + (failed > 1 ? 's' : '') + ' could not be loaded. ') + esc(why) + '</div>'; }
     list.innerHTML = html;
