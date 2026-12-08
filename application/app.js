@@ -497,7 +497,7 @@
     if (!CLIP_MIME[ext]) return Promise.reject(new Error('Clip must be an MP3, M4A, WAV, OGG, AAC or WebM audio file.'));
     if (file.size > 15 * 1024 * 1024) return Promise.reject(new Error('Clip is larger than 15 MB. Trim it to the part that matters.'));
     var path = state.user.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 10) + '.' + ext;
-    return sb.storage.from('scanner-clips').upload(path, file, { contentType: CLIP_MIME[ext], upsert: false }).then(function (r) {
+    return sb.storage.from('808-scanner-clips').upload(path, file, { contentType: CLIP_MIME[ext], upsert: false }).then(function (r) {
       if (r.error) throw r.error;
       return path;
     });
@@ -773,7 +773,7 @@
     if (file.size > 5 * 1024 * 1024) return Promise.reject(new Error('Photo is larger than 5 MB.'));
     var rand = Math.random().toString(36).slice(2, 10);
     var path = state.user.id + '/' + Date.now() + '-' + rand + '.' + ext;
-    return sb.storage.from('news-media').upload(path, file, { contentType: file.type, upsert: false }).then(function (r) {
+    return sb.storage.from('808-news-media').upload(path, file, { contentType: file.type, upsert: false }).then(function (r) {
       if (r.error) throw r.error;
       return MEDIA_BASE + path;
     });
@@ -786,7 +786,7 @@
     if (file.size > 50 * 1024 * 1024) return Promise.reject(new Error('Video is larger than 50 MB. Record a shorter clip or trim it first.'));
     var rand = Math.random().toString(36).slice(2, 10);
     var path = state.user.id + '/' + Date.now() + '-' + rand + '.' + ext;
-    return sb.storage.from('news-video').upload(path, file, { contentType: file.type, upsert: false }).then(function (r) {
+    return sb.storage.from('808-news-video').upload(path, file, { contentType: file.type, upsert: false }).then(function (r) {
       if (r.error) throw r.error;
       return VIDEO_BASE + path;
     });
@@ -850,7 +850,7 @@
       return;
     }
     if (t.hasAttribute('data-tipclip')) {
-      sb.storage.from('scanner-clips').createSignedUrl(t.getAttribute('data-tipclip'), 300).then(function (r) {
+      sb.storage.from('808-scanner-clips').createSignedUrl(t.getAttribute('data-tipclip'), 300).then(function (r) {
         if (r.error || !r.data) { toast('Could not open the clip'); return; }
         var au = document.createElement('audio'); au.controls = true; au.autoplay = true; au.src = r.data.signedUrl; au.style.cssText = 'width:100%;margin-top:6px';
         t.replaceWith(au);
