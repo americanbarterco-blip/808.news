@@ -818,7 +818,7 @@
       var meta = state.user.user_metadata || {};
       var initialName = (meta.display_name || meta.name || 'Neighbor').toString().trim().slice(0, 60) || 'Neighbor';
       var promoOptIn = meta.promo === true || meta.promo === 'true';
-      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: initialName, promo_optin: promoOptIn }, { onConflict: 'id', ignoreDuplicates: true })
+      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: initialName, promo_optin: promoOptIn, promo_optin_at: promoOptIn ? new Date().toISOString() : null }, { onConflict: 'id', ignoreDuplicates: true })
         .then(function (created) {
           if (created.error) throw created.error;
           return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle();
