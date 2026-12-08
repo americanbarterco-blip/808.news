@@ -1733,7 +1733,7 @@
         email: (d.get('email') || '').toString().trim(), phone: (d.get('phone') || '').toString().trim() || null,
         website: (d.get('website') || '').toString().trim() || null, area: d.get('area'),
         city: (d.get('city') || '').toString().trim() || null, address: (d.get('address') || '').toString().trim() || null,
-        category: d.get('category'), description: (d.get('description') || '').toString().trim() || null, status: 'pending'
+        category: d.get('category') , description: (d.get('description') || '').toString().trim() || null
       }).then(function (r) {
         b.disabled = false; b.textContent = 'Submit business registration';
         if (r.error) { er.textContent = r.error.message; return; }
