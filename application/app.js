@@ -796,8 +796,15 @@
   function loadProfile() {
     if (!state.user) { state.profile = null; state.authReady = true; return Promise.resolve(); }
     return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle().then(function (r) {
-      state.profile = r.data || null; state.authReady = true;
-    }, function () { state.authReady = true; });
+      if (r.error) throw r.error;
+      if (r.data) { state.profile = r.data; state.authReady = true; return; }
+      /* Existing Supabase users get a separate 808 profile on their first 808 sign-in. */
+      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: 'Neighbor', role: 'member' }, { onConflict: 'id', ignoreDuplicates: true })
+        .then(function (created) {
+          if (created.error) throw created.error;
+          return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle();
+        }).then(function (profile) { state.profile = profile.data || null; state.authReady = true; });
+    }).catch(function () { state.profile = null; state.authReady = true; });
   }
   function paintAccount() {
     var b = $('#acctBtn'), bb = $('#bAcct');
