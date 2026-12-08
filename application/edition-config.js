@@ -5,7 +5,7 @@ window.EDITION_CONFIG = Object.freeze({
   siteOrigin: "https://808.news",
   localeStorageKey: "808lang",
   supabaseUrl: "https://kdiwehqtezlhecxsoysj.supabase.co",
-  supabaseAnonKey: "sb_publishable_EebBmZ2A0sCK_P8gFdVrKQ_DTw0YvU0",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkaXdlaHF0ZXpsaGVjeHNveXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NDQzOTEsImV4cCI6MjEwNjIyMDM5MX0.upw9MEq05Gs3czsmnknR1d37I2n3a681XzTJU-MGWwE",
   mediaBucket: "808-news-media",
   videoBucket: "808-news-video",
   scannerBucket: "808-scanner-clips",
