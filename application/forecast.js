@@ -290,7 +290,7 @@
           var up = new window.tus.Upload(file, {
             endpoint: SB_URL + '/storage/v1/upload/resumable', retryDelays: [0, 2000, 5000, 10000, 20000], chunkSize: 6 * 1024 * 1024,
             headers: { authorization: 'Bearer ' + tok, 'x-upsert': 'false' }, uploadDataDuringCreation: true, removeFingerprintOnSuccess: true,
-            metadata: { bucketName: 'news-forecast', objectName: objectName, contentType: mime(file), cacheControl: '3600' },
+            metadata: { bucketName: '808-news-forecast', objectName: objectName, contentType: mime(file), cacheControl: '3600' },
             onError: function (e) { reject(e); }, onProgress: function (a, b) { onPct(a / b); }, onSuccess: function () { resolve(); }
           });
           up.findPreviousUploads().then(function (prev) { if (prev.length) up.resumeFromPreviousUpload(prev[0]); up.start(); });
@@ -327,7 +327,7 @@
           else if (confirm('Delete "' + v.title + '"? This cannot be undone.')) {
             var after = function () { N.sb.from('news_forecast_videos').delete().eq('id', id).then(function () { manage(); refreshPublic(); }); };
             var m = v.provider === 'file' && v.ref.split('/news-forecast/')[1];
-            if (m) N.sb.storage.from('news-forecast').remove([decodeURIComponent(m)]).then(after, after); else after();
+            if (m) N.sb.storage.from('808-news-forecast').remove([decodeURIComponent(m)]).then(after, after); else after();
           }
         };
       });
