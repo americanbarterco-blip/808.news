@@ -68,8 +68,19 @@
       };
       if (prop === 'rpc') return function (fn, args) {
         var isolated = ['perk_balance','perk_claim','perk_daily_checkin','perk_use','perk_promo_emails','perk_issue_redemption_token','perk_merchant_redeem'];
-        if (isolated.indexOf(fn) >= 0) return target.rpc('808_' + fn, args);
+        if (isolated.indexOf(fn) >= 0) return target.rpc('edition808_' + fn, args);
         return Promise.resolve({ data: null, error: new Error('This 808 feature is not connected yet.') });
+      };
+      if (prop === 'channel') return function () {
+        var channel = target.channel.apply(target, arguments);
+        var originalOn = channel.on;
+        channel.on = function (type, filter, callback) {
+          if (type === 'postgres_changes' && filter && typeof filter.table === 'string' && /^news_/.test(filter.table)) {
+            filter = Object.assign({}, filter, { table: '808_' + filter.table });
+          }
+          return originalOn.call(this, type, filter, callback);
+        };
+        return channel;
       };
       var value = Reflect.get(target, prop, target);
       return typeof value === 'function' ? value.bind(target) : value;
@@ -1100,9 +1111,9 @@
   /* ---------- header weather (Open-Meteo, no key) ---------- */
   function weather() {
     var el = $('#wx'); if (!el) return;
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=36.3134&longitude=-82.3535&current=temperature_2m&temperature_unit=fahrenheit')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=21.3069&longitude=-157.8583&current=temperature_2m&temperature_unit=fahrenheit')
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.current && typeof j.current.temperature_2m === 'number') el.textContent = '☀️ ' + Math.round(j.current.temperature_2m) + '°F Tri-Cities'; })
+      .then(function (j) { if (j && j.current && typeof j.current.temperature_2m === 'number') el.textContent = '☀️ ' + Math.round(j.current.temperature_2m) + '°F Honolulu'; })
       .catch(function () {});
   }
 
@@ -1233,7 +1244,7 @@
   });
 
   /* ---------- Alerts, Yard Sales, Local Deals ---------- */
-  var HUB_AREAS = ['Oahu', 'Maui', 'Hawaii Island', 'Kauai', 'Molokai', 'Lanai', 'Other Hawaii'];
+  var HUB_AREAS = ['Oahu', 'Maui', 'Hawaii Island', 'Kauai', 'Molokai', 'Lanai', 'Niihau', 'Kahoolawe'];
   var ALERT_KINDS = { school: ['🏫', 'School'], outage: ['⚡', 'Outage'], road: ['🚧', 'Road'], weather: ['⛈️', 'Weather'], safety: ['🛡️', 'Safety'], other: ['📣', 'Notice'] };
   var ALERT_COLOR = { urgent: '#e8392f', warning: '#f5a524', info: '#3b82f6' };
   function hubStyle() {
@@ -1389,7 +1400,7 @@
     if (sub === 'merchant') return perkMerchantView();
     if (sub === 'wallet') {
       if (!uid) return Promise.resolve(empty('My Perks', 'Sign up free to claim perks and keep them here.', '<button class="btn" data-auth="signup">Sign up free</button>'));
-      return sb.from('news_perk_claims').select('id,code,status,claimed_at,news_perks(advertiser,title,terms,ends_on,merchant_id)').eq('user_id', uid).order('claimed_at', { ascending: false }).limit(100).then(function (r) {
+      return sb.from('news_perk_claims').select('id,code,status,claimed_at,news_perks:808_news_perks!808_claims_perk_fk(advertiser,title,terms,ends_on,merchant_id)').eq('user_id', uid).order('claimed_at', { ascending: false }).limit(100).then(function (r) {
         if (r.error) throw hubErr(r.error);
         var rows = r.data || [];
         return '<a class="muted" href="#/perks">← All perks</a><div class="hb-head" style="--hc:#c026d3;margin-top:10px"><div><h1>My Perks</h1><span class="s">Your claimed coupons</span></div></div>' +
