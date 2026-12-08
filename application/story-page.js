@@ -5,7 +5,7 @@
   var ROOT = EDITION.siteOrigin || 'https://808.news';
   var SB_URL = EDITION.supabaseUrl || '';
   var SB_KEY = EDITION.supabaseAnonKey || '';
-  var MEDIA_BASE = SB_URL ? SB_URL + '/storage/v1/object/public/news-media/' : '';
+  var MEDIA_BASE = SB_URL ? SB_URL + '/storage/v1/object/public/808-news-media/' : '';
   var isSpanish = location.pathname.indexOf('/es/') === 0;
   var locale = isSpanish ? 'es-US' : 'en-US';
   var slug = new URLSearchParams(location.search).get('slug') || '';
