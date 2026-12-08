@@ -526,7 +526,7 @@
       '<p class="muted" style="margin-top:0">Share something you saw or heard. It goes privately to Claudia and the editors. ' +
       'It is never posted or played on the site. If it checks out, Claudia writes her own short account in her own words, marked unconfirmed.</p>' +
       '<form id="tipForm">' +
-      '<label for="ta">Where (area or block, no street numbers)</label><input id="ta" name="area" maxlength="120" required placeholder="e.g. east side near the mall, Kingsport">' +
+      '<label for="ta">Where (area or block, no street numbers)</label><input id="ta" name="area" maxlength="120" required placeholder="e.g. east side near the mall, Kailua">' +
       '<label for="tw">When it happened</label><input id="tw" name="heard_at" maxlength="80" placeholder="e.g. today around 6:15 PM">' +
       '<label for="tn">What you saw or heard</label><textarea id="tn" name="note" rows="5" maxlength="2000" minlength="5" required placeholder="Units, what was happening, what changed. No names, ages or plates."></textarea>' +
       '<label for="tu">Link (optional)</label><input id="tu" name="source_url" type="url" maxlength="300" placeholder="https://…">' +
