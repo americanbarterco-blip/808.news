@@ -6,8 +6,8 @@
   var SB_URL = EDITION.supabaseUrl || '';
   /* Public anon key — safe in the browser. Row Level Security protects the data. */
   var SB_KEY = EDITION.supabaseAnonKey || '';
-  var MEDIA_BASE = SB_URL + '/storage/v1/object/public/news-media/';
-  var VIDEO_BASE = SB_URL + '/storage/v1/object/public/news-video/';
+  var MEDIA_BASE = SB_URL + '/storage/v1/object/public/808-news-media/';
+  var VIDEO_BASE = SB_URL + '/storage/v1/object/public/808-news-video/';
 
   var SECTIONS = {
     news:        { label: 'News',        emoji: '📰', blurb: 'Local reporting from across the region.' },
@@ -59,7 +59,17 @@
     document.getElementById('app').innerHTML = '<div class="err">Could not load the data library. Check your connection and refresh.</div>';
     return;
   }
-  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var sbClient = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  /* Every news_* table is routed to its 808_ counterpart so 808 never reads or writes 423 rows. */
+  var sb = new Proxy(sbClient, {
+    get: function (target, prop) {
+      if (prop === 'from') return function (table) {
+        return target.from(/^news_/.test(table) ? '808_' + table : table);
+      };
+      var value = Reflect.get(target, prop, target);
+      return typeof value === 'function' ? value.bind(target) : value;
+    }
+  });
 
   var state = { user: null, profile: null, route: null, token: 0 };
 
