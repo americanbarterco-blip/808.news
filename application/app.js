@@ -814,8 +814,11 @@
     return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       if (r.data) { state.profile = r.data; state.authReady = true; return; }
-      /* Existing Supabase users get a separate 808 profile on their first 808 sign-in. */
-      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: 'Neighbor' }, { onConflict: 'id', ignoreDuplicates: true })
+      /* Create an 808 profile only when this account first uses the 808 edition. */
+      var meta = state.user.user_metadata || {};
+      var initialName = (meta.display_name || meta.name || 'Neighbor').toString().trim().slice(0, 60) || 'Neighbor';
+      var promoOptIn = meta.promo === true || meta.promo === 'true';
+      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: initialName, promo_optin: promoOptIn }, { onConflict: 'id', ignoreDuplicates: true })
         .then(function (created) {
           if (created.error) throw created.error;
           return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle();
