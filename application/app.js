@@ -66,6 +66,11 @@
       if (prop === 'from') return function (table) {
         return target.from(/^news_/.test(table) ? '808_' + table : table);
       };
+      if (prop === 'rpc') return function (fn, args) {
+        var isolated = ['perk_balance','perk_claim','perk_daily_checkin','perk_use','perk_promo_emails','perk_issue_redemption_token','perk_merchant_redeem'];
+        if (isolated.indexOf(fn) >= 0) return target.rpc('808_' + fn, args);
+        return Promise.resolve({ data: null, error: new Error('This 808 feature is not connected yet.') });
+      };
       var value = Reflect.get(target, prop, target);
       return typeof value === 'function' ? value.bind(target) : value;
     }
@@ -799,7 +804,7 @@
       if (r.error) throw r.error;
       if (r.data) { state.profile = r.data; state.authReady = true; return; }
       /* Existing Supabase users get a separate 808 profile on their first 808 sign-in. */
-      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: 'Neighbor', role: 'member' }, { onConflict: 'id', ignoreDuplicates: true })
+      return sb.from('news_profiles').upsert({ id: state.user.id, display_name: 'Neighbor' }, { onConflict: 'id', ignoreDuplicates: true })
         .then(function (created) {
           if (created.error) throw created.error;
           return sb.from('news_profiles').select('id,display_name,role,promo_optin').eq('id', state.user.id).maybeSingle();
