@@ -1318,7 +1318,6 @@
       '<label for="al5">Details (optional)</label><textarea id="al5" name="body" rows="3" maxlength="1000"></textarea>' +
       '<label for="al6">Source link (optional, https)</label><input id="al6" name="url" type="url" placeholder="https://">' +
       '<label for="al7">Stays up for</label><select id="al7" name="hours"><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="72">3 days</option><option value="">Until I end it</option></select>' +
-      '<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" name="push" checked style="width:auto"> Send a phone notification to subscribers</label>' +
       '<div id="alerr" style="color:#f87171;min-height:20px"></div><div class="row-actions"><button class="btn" type="submit" id="alsub">Post alert</button><button class="btn dark" type="button" data-close>Cancel</button></div></form>');
   }
 
@@ -1716,9 +1715,7 @@
       var h = d.get('hours'), u = (d.get('url') || '').toString().trim(), ttl = d.get('title').toString().trim(), bd = (d.get('body') || '').toString().trim(), kk = ALERT_KINDS[d.get('kind')] || ALERT_KINDS.other;
       sb.from('news_alerts').insert({ kind: d.get('kind'), severity: d.get('severity'), area: d.get('area'), title: ttl, body: bd || null, url: u || null, expires_at: h ? new Date(Date.now() + Number(h) * 3600e3).toISOString() : null }).then(function (r) {
         if (r.error) { done('Post alert', r, ''); return; }
-        if (d.get('push')) {
-          pushAlert(kk[0] + ' ' + (d.get('area') === 'All 808' ? 'Alert' : d.get('area') + ' alert'), ttl + (bd ? '. ' + bd : ''), 'alert-' + Date.now()).then(function (j) { done('Post alert', r, j && j.sent != null ? 'Alert posted and sent to ' + j.sent + ' phone' + (j.sent === 1 ? '' : 's') : 'Alert posted'); });
-        } else done('Post alert', r, 'Alert posted');
+        done('Post alert', r, 'Alert submitted for editorial review');
       });
     } else if (f.id === 'saleForm') {
       d = new FormData(f); b = $('#yssub'); er = $('#yserr'); er.textContent = ''; b.disabled = true; b.textContent = 'Posting…';
