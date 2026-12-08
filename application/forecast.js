@@ -218,9 +218,9 @@
   function fetchVideos(limit) {
     if (!SB_URL) return Promise.reject(new Error('808 video services are not configured yet.'));
     var key = (window.EDITION_CONFIG && window.EDITION_CONFIG.supabaseAnonKey) || '';
-    var url = SB_URL + '/rest/v1/news_forecast_videos?select=*&active=eq.true&order=created_at.desc&limit=' + (limit || 12);
+    var url = SB_URL + '/rest/v1/808_news_forecast_videos?select=*&active=eq.true&order=created_at.desc&limit=' + (limit || 12);
     var h = { apikey: key };
-    var tok = window.News423 && window.News423.token && window.News423.token(); // Legacy API namespace; runtime credentials are edition-scoped.
+    var tok = null; // Legacy API namespace; runtime credentials are edition-scoped.
     h.Authorization = 'Bearer ' + (tok || key);
     return fetch(url, { headers: h }).then(function (r) { if (!r.ok) throw new Error('videos ' + r.status); return r.json(); });
   }
