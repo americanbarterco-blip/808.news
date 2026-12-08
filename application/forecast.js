@@ -391,7 +391,7 @@
     }
   }
   function editorWhenReady(el, n) {
-    var N = window.News423; // Legacy API namespace backed only by 808 edition configuration.
+    var N = window.News808; // Legacy API namespace backed only by 808 edition configuration.
     if (N && N.profileLoaded && N.profileLoaded()) return mountEditor(el);
     if (n < 20 && el.isConnected) setTimeout(function () { editorWhenReady(el, n + 1); }, 700);
   }
@@ -402,5 +402,5 @@
     scan();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
-  window.Forecast423 = { mountBoard: mountBoard, scan: scan, refreshNotify: function () { document.querySelectorAll('[data-fx="board"]').forEach(function (n) { if (n.__notify) n.__notify(); }); } };
+  window.Forecast808 = { mountBoard: mountBoard, scan: scan, refreshNotify: function () { document.querySelectorAll('[data-fx="board"]').forEach(function (n) { if (n.__notify) n.__notify(); }); } };
 })();
