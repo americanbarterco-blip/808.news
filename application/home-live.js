@@ -173,8 +173,8 @@
   function loadBreaks() {
     var H = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
     if (!SB_URL || !SB_KEY) return;
-    var st = fetch(SB_URL + '/rest/v1/news_ad_settings?select=*&id=eq.1', { headers: H, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return null; });
-    var ads = fetch(SB_URL + '/rest/v1/news_ads?select=*&slot=eq.live&order=sort.asc,created_at.asc', { headers: H, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return null; });
+    var st = fetch(SB_URL + '/rest/v1/808_news_ad_settings?select=*&id=eq.1', { headers: H, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return null; });
+    var ads = fetch(SB_URL + '/rest/v1/808_news_ads?select=*&slot=eq.live&order=sort.asc,created_at.asc', { headers: H, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return null; });
     Promise.all([st, ads]).then(function (x) {
       if (x[0] && x[0][0]) { brk.live = x[0][0].live_minutes; brk.ad = x[0][0].ad_minutes; brk.on = x[0][0].breaks_on !== false; }
       if (x[1]) brk.ads = x[1].filter(function (a) { return /^https:\/\//i.test(a.image_url || ''); }).map(function (a) {
@@ -398,7 +398,7 @@
   function paintClaudia(root) {
     var el = root.querySelector('.hl-claudia'); if (!el) return;
     var cutoff = Date.now() - CFG.claudiaFreshHours * 3600e3, hdr = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
-    var live = (SB_URL && SB_KEY) ? fetch(SB_URL + '/rest/v1/news_reports?select=id,kind,dateline,headline,ts&published=eq.true&ts=gte.' + encodeURIComponent(new Date(cutoff).toISOString()) + '&order=ts.desc&limit=12', { headers: hdr, cache: 'no-store' })
+    var live = (SB_URL && SB_KEY) ? fetch(SB_URL + '/rest/v1/808_news_reports?select=id,kind,dateline,headline,ts&published=eq.true&ts=gte.' + encodeURIComponent(new Date(cutoff).toISOString()) + '&order=ts.desc&limit=12', { headers: hdr, cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('reports ' + r.status); return r.json(); }).catch(function () { return null; });
     var file = fetch(CFG.feedUrl + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); }).catch(function () { return null; });
@@ -429,7 +429,7 @@
   /* ---------------- live sports: videos come from Scores & Live (news_streams) ---------------- */
   var sportsSig = '', sportsTimer = null;
   function ytSrc(st, auto) {
-    var em = window.Embed808 ? window.Embed423.src(st, { autoplay: !!auto }) : null;
+    var em = window.Embed808 ? window.Embed808.src(st, { autoplay: !!auto }) : null;
     if (em) return em.url;
     var b = 'https://www.youtube-nocookie.com/embed/';
     return st.kind === 'playlist' ? b + 'videoseries?list=' + encodeURIComponent(st.ref) : b + encodeURIComponent(st.ref) + '?rel=0';
@@ -437,7 +437,7 @@
   /* newsOnly = true: videos posted on the News page (league news). false: everything else (sports). */
   function loadStreams(newsOnly) {
     if (!SB_URL || !SB_KEY) return Promise.resolve([]);
-    return fetch(SB_URL + '/rest/v1/news_streams?select=*&active=eq.true&league=' + (newsOnly ? 'eq.news' : 'neq.news') + '&order=sort.asc,created_at.desc&limit=12',
+    return fetch(SB_URL + '/rest/v1/808_news_streams?select=*&active=eq.true&league=' + (newsOnly ? 'eq.news' : 'neq.news') + '&order=sort.asc,created_at.desc&limit=12',
       { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
       .then(function (r) { if (!r.ok) throw new Error('streams ' + r.status); return r.json(); });
   }
