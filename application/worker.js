@@ -23,6 +23,32 @@ export default {
       if (origin && origin !== url.origin) return new Response(JSON.stringify({error:"Origin not allowed."}), {status:403,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
       return handleSeraphinaChat(request, env);
     }
+    if (url.pathname === "/api/horoscopes/daily.json") {
+      if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
+      const cacheKey=new Request("https://808.news/__cache/horoscopes/daily/"+new Date().toISOString().slice(0,10));
+      const cache=caches.default;
+      const cached=await cache.match(cacheKey);if(cached)return cached;
+      const apiKey=String(env.GEMINI_API_KEY||env.GOOGLE_AI_API_KEY||"").trim();
+      if(!apiKey)return new Response(JSON.stringify({error:"Daily horoscope generation is not configured. Add GEMINI_API_KEY as a Worker secret."}),{status:503,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
+      const date=new Date().toISOString().slice(0,10);
+      const model=String(env.GEMINI_MODEL||"gemini-2.0-flash-lite").replace(/[^a-zA-Z0-9._-]/g,"");
+      const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+      const prompt="Create an original bilingual (English and Spanish) daily astrology reflection for "+date+". Return ONLY valid JSON with keys date, date_label, generated_at, sky_summary, host, editorial_research_by, signs, translations. signs must contain all 12 lowercase zodiac keys; each sign has headline, love, career, money, wellness, focus. translations.es must contain sky_summary and signs with the same 12 keys and the same six fields translated into natural Spanish. Do not claim specific planetary placements, transits, astronomical events, or ephemeris facts because no ephemeris data was supplied. Frame astrology as reflective entertainment, not evidence or prediction. Keep every field concise and original. host must be Seraphina and editorial_research_by Claudia Green.";
+      try {
+        const upstream=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:0.75,maxOutputTokens:7000,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(25000)});
+        const data=await upstream.json().catch(()=>({}));
+        if(!upstream.ok)throw new Error("Gemini returned HTTP "+upstream.status);
+        const raw=(data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim().replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,"");
+        const edition=JSON.parse(raw);
+        const signs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+        if(edition.date!==date||!edition.signs||!signs.every(s=>edition.signs[s]&&edition.signs[s].headline&&edition.signs[s].love))throw new Error("Gemini returned an incomplete horoscope edition");
+        edition.generated_at=new Date().toISOString();
+        const response=new Response(JSON.stringify(edition),{headers:{"content-type":"application/json; charset=utf-8","cache-control":"public, max-age=21600, s-maxage=21600","x-content-type-options":"nosniff"}});
+        await cache.put(cacheKey,response.clone());return response;
+      } catch(error) {
+        return new Response(JSON.stringify({error:"The daily horoscope edition could not be generated right now. Please try again later."}),{status:502,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
+      }
+    }
     if (url.pathname === "/api/traffic/weather") {
       if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
       try {
