@@ -79,11 +79,13 @@ export default {
       const cacheKey=new Request("https://808.news/__traffic_tiles/"+kind+"/"+z+"/"+x+"/"+y+".png");
       const cache=caches.default;const cached=await cache.match(cacheKey);if(cached)return cached;
       const upstreamUrl=kind==="flow"
-        ? "https://api.tomtom.com/traffic/map/4/tile/flow/relative0-dark/"+z+"/"+x+"/"+y+".png"
-        : "https://api.tomtom.com/traffic/map/4/tile/incidents/s0-dark/"+z+"/"+x+"/"+y+".png";
-      const target=new URL(upstreamUrl);target.searchParams.set("key",key);target.searchParams.set("t","-1");
+        ? "https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/"+z+"/"+x+"/"+y
+        : "https://api.tomtom.com/maps/orbis/traffic/incidents/raster/tile/"+z+"/"+x+"/"+y;
+      const target=new URL(upstreamUrl);
+      target.searchParams.set("apiVersion","2");
+      target.searchParams.set("style","dark");
       try{
-        const upstream=await fetch(target.toString(),{signal:AbortSignal.timeout(10000)});
+        const upstream=await fetch(target.toString(),{headers:{"TomTom-Api-Key":key,Accept:"image/png"},signal:AbortSignal.timeout(10000)});
         if(!upstream.ok)return new Response("TomTom traffic tiles returned HTTP "+upstream.status,{status:upstream.status===403?502:upstream.status,headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});
         const response=new Response(upstream.body,{status:200,headers:{"content-type":"image/png","cache-control":"public, max-age=120, s-maxage=120","x-content-type-options":"nosniff"}});
         await cache.put(cacheKey,response.clone());return response;
