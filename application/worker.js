@@ -8,11 +8,12 @@ export default {
       const contentType = response.headers.get("content-type") || "";
       if (!contentType.includes("text/html") || response.status < 200 || response.status >= 300) return response;
       const html = await response.text();
-      if (!/<\\/head>/i.test(html) || html.includes("hi808-global-brand.js")) {
+      if (html.toLowerCase().indexOf("</head>") < 0 || html.includes("hi808-global-brand.js")) {
         return new Response(html, { status: response.status, statusText: response.statusText, headers: response.headers });
       }
       const assets = '<link rel="stylesheet" href="/hi808-global-brand.css?v=20261209.1"><script src="/hi808-global-brand.js?v=20261209.1" defer></script>';
-      const branded = html.replace(/<\\/head>/i, assets + "</head>");
+      const headEnd = html.toLowerCase().indexOf("</head>");
+      const branded = html.slice(0, headEnd) + assets + html.slice(headEnd);
       const headers = new Headers(response.headers);
       headers.delete("content-length");
       headers.delete("content-encoding");
