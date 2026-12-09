@@ -239,9 +239,10 @@
       listPosts({ section: 'community', limit: 5 }),
       listPosts({ section: 'classifieds', limit: 4 }),
       sb.from('news_reports').select('id,kind,dateline,headline,ts').eq('published', true).order('ts', { ascending: false }).limit(4),
-      sb.from('news_scores').select('*').in('status', ['in', 'pre']).gte('start_time', new Date(Date.now() - 12 * 3600e3).toISOString()).lte('start_time', new Date(Date.now() + 3 * 86400e3).toISOString()).order('start_time', { ascending: true }).limit(12)
+      sb.from('news_scores').select('*').in('status', ['in', 'pre']).gte('start_time', new Date(Date.now() - 12 * 3600e3).toISOString()).lte('start_time', new Date(Date.now() + 3 * 86400e3).toISOString()).order('start_time', { ascending: true }).limit(12),
+      sb.from('news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url').eq('status', 'published').order('published_at', { ascending: false }).limit(12)
     ]).then(function (r) {
-      var news = r[0], comm = r[1], cls = r[2], wire = (r[3] && r[3].data) || [];
+      var news = r[0], comm = r[1], cls = r[2], wire = (r[3] && r[3].data) || [], feed = (r[5] && r[5].data) || [];
       var out = '';
       var quick = '<div class="quick">' +
         [['news', '#db2777'], ['sports', '#2563eb'], ['schools', '#0d9488'], ['outdoors', '#ca8a04'], ['government', '#475569'], ['classifieds', '#ea580c'], ['community', '#7c3aed']].map(function (x) {
@@ -297,7 +298,21 @@
           mini: '<a class="mini" href="' + url + '"><div><span class="badge">News</span><h3>' + title + '</h3><p class="muted">' + place + ' · ' + when + '</p></div></a>'
         };
       });
-      latestItems = latestItems.concat(recentField).sort(function (x, y) { return y.stamp - x.stamp; });
+      var externalWire = feed.map(function (item) {
+        var stamp = new Date(item.published_at || 0).getTime() || 0;
+        var url = /^https:\/\//i.test(item.article_url || '') ? item.article_url : 'https://808.news/news.html';
+        var kicker = item.category === 'weather' ? 'Weather' : item.category === 'government' ? 'Government' : item.category === 'education' ? 'Education' : 'Island Wire';
+        var heading = esc(item.title || 'Hawaii news update');
+        var byline = esc(item.source_name || item.source_domain || '808.news wire');
+        var areaName = esc(item.island_area || 'Statewide');
+        var when = esc(ago(item.published_at));
+        return {
+          stamp: stamp,
+          tile: '<a class="tile" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span class="badge">' + kicker + '</span><h3>' + heading + '</h3><p class="muted">' + areaName + ' · ' + byline + ' · ' + when + '</p></a>',
+          mini: '<a class="mini" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><div><span class="badge">' + kicker + '</span><h3>' + heading + '</h3><p class="muted">' + areaName + ' · ' + byline + ' · ' + when + '</p></div></a>'
+        };
+      });
+      latestItems = latestItems.concat(recentField, externalWire).sort(function (x, y) { return y.stamp - x.stamp; });
       if (latestItems.length) {
         out += '<div class="sech"><h2>Latest</h2><a href="#/news">More news →</a></div><div class="g4">' +
           latestItems.slice(0, 4).map(function (item) { return item.tile; }).join('') + '</div>';
