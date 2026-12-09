@@ -3,13 +3,13 @@
   'use strict';
   var EDITION = window.EDITION_CONFIG || {};
   var ROOT = EDITION.siteOrigin || 'https://808.news';
-  var SB_URL = EDITION.supabaseUrl || '';
-  var SB_KEY = EDITION.supabaseAnonKey || '';
+  var SB_URL = EDITION.supabaseUrl || 'https://kdiwehqtezlhecxsoysj.supabase.co';
+  var SB_KEY = EDITION.supabaseAnonKey || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkaXdlaHF0ZXpsaGVjeHNveXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NDQzOTEsImV4cCI6MjEwNjIyMDM5MX0.upw9MEq05Gs3czsmnknR1d37I2n3a681XzTJU-MGWwE';
   var MEDIA_BASE = SB_URL ? SB_URL + '/storage/v1/object/public/808-news-media/' : '';
   var isSpanish = location.pathname.indexOf('/es/') === 0;
   var locale = isSpanish ? 'es-US' : 'en-US';
   var slug = new URLSearchParams(location.search).get('slug') || '';
-  if (!SB_URL || !SB_KEY) { var target = document.getElementById('story'); if (target) target.innerHTML = '<p class="story-state">808.news article services are awaiting independent backend configuration.</p>'; return; }
+  if (!SB_URL || !SB_KEY) { var target = document.getElementById('story'); if (target) target.innerHTML = '<p class="story-state">808.news article services are temporarily unavailable. Please refresh shortly.</p>'; return; }
   var root = document.getElementById('story');
   var sectionNames = { news: 'News', community: 'Community', sports: 'Local Sports', schools: 'Schools', outdoors: 'Outdoors', government: 'Government' };
   function esc(v) {
