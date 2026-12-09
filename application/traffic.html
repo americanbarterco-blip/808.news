@@ -7,6 +7,20 @@
 <div class="notice"><strong>Live data status:</strong> Oʻahu public traffic incidents are displayed below from Honolulu Open Data. Other island traffic, live camera coverage and emergency dispatch integrations are not yet connected. Community and publisher posts are leads only; official agency information takes priority.</div>
 <div class="grid">
 <section class="item" style="grid-column:1/-1">
+<h2>Live Hawaii traffic map</h2>
+<p>Interactive statewide map with TomTom live traffic-flow and incident overlays. Choose an island, zoom into roads, and toggle each live layer.</p>
+<div id="hawaii-map-controls" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+<label for="hawaii-map-island" style="color:var(--text)">Island</label>
+<select id="hawaii-map-island" aria-label="Choose island map view" style="width:auto;min-width:170px;margin:0">
+<option value="statewide">All Hawaiian Islands</option><option value="oahu">Oʻahu</option><option value="kauai">Kauaʻi</option><option value="maui">Maui</option><option value="molokai">Molokaʻi</option><option value="lanai">Lānaʻi</option><option value="hawaii">Hawaiʻi Island</option></select>
+<label style="display:flex;align-items:center;gap:6px"><input id="hawaii-flow-toggle" type="checkbox" checked style="width:auto;margin:0"> Traffic flow</label>
+<label style="display:flex;align-items:center;gap:6px"><input id="hawaii-incidents-toggle" type="checkbox" checked style="width:auto;margin:0"> Traffic incidents</label>
+<button id="hawaii-map-refresh" type="button" style="padding:9px 13px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:800">Refresh map</button></div>
+<div id="hawaii-live-map" role="application" aria-label="Interactive live Hawaii traffic map" style="height:520px;min-height:360px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#dce5e8"></div>
+<div id="hawaii-map-status" class="notice" role="status" aria-live="polite" style="margin-top:10px">Loading map and live traffic layers…</div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">Map © OpenStreetMap contributors · Traffic flow and incidents © TomTom. Informational only; follow official road closures and emergency instructions.</p>
+</section>
+<section class="item" style="grid-column:1/-1">
 <h2>Oʻahu live traffic incidents</h2>
 <p>Public Honolulu Police Department traffic incidents from the City’s open-data feed. The dataset covers the previous 24 hours and is updated about every five minutes. Reports are preliminary; check official sources before changing your route.</p>
 <div id="traffic-live" aria-live="polite" class="notice">Loading current Oʻahu incidents…</div>
@@ -22,7 +36,29 @@
 <section class="item"><h2>Ocean safety</h2><p>Check surf, shorebreak, currents and beach conditions before entering the water.</p><a href="https://hawaiibeachsafety.com/">Hawaii Beach Safety →</a></section>
 <section class="item" style="grid-column:1/-1"><h2>Hawaiʻi official weather alerts</h2><p>Active National Weather Service alerts for the Hawaiian Islands. Severity and expiry are shown when supplied by NWS.</p><div id="hawaii-alerts" class="notice" aria-live="polite">Loading official Hawaii alerts…</div></section>
 <section class="item" style="grid-column:1/-1"><h2>Live road-flow check · TomTom</h2><p>Select an island road area to check the latest speed on a nearby mapped road segment. This is a point sample, not a full-island traffic map.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="flow-area" aria-label="Island road area" style="padding:10px;border-radius:8px;background:#10252c;color:#eef7f5;border:1px solid var(--line)"><option value="21.3069,-157.8583">Oʻahu · Honolulu</option><option value="20.8893,-156.4729">Maui · Kahului</option><option value="19.7297,-155.0900">Hawaiʻi Island · Hilo</option><option value="21.9811,-159.3710">Kauaʻi · Līhuʻe</option><option value="21.0940,-157.0260">Molokaʻi · Kaunakakai</option><option value="20.8270,-156.9230">Lānaʻi · Lānaʻi City</option></select><button id="check-flow" type="button" style="padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#07151b;font-weight:800">Check road flow</button></div><div id="flow-result" class="notice" style="margin-top:12px" aria-live="polite">Choose an area and check current road flow.</div></section>
-</div></main><footer><div class="wrap">808.news · Verify conditions with the responsible agency before travel.</div></footer></body></html>
+</div></main><footer><div class="wrap">808.news · Verify conditions with the responsible agency before travel.</div></footer><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>#hawaii-live-map .leaflet-control-attribution{font-size:10px}@media(max-width:600px){#hawaii-live-map{height:420px!important;min-height:320px!important}}</style>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){var el=document.getElementById('hawaii-live-map');if(!el)return;
+var status=document.getElementById('hawaii-map-status');
+function unavailable(){status.textContent='The interactive map library could not be loaded. Check your connection and reload this page.';}
+if(!window.L){unavailable();return;}
+var map=L.map(el,{scrollWheelZoom:true,preferCanvas:true}).setView([20.65,-157.45],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+var flow=L.tileLayer('/api/traffic/tiles/flow/{z}/{x}/{y}.png',{minZoom:5,maxZoom:18,opacity:.86,attribution:'Traffic © TomTom'});
+var incidents=L.tileLayer('/api/traffic/tiles/incidents/{z}/{x}/{y}.png',{minZoom:5,maxZoom:18,opacity:.95,attribution:'Incidents © TomTom'});
+flow.addTo(map);incidents.addTo(map);
+var islands={statewide:{center:[20.65,-157.45],zoom:7},oahu:{center:[21.46,-157.96],zoom:10},kauai:{center:[22.02,-159.52],zoom:10},maui:{center:[20.80,-156.33],zoom:9},molokai:{center:[21.13,-157.02],zoom:10},lanai:{center:[20.83,-156.92],zoom:11},hawaii:{center:[19.62,-155.50],zoom:8}};
+document.getElementById('hawaii-map-island').addEventListener('change',function(){var v=islands[this.value]||islands.statewide;map.setView(v.center,v.zoom);});
+document.getElementById('hawaii-flow-toggle').addEventListener('change',function(){if(this.checked){if(!map.hasLayer(flow))flow.addTo(map);}else if(map.hasLayer(flow))map.removeLayer(flow);});
+document.getElementById('hawaii-incidents-toggle').addEventListener('change',function(){if(this.checked){if(!map.hasLayer(incidents))incidents.addTo(map);}else if(map.hasLayer(incidents))map.removeLayer(incidents);});
+document.getElementById('hawaii-map-refresh').addEventListener('click',function(){status.textContent='Refreshing visible TomTom traffic tiles…';if(map.hasLayer(flow))flow.redraw();if(map.hasLayer(incidents))incidents.redraw();status.textContent='Refresh requested. Pan or zoom to load traffic tiles for the visible roads.';});
+map.whenReady(function(){setTimeout(function(){map.invalidateSize();status.textContent='Map ready. Live traffic-flow and incident overlays are enabled. Select an island or zoom in to inspect roads.';},250);});
+window.addEventListener('resize',function(){map.invalidateSize();});
+})();
+</script>
+</body></html>
 <script>
 (function(){
 var box=document.getElementById('traffic-live');
