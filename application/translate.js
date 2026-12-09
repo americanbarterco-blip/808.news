@@ -22,6 +22,8 @@
     '/events.html': '/es/eventos.html',
     '/outdoors.html': '/es/outdoors.html',
     '/live-wire.html': '/es/claudia.html',
+    '/perks.html': '/es/perks.html',
+    '/story.html': '/es/historia.html',
     '/hawaii-guide.html': '/es/guia-hawai.html',
     '/claudia-scanner.html': '/es/claudia.html'
   };
@@ -38,14 +40,16 @@
     '/es/live-wire.html': '/live-wire.html?lang=en',
     '/es/guia-hawai.html': '/hawaii-guide.html?lang=en',
     '/es/reportes.html': '/news.html?lang=en',
-    '/es/reporte.html': '/report.html?lang=en'
+    '/es/reporte.html': '/report.html?lang=en',
+    '/es/perks.html': '/perks.html?lang=en',
+    '/es/historia.html': '/story.html?lang=en'
   };
   var hash = location.hash || '';
   var hashMap = {
     '#/home':'/es/','#/news':'/es/noticias.html','#/alerts':'/es/noticias.html',
     '#/sports':'/es/deportes.html','#/scores':'/es/deportes.html',
     '#/community':'/es/comunidad.html','#/events':'/es/eventos.html',
-    '#/forecast':'/es/trafico.html','#/government':'/es/noticias.html'
+    '#/forecast':'/es/trafico.html','#/government':'/es/noticias.html','#/perks':'/es/perks.html'
   };
   var target = spanish
     ? (toEnglish[location.pathname] || '/welcome.html')
