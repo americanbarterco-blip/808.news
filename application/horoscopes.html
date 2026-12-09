@@ -239,7 +239,7 @@ async function loadSkyEvents(){try{let events=[];if(language==='es'){events=edit
 async function loadDaily(){
 const status=$('status'),grid=$('horoscope-grid');let d=null;
 try{
-const response=await fetch('/horoscopes/daily.json?edition='+encodeURIComponent(new Date().toISOString().slice(0,10))+'&v='+Date.now(),{cache:'no-store',headers:{'Accept':'application/json'}});
+const response=await fetch('/api/horoscopes/daily.json?edition='+encodeURIComponent(new Date().toISOString().slice(0,10))+'&v='+Date.now(),{cache:'no-store',headers:{'Accept':'application/json'}});
 if(response.ok){const latest=await response.json();if(latest.signs&&Object.keys(latest.signs).length===12)d=latest;}
 }catch(error){console.warn('Latest Seraphina edition fetch failed; trying embedded edition.',error);}
 if(!d){
