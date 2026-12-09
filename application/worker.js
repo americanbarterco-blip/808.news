@@ -68,6 +68,28 @@ export default {
         return new Response(JSON.stringify({ok:false,error:"Official Hawaii weather alerts could not be reached."}),{status:502,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
       }
     }
+    if (url.pathname.startsWith("/api/traffic/tiles/")) {
+      if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
+      const match=url.pathname.match(/^\/api\/traffic\/tiles\/(flow|incidents)\/(\d{1,2})\/(\d+)\/(\d+)\.png$/);
+      if(!match) return new Response("Not Found",{status:404});
+      const kind=match[1],z=Number(match[2]),x=Number(match[3]),y=Number(match[4]);
+      if(z<5||z>18||x<0||y<0||x>=2**z||y>=2**z) return new Response("Invalid tile coordinates",{status:400});
+      const key=String(env.TOMTOM_API_KEY||"").trim();
+      if(!key) return new Response("Traffic map is not configured. Add TOMTOM_API_KEY as a Worker secret.",{status:503,headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});
+      const cacheKey=new Request("https://808.news/__traffic_tiles/"+kind+"/"+z+"/"+x+"/"+y+".png");
+      const cache=caches.default;const cached=await cache.match(cacheKey);if(cached)return cached;
+      const upstreamUrl=kind==="flow"
+        ? "https://api.tomtom.com/traffic/map/4/tile/flow/relative0-dark/"+z+"/"+x+"/"+y+".png"
+        : "https://api.tomtom.com/traffic/map/4/tile/incidents/s0-dark/"+z+"/"+x+"/"+y+".png";
+      const target=new URL(upstreamUrl);target.searchParams.set("key",key);target.searchParams.set("t","-1");
+      try{
+        const upstream=await fetch(target.toString(),{signal:AbortSignal.timeout(10000)});
+        if(!upstream.ok)return new Response("TomTom traffic tiles returned HTTP "+upstream.status,{status:upstream.status===403?502:upstream.status,headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});
+        const response=new Response(upstream.body,{status:200,headers:{"content-type":"image/png","cache-control":"public, max-age=120, s-maxage=120","x-content-type-options":"nosniff"}});
+        await cache.put(cacheKey,response.clone());return response;
+      }catch(_){return new Response("TomTom traffic tiles are temporarily unavailable.",{status:502,headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});}
+    }
+
     if (url.pathname === "/api/traffic/flow") {
       if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
       const key=String(env.TOMTOM_API_KEY||"").trim();
