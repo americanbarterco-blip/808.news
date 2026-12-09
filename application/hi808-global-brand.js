@@ -15,6 +15,7 @@
       }
     });
     document.querySelectorAll('main').forEach(function(main){
+      if(location.pathname==='/' || location.pathname==='/index.html') return;
       if(main.querySelector(':scope > .hi808-tropical-page-header')) return;
       var banner=document.createElement('div');banner.className='hi808-tropical-page-header';banner.setAttribute('aria-hidden','true');
       banner.innerHTML='<div class="hi808-header-art">'+mark+'</div><div class="hi808-header-copy"><span>ALOHA • HAWAIʻI</span><b>HI808.news</b><small>Your island connection</small></div>';
