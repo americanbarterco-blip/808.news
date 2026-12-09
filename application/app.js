@@ -243,7 +243,7 @@
       sb.from('news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url').eq('status', 'published').order('published_at', { ascending: false }).limit(12)
     ]).then(function (r) {
       var news = r[0], comm = r[1], cls = r[2], wire = (r[3] && r[3].data) || [], feed = (r[5] && r[5].data) || [];
-      var out = '';
+      var out = '<section class="hi808-welcome panel pad" style="margin:18px 0 24px"><p class="hi808-eyebrow">ALOHA • HAWAIʻI</p><h1>HI808.news</h1><h2>Your island connection</h2><p class="hi808-greeting">HI 808! 👋 • Aloha, Hawaiʻi!</p><p>Welcome to HI808.news — your connection to news, alerts, resources and communities across the Hawaiian Islands.</p><div class="hi808-actions"><a class="btn" href="/news.html">Read local news</a><a class="btn dark" href="/community.html">Visit the community</a><a class="btn dark" href="/horoscopes.html">✨ Ask Seraphina</a></div><h2>Find local information</h2><div class="hi808-home-grid"><a class="hi808-home-card" href="/news.html"><strong>📰 Local news</strong><span>Reporting and events from our region.</span></a><a class="hi808-home-card" href="/traffic.html"><strong>🚗 Traffic &amp; roads</strong><span>Plan your island travel.</span></a><a class="hi808-home-card" href="/events.html"><strong>📅 Community events</strong><span>Activities and local gatherings.</span></a><a class="hi808-home-card" href="/sports.html"><strong>🏈 Local sports</strong><span>Teams, schools and sports.</span></a><a class="hi808-home-card" href="/community.html"><strong>🤝 Community</strong><span>Share information, photos and local news.</span></a><a class="hi808-home-card" href="/live-wire.html"><strong>🚨 Claudia Green • Live Wire</strong><span>Developing information and reports.</span></a><a class="hi808-home-card" href="/outdoors.html"><strong>🌿 808 Outdoors</strong><span>Trails, beaches, ocean and nature.</span></a><a class="hi808-home-card" href="/perks.html"><strong>🎁 808 Perks</strong><span>Local business offers and benefits.</span></a><a class="hi808-home-card" href="/report.html"><strong>✍️ Submit a story</strong><span>Share a tip or community announcement.</span></a><a class="hi808-home-card" href="/horoscopes.html"><strong>✨ Horoscopes · Seraphina</strong><span>Explore your daily horoscope.</span></a></div><div class="hi808-community-callout"><strong>Have a story or community announcement?</strong><p>We want to hear from residents across all the Hawaiian Islands. Share local information and help keep our communities connected.</p><a href="/community.html">Join the community →</a></div><p class="hi808-language-note">Our bilingual coverage is growing. Some sections and posts may still be available only in English. <a href="/es/">Leer en español</a>.</p></section>';
       var quick = '<div class="quick">' +
         [['news', '#db2777'], ['sports', '#2563eb'], ['schools', '#0d9488'], ['outdoors', '#ca8a04'], ['government', '#475569'], ['classifieds', '#ea580c'], ['community', '#7c3aed']].map(function (x) {
           return '<a href="#/' + x[0] + '"><span style="background:' + x[1] + '" aria-hidden="true">' + SECTIONS[x[0]].emoji + '</span>' + SECTIONS[x[0]].label + '</a>';
@@ -408,7 +408,7 @@
   }
 
   views.forecast = function () {
-    document.title = '5-Day Forecast & Weather Videos • 808.news';
+    document.title = '5-Day Forecast & Weather Videos • HI808.news';
     return Promise.resolve('<div class="fx-page"><div class="sech"><h1 style="margin:0">5-Day Forecast</h1><a href="live-wire.html">Area conditions →</a></div>' +
       '<div data-fx="board" data-chips="1"></div>' +
       '<div class="sech" style="margin-top:26px"><h2>808.news Forecast Videos</h2></div><div data-fx="videos" data-limit="12"></div>' +
@@ -420,7 +420,7 @@
       if (r.error) throw r.error;
       var p = r.data;
       if (!p) return empty('Story not found', 'It may have been removed or is still awaiting review.', '<a class="btn" href="#/home">Back to home</a>');
-      document.title = p.title + ' • 808.news';
+      document.title = p.title + ' • HI808.news';
       var canEdit = state.user && (state.user.id === p.author_id || isStaff());
       var html = '<article class="article"><a class="muted" href="#/' + esc(SECTIONS[p.section] ? p.section : 'news') + '">← ' + esc((SECTIONS[p.section] || SECTIONS.news).label) + '</a>' +
         '<div style="margin-top:10px"><span class="badge">' + esc(label(p)) + '</span> ' +
@@ -714,7 +714,7 @@
     var my = ++state.token;
     var app = $('#app');
     setActive(rt.name);
-    document.title = '808.news • Local News & Sports';
+    document.title = 'HI808.news • Your Island Connection';
     app.innerHTML = '<p class="muted">Loading…</p>';
     var p;
     try {
@@ -722,13 +722,13 @@
         var topic = rt.a;
         if (rt.name === 'community' && topic === 'all') topic = 'all';
         p = sectionView(rt.name, topic);
-        document.title = SECTIONS[rt.name].label + ' • 808.news';
+        document.title = SECTIONS[rt.name].label + ' • HI808.news';
       } else if (rt.name === 'story') p = views.story(rt.a || '');
       else if (rt.name === 'search') p = views.search(rt.a || '');
       else if (rt.name === 'alerts') { p = views.alerts(rt.a); }
       else if (rt.name === 'yardsales') { p = views.yardsales(rt.a); }
       else if (rt.name === 'perks') { p = views.perks(rt.a); }
-      else if (rt.name === 'scores') { p = views.scores(rt.a); document.title = 'Scores & Live • 808.news'; }
+      else if (rt.name === 'scores') { p = views.scores(rt.a); document.title = 'Scores & Live • HI808.news'; }
       else if (views[rt.name]) p = views[rt.name]();
       else p = views.home();
     } catch (e) { p = Promise.reject(e); }
@@ -1313,7 +1313,7 @@
       (isStaff() ? '<div style="margin-top:8px">' + (ended ? '' : '<button type="button" class="hb-x" data-alertend="' + esc(a.id) + '">End now</button>') + '<button type="button" class="hb-x" data-hubdel="alert:' + esc(a.id) + '">Delete</button></div>' : '') + '</div>';
   }
   views.alerts = function (kind) {
-    hubStyle(); document.title = 'Alerts • 808.news';
+    hubStyle(); document.title = 'Alerts • HI808.news';
     kind = ALERT_KINDS[kind] ? kind : 'all';
     return sb.from('news_alerts').select('*').order('created_at', { ascending: false }).limit(100).then(function (r) {
       if (r.error) throw hubErr(r.error);
@@ -1343,7 +1343,7 @@
 
   /* ---- yard sales ---- */
   views.yardsales = function (when) {
-    hubStyle(); document.title = 'Yard Sales • 808.news'; when = ['weekend', 'today', 'all'].indexOf(when) >= 0 ? when : 'weekend';
+    hubStyle(); document.title = 'Yard Sales • HI808.news'; when = ['weekend', 'today', 'all'].indexOf(when) >= 0 ? when : 'weekend';
     var today = ymd(new Date()), wk = weekendRange(), uid = state.user && state.user.id;
     return sb.from('news_yardsales').select('*').gte('sale_end', today).order('sale_start', { ascending: true }).limit(200).then(function (r) {
       if (r.error) throw hubErr(r.error);
@@ -1414,7 +1414,7 @@
       (merchantQr && !id && !used ? '<a class="hb-x" href="#/perks/wallet" style="display:inline-block;margin-top:6px">Open My Perks</a>' : '') + '</div>';
   }
   views.perks = function (sub) {
-    pkStyle(); hubStyle(); document.title = '808 Perks • 808.news';
+    pkStyle(); hubStyle(); document.title = '808 Perks • HI808.news';
     var uid = state.user && state.user.id;
     if (sub === 'merchant') return perkMerchantView();
     if (sub === 'wallet') {
@@ -1472,7 +1472,7 @@
     document.head.appendChild(s);
   }
   function perkMerchantView() {
-    perkMerchantStyle(); hubStyle(); document.title = 'Merchant Center • 808 Perks • 808.news';
+    perkMerchantStyle(); hubStyle(); document.title = 'Merchant Center • 808 Perks • HI808.news';
     if (!state.user) return Promise.resolve('<div class="pm-head"><h1>808 Perks Merchant Center</h1><p>Manage your local offers and reach customers across the 808.</p></div><div class="panel pad"><h2>Sign in to continue</h2><button class="btn" data-auth="signin">Sign in</button> <button class="btn dark" data-auth="signup">Create member account</button></div>');
     return sb.from('news_perk_merchants').select('id,business_name,email,phone,website,area,city,address,category,description,status').eq('owner_user_id', state.user.id).maybeSingle().then(function (r) {
       if (r.error) return '<div class="pm-head"><h1>808 Perks Merchant Center</h1><p>Business registration and promotion management.</p></div><div class="panel pad"><b>Merchant database migration required</b><p class="pm-muted">' + esc(r.error.message) + '</p></div>';
@@ -1534,7 +1534,7 @@
   }
 
   views.games = function () {
-    pkStyle(); hubStyle(); document.title = 'Game Hub • 808.news';
+    pkStyle(); hubStyle(); document.title = 'Game Hub • HI808.news';
     return coinBal().then(function (bal) {
       return '<div class="pk-hero" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9)"><h1>🎮 Game Hub</h1><p>Coming soon: play local games, earn coins, unlock free perks.</p>' +
         (state.user ? '<div class="pk-row"><span class="pk-coin">🪙 ' + bal + ' coins</span><a class="btn dark" href="#/perks">Spend on perks</a></div>' : '<div class="pk-row"><button class="btn" data-auth="signup" style="background:#fff;color:#111">Sign up to get ready</button></div>') + '</div>' +
