@@ -54,7 +54,7 @@
   var POST_COLS = 'id,slug,section,topic,title,body,image_url,video_url,price,author_id,author_name,status,created_at';
 
   if (!SB_URL || !SB_KEY) {
-    document.getElementById('app').innerHTML = '<div class="err">808.news services are not connected yet. Configure the independent 808 Supabase project to activate accounts, posts, comments and media.</div>';
+    document.getElementById('app').innerHTML = '<div class="err">808.news could not load its shared Supabase connection (the existing 423.rent project). Please refresh; if this message remains, the site configuration needs attention.</div>';
     return;
   }
   if (!window.supabase || !window.supabase.createClient) {
