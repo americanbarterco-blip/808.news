@@ -1,7 +1,7 @@
 /* HI808.news global tropical identity. Safe to load on every public HTML page. */
 (function(){
   'use strict';
-  var mark = '<img class="hi808-tropical-mark" src="https://raw.githubusercontent.com/americanbarterco-blip/808.news/main/Hawai%CA%BBi%20Sunrise%20Aloha%20News%20Logo_2.png" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
+  var mark = '<img class="hi808-tropical-mark" src="/hi808-approved-logo.png" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
   function decorate(){
     document.querySelectorAll('header').forEach(function(header){
       var brand=header.querySelector('a.logo, a.brand, .logo, .brand');
