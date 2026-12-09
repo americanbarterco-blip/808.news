@@ -63,3 +63,21 @@ footer { border-top-color: var(--hi808-line) !important; }
 @media (prefers-reduced-motion: reduce) {
   body { transition: none !important; }
 }
+
+
+/* Approved HI808.news identity: text-only primary wordmark; sunrise/ocean secondary mark. */
+.logo { gap: 9px; }
+.hi808-sunmark { width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; }
+.hi808-sunmark svg { width: 100%; height: 100%; display: block; }
+.wm { gap: 3px; }
+.hi808-wordmark { display: inline-flex; align-items: baseline; gap: 1px; font-size: clamp(23px, 2.3vw, 30px); font-weight: 950; letter-spacing: -.055em; line-height: .95; text-shadow: 0 1px 0 #fff, 0 2px 0 rgba(8,47,91,.24); }
+.hi808-wordmark b { color: #F7FAFF !important; -webkit-text-stroke: .7px #123F78; text-shadow: 1px 2px 0 #123F78, 0 0 3px #fff; }
+.hi808-wordmark strong { color: #F5C65B; -webkit-text-stroke: .65px #A96508; text-shadow: 1px 2px 0 #174B4D, 0 0 2px #fff; }
+.hi808-wordmark i { color: #174B4D; font-style: normal; font-weight: 850; letter-spacing: -.06em; }
+.wm small { font-size: 9px; letter-spacing: .12em; font-weight: 800; }
+.hi808-secondary-logo { display: block; width: min(100%, 430px); height: auto; margin: 0 auto 12px; border-radius: 12px; background: #fff; }
+/* Tropical motifs are interface decoration only; they are never part of the primary logo. */
+.sech h2::after { content: "  🌺"; font-size: .82em; opacity: .82; }
+.sech:nth-of-type(even) h2::after { content: "  🌴"; }
+.hi808-site-ornaments { display: inline-block; margin-left: 10px; letter-spacing: .35em; }
+@media (max-width: 620px) { .hi808-sunmark { width: 36px; height: 36px; } .wm small { font-size: 8px; } .hi808-secondary-logo { margin-bottom: 8px; } }
