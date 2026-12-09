@@ -1,4 +1,4 @@
-// 808.news isolated static asset worker. No 423 production services or secrets are referenced.
+// 808.news static asset worker. Uses the shared 423.rent Supabase project with 808-prefixed tables and dedicated 808 storage buckets; never place service-role keys in this public Worker config.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
