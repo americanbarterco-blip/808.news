@@ -300,3 +300,71 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* 423 Outdoors home feature */
 .outdoors-home-feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(180px,.8fr);gap:20px;align-items:center;margin:0 0 28px;padding:24px;border:1px solid #315d4b;border-radius:18px;background:radial-gradient(circle at 90% 10%,#2a624b 0,transparent 38%),linear-gradient(115deg,#0b201b,#122c27 60%,#182b29);box-shadow:0 14px 40px #0003}.outdoors-home-kicker{font-size:11px;font-weight:900;letter-spacing:.14em;color:#9fe0b9}.outdoors-home-feature h2{font-size:clamp(22px,3vw,30px);margin:8px 0;color:#fff}.outdoors-home-feature p{max-width:720px;color:#d1e4d9;margin:0;line-height:1.6}.outdoors-home-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.outdoors-home-links a{display:inline-flex;padding:10px 13px;border-radius:9px;border:1px solid #619b7b;background:#174432;color:#fff;font-size:13px;font-weight:800}.outdoors-home-links a:first-child{background:#d2ad69;border-color:#d2ad69;color:#1c271f}.outdoors-home-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.outdoors-home-icons span{display:grid;place-items:center;min-height:68px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0b;font-size:28px}@media(max-width:650px){.outdoors-home-feature{grid-template-columns:1fr;padding:18px}.outdoors-home-icons{grid-template-columns:repeat(6,1fr)}.outdoors-home-icons span{min-height:46px;font-size:20px}}
+
+
+
+/* HI 808! — Sunshine Meets Ocean adaptive brand system */
+:root {
+  color-scheme: light;
+  --hi808-sunshine: #F5C65B;
+  --hi808-ocean: #43BFC0;
+  --hi808-coral: #F28C75;
+  --hi808-palm: #80A978;
+  --hi808-sand: #FFF8E9;
+  --hi808-ink: #174B4D;
+  --hi808-accent: var(--hi808-sunshine);
+  --hi808-accent-strong: #B77919;
+  --hi808-bg: #FFF8E9;
+  --hi808-surface: #FFFFFF;
+  --hi808-surface-soft: #FFF2D5;
+  --hi808-line: #E8DDC8;
+  --hi808-text: #203D3D;
+  --hi808-muted: #647A75;
+}
+html[data-hi808-daypart="morning"] {
+  --hi808-accent: #F5C65B; --hi808-accent-strong: #94600D;
+  --hi808-bg: #FFF8E9; --hi808-surface-soft: #FFF0CE;
+}
+html[data-hi808-daypart="afternoon"] {
+  --hi808-accent: #43BFC0; --hi808-accent-strong: #126C70;
+  --hi808-bg: #F1FBF8; --hi808-surface-soft: #DDF5F0;
+}
+html[data-hi808-daypart="evening"] {
+  --hi808-accent: #F28C75; --hi808-accent-strong: #A94332;
+  --hi808-bg: #FFF5EF; --hi808-surface-soft: #FFE5DA;
+}
+html[data-hi808-daypart="night"] {
+  --hi808-accent: #43BFC0; --hi808-accent-strong: #126C70;
+  --hi808-bg: #F1F5F2; --hi808-surface-soft: #E1EFEB;
+}
+body {
+  background: var(--hi808-bg) !important; color: var(--hi808-text) !important;
+  transition: background-color .45s ease, color .35s ease;
+}
+header {
+  background: color-mix(in srgb, var(--hi808-surface) 94%, transparent) !important;
+  border-bottom-color: var(--hi808-line) !important;
+  box-shadow: 0 3px 18px rgba(28, 76, 70, .06);
+}
+.wm, .logo { color: var(--hi808-ink) !important; }
+.wm b { color: var(--hi808-accent-strong) !important; }
+.wm small, .muted, footer { color: var(--hi808-muted) !important; }
+#nav a { color: var(--hi808-ink) !important; }
+#nav a.on, #nav a:hover { color: var(--hi808-accent-strong) !important; border-bottom-color: var(--hi808-accent) !important; }
+.btn { background: var(--hi808-accent) !important; color: #173C3B !important; border: 1px solid var(--hi808-accent) !important; }
+.btn.dark { background: var(--hi808-surface) !important; color: var(--hi808-ink) !important; border-color: var(--hi808-line) !important; }
+.panel, .rail .mini, .quick, .tile, .srch input {
+  background: var(--hi808-surface) !important; color: var(--hi808-text) !important;
+  border-color: var(--hi808-line) !important;
+}
+.badge { background: var(--hi808-accent) !important; color: #173C3B !important; }
+.sech h2 { border-left-color: var(--hi808-accent) !important; color: var(--hi808-ink) !important; }
+input, textarea, select { background: var(--hi808-surface) !important; color: var(--hi808-text) !important; border-color: var(--hi808-line) !important; }
+footer { border-top-color: var(--hi808-line) !important; }
+#bnav { background: rgba(255, 248, 233, .97) !important; border-top-color: var(--hi808-line) !important; }
+#bnav a, #bnav button { color: var(--hi808-ink) !important; }
+:focus-visible { outline-color: var(--hi808-ocean) !important; }
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none !important; }
+}
+
