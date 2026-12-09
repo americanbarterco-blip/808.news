@@ -35,7 +35,7 @@
 .wire-strip{background:var(--s2,#0c1b2b);border:1px solid var(--line,#24384a);border-radius:12px;padding:12px 16px;margin:16px 0;display:flex;align-items:center;justify-content:space-between}
 .wire-strip a{color:var(--accent,#ff5a0a);font-weight:700;text-decoration:underline}
 </style>
-<script src="translate.js" defer></script></head>
+<script src="translate.js?v=20261208.2" defer></script></head>
 <body>
 <header><div class="wrap"><div class="bar">
   <a href="index.html" class="logo" aria-label="808.news home"><span class="wm"><span><b>808</b>.news</span><small>LOCAL NEWS</small></span></a>
@@ -59,7 +59,7 @@
 <footer><div class="wrap">&copy; 808.news — Independent local reporting for the Hawaiian Islands.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="edition-config.js"></script>
+<script src="edition-config.js?v=20261208.2"></script>
 <script>
 (function(){
   var cfg=window.EDITION_CONFIG||{};
@@ -74,16 +74,29 @@
     var href='story.html?slug='+encodeURIComponent(p.slug||'');
     return '<article class="ncard">'+image+'<div class="npad"><div class="nmeta"><span>'+esc(p.section||'808 Desk')+'</span><time>'+esc(d)+'</time></div><h3><a href="'+esc(href)+'">'+esc(p.title)+'</a></h3><p>'+esc(body)+(body.length>=220?'…':'')+'</p><a href="'+esc(href)+'" style="font-weight:700;color:var(--accent,#ff5a0a)">Read story →</a></div></article>';
   }
+  function wireCard(p){
+    var d=new Date(p.published_at).toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'});
+    var href=/^https:\/\//i.test(p.article_url||'')?p.article_url:'#';
+    var area=esc(p.island_area||'Statewide'), source=esc(p.source_name||p.source_domain||'Source');
+    var body=String(p.summary||'').slice(0,220);
+    return '<article class="ncard"><div class="npad"><div class="nmeta"><span>'+area+' · '+esc(p.category||'News')+'</span><time>'+esc(d)+'</time></div><h3><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(p.title)+'</a></h3><p>'+esc(body)+'</p><div class="nmeta"><span>Source: '+source+'</span><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div></article>';
+  }
   function load(){
-    el.innerHTML='<p class="muted">Loading island stories…</p>';
-    client.from('808_news_posts').select('id,slug,section,topic,title,body,image_url,author_name,created_at')
-      .eq('status','published').in('section',['news','sports','schools','outdoors','government'])
-      .order('created_at',{ascending:false}).limit(40)
-      .then(function(r){
-        if(r.error) throw r.error;
-        var rows=r.data||[];
-        el.innerHTML=rows.length?rows.map(card).join(''):'<p class="muted">No published stories yet. Check back as 808.news adds verified reporting from across the islands.</p>';
-      }).catch(function(e){el.innerHTML='<p class="muted">Stories could not load: '+esc(e.message||'connection error')+' <button type="button" id="newsRetry">Try again</button></p>';var b=document.getElementById('newsRetry');if(b)b.onclick=load;});
+    el.innerHTML='<p class="muted">Loading island stories and the Hawaii news wire…</p>';
+    Promise.all([
+      client.from('808_news_posts').select('id,slug,section,topic,title,body,image_url,author_name,created_at')
+        .eq('status','published').in('section',['news','sports','schools','outdoors','government'])
+        .order('created_at',{ascending:false}).limit(40),
+      client.from('808_news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at')
+        .eq('status','published').order('published_at',{ascending:false}).limit(60)
+    ]).then(function(results){
+      if(results[0].error) throw results[0].error;
+      if(results[1].error) throw results[1].error;
+      var rows=(results[0].data||[]).map(function(x){return {type:'story',date:x.created_at,data:x};})
+        .concat((results[1].data||[]).map(function(x){return {type:'wire',date:x.published_at,data:x};}))
+        .sort(function(a,b){return new Date(b.date)-new Date(a.date);});
+      el.innerHTML=rows.length?rows.map(function(x){return x.type==='wire'?wireCard(x.data):card(x.data);}).join(''):'<p class="muted">No published stories or source headlines yet. Check back as 808.news adds verified reporting from across the islands.</p>';
+    }).catch(function(e){el.innerHTML='<p class="muted">News could not load: '+esc(e.message||'connection error')+' <button type="button" id="newsRetry">Try again</button></p>';var b=document.getElementById('newsRetry');if(b)b.onclick=load;});
   }
   load();
 })();
