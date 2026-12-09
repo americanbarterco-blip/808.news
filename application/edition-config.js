@@ -1,7 +1,7 @@
 /* 808.news runtime configuration. Uses 808-prefixed data tables and 808-only media buckets. */
 window.EDITION_CONFIG = Object.freeze({
   edition: "808",
-  publicationName: "808 News",
+  publicationName: "HI 808!",
   siteOrigin: "https://808.news",
   localeStorageKey: "808lang",
   supabaseUrl: "https://kdiwehqtezlhecxsoysj.supabase.co",
