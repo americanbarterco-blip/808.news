@@ -3,6 +3,23 @@ import { handleSeraphinaChat } from "./seraphina-chat.js";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Apply the shared HI808 tropical identity consistently to every HTML page.
+    const applyHi808Branding = async (response) => {
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("text/html") || response.status < 200 || response.status >= 300) return response;
+      const html = await response.text();
+      if (!/<\\/head>/i.test(html) || html.includes("hi808-global-brand.js")) {
+        return new Response(html, { status: response.status, statusText: response.statusText, headers: response.headers });
+      }
+      const assets = '<link rel="stylesheet" href="/hi808-global-brand.css?v=20261209.1"><script src="/hi808-global-brand.js?v=20261209.1" defer></script>';
+      const branded = html.replace(/<\\/head>/i, assets + "</head>");
+      const headers = new Headers(response.headers);
+      headers.delete("content-length");
+      headers.delete("content-encoding");
+      headers.delete("etag");
+      headers.set("cache-control", "public, max-age=120, s-maxage=300");
+      return new Response(branded, { status: response.status, statusText: response.statusText, headers });
+    };
     if (url.pathname === "/health") {
       return new Response(JSON.stringify({
         ok: true,
@@ -139,8 +156,8 @@ export default {
       const candidate = new URL(url);
       candidate.pathname = pathname;
       const response = await env.ASSETS.fetch(new Request(candidate, request));
-      if (response.status !== 404) return response;
+      if (response.status !== 404) return applyHi808Branding(response);
     }
-    return env.ASSETS.fetch(request);
+    return applyHi808Branding(await env.ASSETS.fetch(request));
   }
 };
