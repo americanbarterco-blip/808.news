@@ -6,8 +6,31 @@
 <p class="lead">Hawaii travel conditions can change quickly across islands. Use official state, county, weather and ocean-safety sources before driving, hiking, boating or entering the water.</p>
 <div class="notice"><strong>Live data status:</strong> 808.news has not yet connected an independent Hawaii traffic, emergency-alert or utility-data service. This page links to official sources and does not display unverified or Tennessee-based traffic information.</div>
 <div class="grid">
+<section class="item" style="grid-column:1/-1">
+<h2>Oʻahu live traffic incidents</h2>
+<p>Public Honolulu Police Department traffic incidents from the City’s open-data feed. The dataset covers the previous 24 hours and is updated about every five minutes. Reports are preliminary; check official sources before changing your route.</p>
+<div id="traffic-live" aria-live="polite" class="notice">Loading current Oʻahu incidents…</div>
+<p style="margin-top:12px"><a href="https://data.honolulu.gov/Public-Safety/Traffic-Incidents/ykb6-n5th">Open the official Honolulu incident dataset →</a></p>
+</section>
+<section class="item"><h2>Honolulu Police Department</h2><p>HPD traffic information, traffic media releases and critical collision notices.</p><a href="https://www.honolulupd.org/information/traffic-information-page/">HPD traffic information →</a><p><a href="https://www.honolulupd.org/information/traffic-media-information/">HPD traffic media releases →</a></p></section>
+<section class="item"><h2>Hawaiʻi DOT updates</h2><p>Official transportation notices and roadwork updates from the State.</p><a href="https://x.com/DOTHawaii?lang=en">Hawaiʻi DOT on X →</a><p><a href="https://hidot.hawaii.gov/highways/">HDOT Highways →</a></p></section>
+<section class="item"><h2>Honolulu traffic coverage</h2><p>Additional local traffic reporting. Publisher reports are not official dispatch or real-time incident confirmation.</p><a href="https://www.staradvertiser.com/traffic/">Star-Advertiser traffic →</a></section>
+<section class="item"><h2>Community-submitted update</h2><p>Social posts can provide leads, but may be incomplete or outdated. Confirm road conditions with official agencies before relying on them.</p><a href="https://m.facebook.com/story.php?story_fbid=1549094397315679&id=staradvertiser&srlva=1">View the Star-Advertiser Facebook post →</a></section>
 <section class="item"><h2>Roads & transportation</h2><p>State highway conditions, closures, construction and transportation notices.</p><a href="https://hidot.hawaii.gov/highways/">Hawaii Department of Transportation →</a></section>
 <section class="item"><h2>Weather & warnings</h2><p>Official forecasts, watches, warnings and marine weather for the islands.</p><a href="https://www.weather.gov/hfo">NWS Honolulu →</a></section>
 <section class="item"><h2>Emergency information</h2><p>Statewide emergency preparedness, incident information and public alerts.</p><a href="https://dod.hawaii.gov/hiema/">Hawaii Emergency Management Agency →</a></section>
 <section class="item"><h2>Ocean safety</h2><p>Check surf, shorebreak, currents and beach conditions before entering the water.</p><a href="https://hawaiibeachsafety.com/">Hawaii Beach Safety →</a></section>
 </div></main><footer><div class="wrap">808.news · Verify conditions with the responsible agency before travel.</div></footer></body></html>
+<script>
+(function(){
+var box=document.getElementById('traffic-live');
+var endpoint='https://data.honolulu.gov/resource/ykb6-n5th.json?$limit=100&$order=date%20DESC,time%20DESC';
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+fetch(endpoint,{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(rows){
+if(!Array.isArray(rows))throw new Error('Unexpected data response');
+if(!rows.length){box.innerHTML='No incidents are currently listed in the public dataset.';return;}
+box.className='';box.style.cssText='display:grid;gap:9px';
+box.innerHTML='<p><strong>'+rows.length+' recent records</strong> · Public dataset, not a live emergency dispatch feed</p>'+rows.slice(0,30).map(function(x){return '<article style="padding:11px;border:1px solid var(--line);border-radius:9px;background:#0a1c22"><strong>'+esc(x.type||'Traffic incident')+'</strong><br>'+esc(x.address||x.location||'Location not specified')+'<br><small>'+esc(x.area||'Oʻahu')+' · '+esc(x.date||'')+' '+esc(x.time||'')+'</small></article>';}).join('');
+}).catch(function(e){box.innerHTML='The live public incident feed is temporarily unavailable. <a href="https://data.honolulu.gov/Public-Safety/Traffic-Incidents/ykb6-n5th">Open the official dataset</a>. '+esc(e.message);});
+})();
+</script>
