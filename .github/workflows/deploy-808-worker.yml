@@ -2,8 +2,6 @@ name: Deploy 808.news Worker
 
 on:
   push:
-    branches:
-      - main
     paths:
       - "application/**"
       - ".github/workflows/deploy-808-worker.yml"
