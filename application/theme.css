@@ -748,3 +748,18 @@ mark { background: rgba(245,165,36,.26); color: var(--paper); border-radius: 2px
   .topbar-in { gap: 10px; }
   .topbar-right .clock { display: none; }
 }
+
+
+/* HI 808! palette adaptation for Claudia's live editorial experience */
+:root { --ink:#FFF8E9; --panel:#FFFFFF; --panel-2:#FFF2D5; --panel-3:#FCE8C2; --line:#E8DDC8; --line-soft:#F0E7D8; --paper:#203D3D; --paper-dim:#526C67; --muted:#647A75; --muted-2:#82928B; --live:#C74335; --live-glow:rgba(199,67,53,.22); --signal:#94600D; --verify:#347B52; --developing:#126C70; }
+body { background:var(--hi808-bg,#FFF8E9); color:var(--paper); }
+.topbar { background:rgba(255,248,233,.94); border-bottom-color:var(--line); }
+.brand-mark em { color:#126C70; }
+.nav a { color:var(--muted); }
+.nav a:hover,.nav a.on { color:var(--paper); border-color:#43BFC0; }
+.ticker { background:linear-gradient(90deg,rgba(242,140,117,.16),transparent 50%),#FFF2D5; border-color:var(--line); }
+.ticker-tag { background:#FFF2D5; color:#A94332; border-color:var(--line); }
+.hero,.report,.card { background:#FFFFFF; border-color:var(--line); }
+.hero::after { background:linear-gradient(90deg,#F5C65B,#43BFC0,#F28C75); }
+.report:hover { background:#FFF9EF; border-color:#43BFC0; }
+.chip.on { color:#173C3B; background:#F5C65B; border-color:#F5C65B; }
