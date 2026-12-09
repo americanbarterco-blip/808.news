@@ -2,10 +2,12 @@
 (function () {
   'use strict';
 
+  /* Runtime config is normally loaded by index.html. Keep a same-project fallback so a
+     missing/cached edition-config.js asset cannot disable the entire publication. */
   var EDITION = window.EDITION_CONFIG || {};
-  var SB_URL = EDITION.supabaseUrl || '';
+  var SB_URL = EDITION.supabaseUrl || 'https://kdiwehqtezlhecxsoysj.supabase.co';
   /* Public anon key — safe in the browser. Row Level Security protects the data. */
-  var SB_KEY = EDITION.supabaseAnonKey || '';
+  var SB_KEY = EDITION.supabaseAnonKey || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkaXdlaHF0ZXpsaGVjeHNveXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NDQzOTEsImV4cCI6MjEwNjIyMDM5MX0.upw9MEq05Gs3czsmnknR1d37I2n3a681XzTJU-MGWwE';
   var MEDIA_BASE = SB_URL + '/storage/v1/object/public/808-news-media/';
   var VIDEO_BASE = SB_URL + '/storage/v1/object/public/808-news-video/';
 
