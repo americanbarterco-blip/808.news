@@ -11,7 +11,7 @@ export default {
       if (html.toLowerCase().indexOf("</head>") < 0 || html.includes("hi808-global-brand.js")) {
         return new Response(html, { status: response.status, statusText: response.statusText, headers: response.headers });
       }
-      const assets = '<link rel="stylesheet" href="/hi808-global-brand.css?v=20261209.1"><script src="/hi808-global-brand.js?v=20261209.1" defer></script>';
+      const assets = '<link rel="stylesheet" href="/hi808-global-brand.css?v=20261209.2"><script src="/hi808-global-brand.js?v=20261209.2" defer></script>';
       const headEnd = html.toLowerCase().indexOf("</head>");
       const branded = html.slice(0, headEnd) + assets + html.slice(headEnd);
       const headers = new Headers(response.headers);
