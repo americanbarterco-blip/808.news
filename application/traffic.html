@@ -20,6 +20,8 @@
 <section class="item"><h2>Weather & warnings</h2><p>Official forecasts, watches, warnings and marine weather for the islands.</p><a href="https://www.weather.gov/hfo">NWS Honolulu →</a></section>
 <section class="item"><h2>Emergency information</h2><p>Statewide emergency preparedness, incident information and public alerts.</p><a href="https://dod.hawaii.gov/hiema/">Hawaii Emergency Management Agency →</a></section>
 <section class="item"><h2>Ocean safety</h2><p>Check surf, shorebreak, currents and beach conditions before entering the water.</p><a href="https://hawaiibeachsafety.com/">Hawaii Beach Safety →</a></section>
+<section class="item" style="grid-column:1/-1"><h2>Hawaiʻi official weather alerts</h2><p>Active National Weather Service alerts for the Hawaiian Islands. Severity and expiry are shown when supplied by NWS.</p><div id="hawaii-alerts" class="notice" aria-live="polite">Loading official Hawaii alerts…</div></section>
+<section class="item" style="grid-column:1/-1"><h2>Live road-flow check · TomTom</h2><p>Select an island road area to check the latest speed on a nearby mapped road segment. This is a point sample, not a full-island traffic map.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="flow-area" aria-label="Island road area" style="padding:10px;border-radius:8px;background:#10252c;color:#eef7f5;border:1px solid var(--line)"><option value="21.3069,-157.8583">Oʻahu · Honolulu</option><option value="20.8893,-156.4729">Maui · Kahului</option><option value="19.7297,-155.0900">Hawaiʻi Island · Hilo</option><option value="21.9811,-159.3710">Kauaʻi · Līhuʻe</option><option value="21.0940,-157.0260">Molokaʻi · Kaunakakai</option><option value="20.8270,-156.9230">Lānaʻi · Lānaʻi City</option></select><button id="check-flow" type="button" style="padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#07151b;font-weight:800">Check road flow</button></div><div id="flow-result" class="notice" style="margin-top:12px" aria-live="polite">Choose an area and check current road flow.</div></section>
 </div></main><footer><div class="wrap">808.news · Verify conditions with the responsible agency before travel.</div></footer></body></html>
 <script>
 (function(){
@@ -33,4 +35,18 @@ box.className='';box.style.cssText='display:grid;gap:9px';
 box.innerHTML='<p><strong>'+rows.length+' recent records</strong> · Public dataset, not a live emergency dispatch feed</p>'+rows.slice(0,30).map(function(x){return '<article style="padding:11px;border:1px solid var(--line);border-radius:9px;background:#0a1c22"><strong>'+esc(x.type||'Traffic incident')+'</strong><br>'+esc(x.address||x.location||'Location not specified')+'<br><small>'+esc(x.area||'Oʻahu')+' · '+esc(x.date||'')+' '+esc(x.time||'')+'</small></article>';}).join('');
 }).catch(function(e){box.innerHTML='The live public incident feed is temporarily unavailable. <a href="https://data.honolulu.gov/Public-Safety/Traffic-Incidents/ykb6-n5th">Open the official dataset</a>. '+esc(e.message);});
 })();
+
+var alertsBox=document.getElementById('hawaii-alerts');
+function safeText(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+fetch('/api/traffic/weather',{cache:'no-store'}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'NWS unavailable');return d;});}).then(function(d){
+var rows=d.alerts||[];alertsBox.innerHTML=rows.length?'<p><strong>'+rows.length+' active NWS alerts</strong> · Retrieved '+safeText(new Date(d.retrieved_at).toLocaleString())+'</p>'+rows.map(function(a){return '<article style="padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0"><strong>'+safeText(a.event)+'</strong> · '+safeText(a.severity)+'<p>'+safeText(a.headline)+'</p><small>'+safeText(a.area)+' · Expires '+safeText(a.expires||'not specified')+'</small><p><a href="'+safeText(a.url)+'" target="_blank" rel="noopener">Official alert details</a></p></article>';}).join(''):'No active NWS alerts are currently returned for Hawaii.';
+}).catch(function(e){alertsBox.textContent='Official weather alerts are temporarily unavailable. '+e.message;});
+document.getElementById('check-flow').addEventListener('click',function(){
+var parts=document.getElementById('flow-area').value.split(','),box=document.getElementById('flow-result'),button=this;
+button.disabled=true;box.textContent='Checking TomTom road flow…';
+fetch('/api/traffic/flow?lat='+encodeURIComponent(parts[0])+'&lon='+encodeURIComponent(parts[1]),{cache:'no-store'}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Road-flow service unavailable');return d;});}).then(function(d){
+var delta=d.free_flow_speed_mph?Math.round((1-d.current_speed_mph/d.free_flow_speed_mph)*100):null;
+box.innerHTML='<strong>'+safeText(d.current_speed_mph)+' mph current speed</strong> · '+safeText(d.free_flow_speed_mph)+' mph free-flow speed<br><small>Travel-time confidence: '+safeText(Math.round((d.confidence||0)*100))+'% · Retrieved '+safeText(new Date(d.retrieved_at).toLocaleString())+'</small><p>'+(d.road_closure?'TomTom reports a road closure on this segment.':delta!==null?delta+'% below free-flow speed on this road segment.':'Road-flow sample received.')+'</p>';
+}).catch(function(e){box.textContent=e.message;}).finally(function(){button.disabled=false;});
+});
 </script>
