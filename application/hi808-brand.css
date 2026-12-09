@@ -1,0 +1,65 @@
+
+/* HI 808! — Sunshine Meets Ocean adaptive brand system */
+:root {
+  color-scheme: light;
+  --hi808-sunshine: #F5C65B;
+  --hi808-ocean: #43BFC0;
+  --hi808-coral: #F28C75;
+  --hi808-palm: #80A978;
+  --hi808-sand: #FFF8E9;
+  --hi808-ink: #174B4D;
+  --hi808-accent: var(--hi808-sunshine);
+  --hi808-accent-strong: #B77919;
+  --hi808-bg: #FFF8E9;
+  --hi808-surface: #FFFFFF;
+  --hi808-surface-soft: #FFF2D5;
+  --hi808-line: #E8DDC8;
+  --hi808-text: #203D3D;
+  --hi808-muted: #647A75;
+}
+html[data-hi808-daypart="morning"] {
+  --hi808-accent: #F5C65B; --hi808-accent-strong: #94600D;
+  --hi808-bg: #FFF8E9; --hi808-surface-soft: #FFF0CE;
+}
+html[data-hi808-daypart="afternoon"] {
+  --hi808-accent: #43BFC0; --hi808-accent-strong: #126C70;
+  --hi808-bg: #F1FBF8; --hi808-surface-soft: #DDF5F0;
+}
+html[data-hi808-daypart="evening"] {
+  --hi808-accent: #F28C75; --hi808-accent-strong: #A94332;
+  --hi808-bg: #FFF5EF; --hi808-surface-soft: #FFE5DA;
+}
+html[data-hi808-daypart="night"] {
+  --hi808-accent: #43BFC0; --hi808-accent-strong: #126C70;
+  --hi808-bg: #F1F5F2; --hi808-surface-soft: #E1EFEB;
+}
+body {
+  background: var(--hi808-bg) !important; color: var(--hi808-text) !important;
+  transition: background-color .45s ease, color .35s ease;
+}
+header {
+  background: color-mix(in srgb, var(--hi808-surface) 94%, transparent) !important;
+  border-bottom-color: var(--hi808-line) !important;
+  box-shadow: 0 3px 18px rgba(28, 76, 70, .06);
+}
+.wm, .logo { color: var(--hi808-ink) !important; }
+.wm b { color: var(--hi808-accent-strong) !important; }
+.wm small, .muted, footer { color: var(--hi808-muted) !important; }
+#nav a { color: var(--hi808-ink) !important; }
+#nav a.on, #nav a:hover { color: var(--hi808-accent-strong) !important; border-bottom-color: var(--hi808-accent) !important; }
+.btn { background: var(--hi808-accent) !important; color: #173C3B !important; border: 1px solid var(--hi808-accent) !important; }
+.btn.dark { background: var(--hi808-surface) !important; color: var(--hi808-ink) !important; border-color: var(--hi808-line) !important; }
+.panel, .rail .mini, .quick, .tile, .srch input {
+  background: var(--hi808-surface) !important; color: var(--hi808-text) !important;
+  border-color: var(--hi808-line) !important;
+}
+.badge { background: var(--hi808-accent) !important; color: #173C3B !important; }
+.sech h2 { border-left-color: var(--hi808-accent) !important; color: var(--hi808-ink) !important; }
+input, textarea, select { background: var(--hi808-surface) !important; color: var(--hi808-text) !important; border-color: var(--hi808-line) !important; }
+footer { border-top-color: var(--hi808-line) !important; }
+#bnav { background: rgba(255, 248, 233, .97) !important; border-top-color: var(--hi808-line) !important; }
+#bnav a, #bnav button { color: var(--hi808-ink) !important; }
+:focus-visible { outline-color: var(--hi808-ocean) !important; }
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none !important; }
+}
