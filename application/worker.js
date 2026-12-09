@@ -6,10 +6,23 @@ export default {
       return new Response(JSON.stringify({
         ok: true,
         edition: "808",
-        backendConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY)
+        backendConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY),
+        assetsBindingConfigured: Boolean(env.ASSETS && typeof env.ASSETS.fetch === "function")
       }), {
         headers: {
           "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store"
+        }
+      });
+    }
+
+    // Fail with a useful diagnostic instead of throwing when the ASSETS binding
+    // has not been attached by a successful Wrangler deployment.
+    if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      return new Response("808.news static assets are not configured. Check the Cloudflare Worker ASSETS binding and redeploy.", {
+        status: 503,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
           "cache-control": "no-store"
         }
       });
