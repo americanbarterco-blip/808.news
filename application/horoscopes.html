@@ -75,7 +75,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="/">808.NEWS / HOROSCOPES</a><div class="top-actions"><button class="action language-toggle" id="language-toggle" type="button" aria-label="Change language">Español</button><a class="back" id="back-link" href="/">← Back to 808.news</a></div></header>
-<section class="hero"><div class="seraphina-presence" id="seraphina-presence"><figure class="seraphina-film"><div style="min-height:260px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#252044,#111426);color:#f3d58a;font:700 22px Georgia,serif">✧ Seraphina ✧</div><figcaption>MEET SERAPHINA · YOUR 808.NEWS IN-HOUSE ASTROLOGY GUIDE</figcaption></figure><section id="tab-ask" class="seraphina-chat-panel" aria-labelledby="seraphina-chat-title">
+<section class="hero"><div class="seraphina-presence" id="seraphina-presence"><figure class="seraphina-film"><video controls autoplay muted loop playsinline preload="metadata" aria-label="Meet Seraphina"><source src="/seraphina.mp4" type="video/mp4">Your browser does not support the Seraphina video.</video><figcaption>MEET SERAPHINA · YOUR 808.NEWS IN-HOUSE PSYCHIC</figcaption></figure><section id="tab-ask" class="seraphina-chat-panel" aria-labelledby="seraphina-chat-title">
 <div class="chat-heading"><span class="chat-orb" aria-hidden="true">✧</span><div><h2 id="seraphina-chat-title">Talk with Seraphina</h2><p>Ask your question. She is here with you.</p></div><span class="chat-live"><i></i> READY TO LISTEN</span></div>
 <div class="chat-conversation" id="seraphina-answer" aria-live="polite"><div class="seraphina-message"><span class="message-sigil">S</span><div><strong>Seraphina</strong><p id="seraphina-answer-text">Welcome, dear one. What would you like to explore today? Ask me about your horoscope, relationships, work, or the path ahead.</p></div></div></div>
 <div class="askrow"><input id="seraphina-question" type="text" maxlength="400" aria-label="Your question for Seraphina" placeholder="Ask Seraphina anything…"><button class="action primary" id="ask-seraphina" type="button">Send ✦</button></div>
@@ -273,8 +273,8 @@ else{title='A chance to learn each other\'s language';body='These elements are t
 return '<div class="result"><h3>'+safe(x[2])+' + '+safe(y[2])+': '+title+'</h3><p>'+body+'</p><p><strong>Explore together</strong></p><ul>'+questions.map(q=>'<li>'+q+'</li>').join('')+'</ul><p class="tiny">Traditional Sun-sign symbolism only. A complete synastry reading requires both birth charts and is not calculated in this version.</p></div>';
 }
 $('check-match').addEventListener('click',()=>{$('compat-result').innerHTML=compatibility($('sign-one').value,$('sign-two').value)||'';});
-function loadSaved(){try{const raw=localStorage.getItem('423.seraphina.profile');if(!raw)return;profile=JSON.parse(raw);if(profile.date)$('birth-date').value=profile.date;if(profile.time)$('birth-time').value=profile.time;if(profile.place)$('birth-place').value=profile.place;if(profile.name)$('birth-name').value=profile.name;$('save-profile').checked=true;const s=signForDate(profile.date);if(s){$('sign-one').value=s;activeSign=s;}}catch(e){profile=null;}}
-function clearSaved(){try{localStorage.removeItem('423.seraphina.profile');}catch(e){}profile=null;$('save-profile').checked=false;$('chart-status').textContent=tr('Saved birth details cleared from this browser.','Se borraron los datos de nacimiento guardados en este navegador.');}
+function loadSaved(){try{const raw=localStorage.getItem('808.seraphina.profile');if(!raw)return;profile=JSON.parse(raw);if(profile.date)$('birth-date').value=profile.date;if(profile.time)$('birth-time').value=profile.time;if(profile.place)$('birth-place').value=profile.place;if(profile.name)$('birth-name').value=profile.name;$('save-profile').checked=true;const s=signForDate(profile.date);if(s){$('sign-one').value=s;activeSign=s;}}catch(e){profile=null;}}
+function clearSaved(){try{localStorage.removeItem('808.seraphina.profile');}catch(e){}profile=null;$('save-profile').checked=false;$('chart-status').textContent=tr('Saved birth details cleared from this browser.','Se borraron los datos de nacimiento guardados en este navegador.');}
 $('clear-profile').addEventListener('click',clearSaved);
 function extractPlacements(data){const source=data.planets||data.positions||data.planet_positions||data.bodies||{};const out=[];if(Array.isArray(source)){source.forEach((p,i)=>{if(p&&typeof p==='object')out.push([p.name||p.planet||'Body '+(i+1),p.sign||p.zodiac||p.longitude_sign||'Position returned']);});}else if(source&&typeof source==='object'){Object.entries(source).forEach(([name,p])=>{if(p&&typeof p==='object')out.push([name,p.sign||p.zodiac||p.longitude_sign||(p.longitude!==undefined?p.longitude+'°':'Position returned')]);else if(typeof p==='string')out.push([name,p]);});}return out;}
 async function calculateChart(){const date=$('birth-date').value,time=$('birth-time').value,place=$('birth-place').value.trim();if(!date||!time||place.length<2){$('chart-status').textContent=tr('Enter your birth date, local time and birthplace first.','Introduce primero tu fecha, hora y lugar de nacimiento.');return;}
@@ -285,7 +285,7 @@ const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+enc
 const loc=locations[0];$('chart-status').textContent=tr('Calculating planetary positions…','Calculando las posiciones planetarias…');
 const response=await fetch(API+'/natal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({year,month,day,hour,minute,lat:loc.latitude,lon:loc.longitude})});if(!response.ok)throw Error(tr('Chart service returned ','El servicio de la carta respondió ')+response.status+tr('. Please try again.','. Inténtalo de nuevo.'));const chart=await response.json();natalChart=chart;
 const placements=extractPlacements(chart);const placeLabel=[loc.name,loc.admin1,loc.country].filter(Boolean).join(', ');
-if($('save-profile').checked){profile={date,time,place,name:$('birth-name').value.trim()};try{localStorage.setItem('423.seraphina.profile',JSON.stringify(profile));}catch(e){$('chart-status').textContent='Chart calculated, but this browser could not save the profile.';}}
+if($('save-profile').checked){profile={date,time,place,name:$('birth-name').value.trim()};try{localStorage.setItem('808.seraphina.profile',JSON.stringify(profile));}catch(e){$('chart-status').textContent='Chart calculated, but this browser could not save the profile.';}}
 const sun=signForDate(date);if(sun){activeSign=sun;$('sign-one').value=sun;}
 $('chart-result').innerHTML='<div class="result"><h3>'+tr('Your birth chart is ready','Tu carta natal está lista')+'</h3><p class="muted">'+safe($('birth-name').value.trim()||tr('Your chart','Tu carta'))+' · '+safe(placeLabel)+' · '+safe(date)+' '+tr('at','a las')+' '+safe(time)+'</p>'+(sun?'<p>'+tr('Your Sun sign by birth date:','Tu signo solar según tu fecha de nacimiento:')+' <strong>'+safe(language==='es'?signNamesEs[sun]:getSign(sun)[2])+'</strong>.</p>':'')+(placements.length?'<div class="placementgrid">'+placements.map(([n,v])=>'<div class="placement"><b>'+safe(n)+'</b>'+safe(v)+'</div>').join('')+'</div>':'<p>'+tr('Chart calculations returned successfully. The service response is available for interpretation, but its placement fields were not in the expected format.','El cálculo de la carta terminó correctamente. La respuesta del servicio está disponible para interpretarla, pero los campos de posiciones no tienen el formato esperado.')+'</p>')+'<p class="tiny">'+tr('Calculated by CosmyDay using Swiss Ephemeris. Birth time is interpreted as local time at the selected coordinates. A birth time that is unknown or approximate can change the houses and Ascendant.','Calculada por CosmyDay con Swiss Ephemeris. La hora de nacimiento se interpreta como hora local en las coordenadas seleccionadas. Si la hora es desconocida o aproximada, las casas y el ascendente pueden variar.')+'</p></div>';
 $('chart-status').textContent=tr('Chart calculated successfully.','La carta se calculó correctamente.');
@@ -295,20 +295,22 @@ $('calculate-chart').addEventListener('click',calculateChart);
 const prompts=['What should I pay attention to today?','How can I approach a relationship conversation?','What energy should I bring to my work?','What can help me find balance?'];
 async function askSeraphina(){
 const q=$('seraphina-question').value.trim();
-if(!q){$('seraphina-answer-text').textContent=tr('Tell me what is on your mind, and we will begin there.','Cuéntame qué tienes en mente y comenzaremos por ahí.');$('seraphina-answer').classList.remove('hidden');return;}
-const button=$('ask-seraphina');button.disabled=true;button.textContent=tr('Thinking…','Pensando…');
-$('seraphina-answer-text').textContent=tr('Seraphina and Claudia are considering your question…','Seraphina y Claudia están considerando tu pregunta…');$('seraphina-answer').classList.remove('hidden');
-const activeReadings=language==='es'?(edition?.translations?.es?.signs||edition?.signs):(edition?.signs);const reading=activeSign&&activeReadings?.[activeSign]?activeReadings[activeSign]:null;
+if(!q){$('seraphina-answer-text').textContent=tr('Tell me what is on your mind, and we will begin there.','Cuéntame qué tienes en mente y comenzaremos por ahí.');return;}
+const button=$('ask-seraphina');button.disabled=true;button.textContent=tr('Listening…','Escuchando…');
+$('seraphina-answer-text').textContent=tr('Seraphina is considering your question…','Seraphina está considerando tu pregunta…');
+const activeReadings=language==='es'?(edition?.translations?.es?.signs||edition?.signs):(edition?.signs);
+const reading=activeSign&&activeReadings?.[activeSign]?activeReadings[activeSign]:null;
 try{
-const response=await fetch('/api/seraphina/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,sign:activeSign,reading})});
+const response=await fetch('/api/seraphina/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,sign:activeSign,reading,language})});
 const data=await response.json().catch(()=>({}));
-if(!response.ok)throw new Error(data.error||tr('Seraphina is not configured yet.','Seraphina aún no está configurada.'));
-$('seraphina-answer-text').textContent=data.answer||tr('No answer was returned.','No se recibió respuesta.');
+if(!response.ok)throw new Error(data.error||'Seraphina could not connect right now.');
+$('seraphina-answer-text').textContent=data.answer||tr('Seraphina could not complete that reading.','Seraphina no pudo completar esa lectura.');
 $('seraphina-question').value='';
 }catch(error){$('seraphina-answer-text').textContent=(error.message||tr('Seraphina could not connect.','Seraphina no pudo conectarse.'))+' '+tr('Please try again.','Inténtalo de nuevo.');}
 finally{button.disabled=false;button.textContent=tr('Ask','Preguntar');}
 }
-$('ask-seraphina').addEventListener('click',askSeraphina);$('seraphina-question').addEventListener('keydown',e=>{if(e.key==='Enter')askSeraphina();});
+$('ask-seraphina').addEventListener('click',askSeraphina);
+$('seraphina-question').addEventListener('keydown',e=>{if(e.key==='Enter')askSeraphina();});
 loadDaily();populateSignSelects();loadSaved();applyLanguage();
 })();
 </script>
