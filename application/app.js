@@ -261,7 +261,7 @@
           '<div class="row-actions"><button class="btn" data-submit="news">Submit a Story</button><a class="btn dark" href="#/community">Visit citizen808report</a></div></div>';
       }
       out += quick;
-      out += '<section class="outdoors-home-feature" aria-label="808 Outdoors adventure hub"><div class="outdoors-home-copy"><span class="outdoors-home-kicker">808.news • OUTDOOR ADVENTURES</span><h2>Make your next day outside count.</h2><p>Explore Hawaii hiking trails, campgrounds, fishing and boating, waterfalls, scenic coastlines, native birds and wildlife sanctuaries.</p><div class="outdoors-home-links"><a href="/outdoors.html">Explore 808 Outdoors →</a><a href="/outdoors.html#planner">Build a trip plan</a><a href="/outdoors.html#seasons">Season calendar</a></div></div><div class="outdoors-home-icons" aria-hidden="true"><span>🦌</span><span>🎣</span><span>⛺</span><span>🥾</span><span>🦅</span><span>🌄</span></div></section>';
+      out += '<section class="outdoors-home-feature" aria-label="808 Outdoors adventure hub"><div class="outdoors-home-copy"><span class="outdoors-home-kicker">HI808.news • ISLAND ADVENTURES</span><h2>Make your next day outside count.</h2><p>Explore Hawaii hiking trails, campgrounds, fishing and boating, waterfalls, scenic coastlines, native birds and wildlife sanctuaries.</p><div class="outdoors-home-links"><a href="/outdoors.html">Explore HI808 Outdoors →</a><a href="/outdoors.html#planner">Build a trip plan</a><a href="/outdoors.html#seasons">Season calendar</a></div></div><div class="outdoors-home-icons" aria-hidden="true"><span>🦌</span><span>🎣</span><span>⛺</span><span>🥾</span><span>🦅</span><span>🌄</span></div></section>';
 
       var allG = (r[4] && r[4].data) || [];
       var liveG = allG.filter(function (g) { return g.status === 'in'; });
@@ -312,7 +312,8 @@
           mini: '<a class="mini" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><div><span class="badge">' + kicker + '</span><h3>' + heading + '</h3><p class="muted">' + areaName + ' · ' + byline + ' · ' + when + '</p></div></a>'
         };
       });
-      latestItems = latestItems.concat(recentField, externalWire).sort(function (x, y) { return y.stamp - x.stamp; });
+      /* Hold third-party wire items until each record is verified as Hawaiʻi-relevant. */
+      latestItems = latestItems.concat(recentField).sort(function (x, y) { return y.stamp - x.stamp; });
       if (latestItems.length) {
         out += '<div class="sech"><h2>Latest</h2><a href="#/news">More news →</a></div><div class="g4">' +
           latestItems.slice(0, 4).map(function (item) { return item.tile; }).join('') + '</div>';
