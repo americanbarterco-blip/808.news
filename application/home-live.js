@@ -1,4 +1,4 @@
-/* 808.news — homepage live block: Hawaii news video, island reports and traffic.
+/* HI808.news — homepage live block: Hawaii news video, island reports and traffic.
    Loaded by index.html after app.js. Injects itself at the top of #app on the home route. */
 (function () {
   'use strict';
@@ -398,7 +398,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
     var el = root.querySelector('.hl-claudia'); if (!el) return;
     var cutoff = Date.now() - CFG.claudiaFreshHours * 3600e3, hdr = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
     var live = (SB_URL && SB_KEY) ? fetch(SB_URL + '/rest/v1/808_news_reports?select=id,kind,dateline,headline,ts&published=eq.true&ts=gte.' + encodeURIComponent(new Date(cutoff).toISOString()) + '&order=ts.desc&limit=12', { headers: hdr, cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('reports ' + r.status); return r.json(); }).catch(function () { return null; });
+      .then(function (r) { if (!r.ok) throw new Error('reports ' + r.status); return r.json(); }).catch(function () { return null; }) : Promise.resolve(null);
     var file = fetch(CFG.feedUrl + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); }).catch(function () { return null; });
     Promise.all([live, file]).then(function (x) {
@@ -497,7 +497,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
       '<div class="hl-video" id="hlVideo"></div></div>' +
       '<div class="hl-side">' +
       '<div class="hl"><div class="hl-h"><h2>⚡ Claudia’s Report</h2><span class="hl-acts"><span class="muted hl-cstamp"></span><a href="' + esc(CFG.claudiaUrl) + '" style="font-size:12px;text-decoration:underline">Live Wire · All reports →</a></span></div>' +
-      (CFG.claudiaImage ? '<div style="padding:12px 14px 0"><div class="hl-video" style="aspect-ratio:16/9;border-radius:12px"><img src="' + esc(CFG.claudiaImage) + '" alt="Claudia Green at the 808.news Hawaii newsroom (illustration)" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%"><button type="button" class="cg-snd" style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:99px;padding:7px 11px;font:600 12px system-ui;cursor:pointer">Enable voice</button></div><div class="hl-note" style="padding:6px 0 0">Claudia Green, 808.news’s AI correspondent. Illustration. <a href="#/tip" style="text-decoration:underline">Send Claudia a tip</a></div></div>' : '') +
+      (CFG.claudiaImage ? '<div style="padding:12px 14px 0"><div class="hl-video" style="aspect-ratio:16/9;border-radius:12px"><img src="' + esc(CFG.claudiaImage) + '" alt="Claudia Green at the HI808.news Hawaii newsroom (illustration)" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%"><button type="button" class="cg-snd" style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:99px;padding:7px 11px;font:600 12px system-ui;cursor:pointer">Enable voice</button></div><div class="hl-note" style="padding:6px 0 0">Claudia Green, HI808.news’s AI correspondent. Illustration. <a href="#/tip" style="text-decoration:underline">Send Claudia a tip</a></div></div>' : '') +
       '<div class="hl-claudia"><div class="hl-note">Loading…</div></div></div>' +
       '<div class="hl"><div class="hl-h"><h2>Traffic · Hawaii</h2><span class="hl-acts"><span class="muted hl-stamp"></span><button type="button" class="hl-view" data-view="list" aria-pressed="true">List</button><button type="button" class="hl-view" data-view="map" aria-pressed="false">Map</button><button type="button" class="hl-refresh">Refresh</button></span></div>' +
       '<div class="hl-chips"></div><div class="hl-list" aria-live="polite"></div>' +

@@ -1,5 +1,5 @@
 import { handleSeraphinaChat } from "./seraphina-chat.js";
-// 808.news static asset worker. Uses the shared 423.rent Supabase project with 808-prefixed tables and dedicated 808 storage buckets; never place service-role keys in this public Worker config.
+// HI808.news static asset worker. Uses the shared 423.rent Supabase project with 808-prefixed tables and dedicated 808 storage buckets; never place service-role keys in this public Worker config.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -43,7 +43,7 @@ export default {
     }
     if (url.pathname === "/api/horoscopes/daily.json") {
       if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
-      const cacheKey=new Request("https://808.news/__cache/horoscopes/daily/"+new Date().toISOString().slice(0,10));
+      const cacheKey=new Request("https://hi808.news/__cache/horoscopes/daily/"+new Date().toISOString().slice(0,10));
       const cache=caches.default;
       const cached=await cache.match(cacheKey);if(cached)return cached;
       const apiKey=String(env.GEMINI_API_KEY||env.GOOGLE_AI_API_KEY||"").trim();
@@ -71,7 +71,7 @@ export default {
       if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
       try {
         const upstream = await fetch("https://api.weather.gov/alerts/active?area=HI", {
-          headers:{Accept:"application/geo+json","User-Agent":"808.news Hawaii Traffic Center (https://808.news/traffic)"},
+          headers:{Accept:"application/geo+json","User-Agent":"HI808.news Hawaii Traffic Center (https://hi808.news/traffic)"},
           signal:AbortSignal.timeout(9000)
         });
         if (!upstream.ok) return new Response(JSON.stringify({ok:false,error:"National Weather Service returned HTTP "+upstream.status}),{status:502,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
@@ -94,7 +94,7 @@ export default {
       if(z<5||z>18||x<0||y<0||x>=2**z||y>=2**z) return new Response("Invalid tile coordinates",{status:400});
       const key=String(env.TOMTOM_API_KEY||"").trim();
       if(!key) return new Response("Traffic map is not configured. Add TOMTOM_API_KEY as a Worker secret.",{status:503,headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});
-      const cacheKey=new Request("https://808.news/__traffic_tiles/"+kind+"/"+z+"/"+x+"/"+y+".png");
+      const cacheKey=new Request("https://hi808.news/__traffic_tiles/"+kind+"/"+z+"/"+x+"/"+y+".png");
       const cache=caches.default;const cached=await cache.match(cacheKey);if(cached)return cached;
       const upstreamUrl=kind==="flow"
         ? "https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/"+z+"/"+x+"/"+y
@@ -133,7 +133,7 @@ export default {
     // Fail with a useful diagnostic instead of throwing when the ASSETS binding
     // has not been attached by a successful Wrangler deployment.
     if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
-      return new Response("808.news static assets are not configured. Check the Cloudflare Worker ASSETS binding and redeploy.", {
+      return new Response("HI808.news static assets are not configured. Check the Cloudflare Worker ASSETS binding and redeploy.", {
         status: 503,
         headers: {
           "content-type": "text/plain; charset=utf-8",

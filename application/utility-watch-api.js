@@ -1,4 +1,4 @@
-// 808.news utility API is intentionally unavailable until Hawaii-specific providers
+// HI808.news utility API is intentionally unavailable until Hawaii-specific providers
 // and island-level service-area data are validated. Never serve Tennessee outage data
 // from the copied 423.news utility implementation.
 function unavailable() {

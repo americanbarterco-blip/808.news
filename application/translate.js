@@ -1,4 +1,4 @@
-/* 808.news native bilingual navigation. No third-party page translation widget. */
+/* HI808.news native bilingual navigation. No third-party page translation widget. */
 (function () {
   'use strict';
   if (window.__t808LanguageSwitch) return;

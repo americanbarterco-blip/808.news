@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hawaii Local News & Breaking Updates | 808.news</title>
+<title>Hawaii Local News & Breaking Updates | HI808.news</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050b12">
 <meta name="description" content="Read local news from Oahu, Maui, Hawaii Island, Kauai, Molokai, Lanai, Niihau and Kahoolawe. Follow verified reporting, public-safety updates, schools, government, sports and community developments across the Hawaiian Islands.">
-<link rel="canonical" href="https://808.news/news">
-<link rel="alternate" hreflang="en" href="https://808.news/news">
-<link rel="alternate" hreflang="es" href="https://808.news/es/noticias">
-<link rel="alternate" hreflang="x-default" href="https://808.news/news">
+<link rel="canonical" href="https://hi808.news/news">
+<link rel="alternate" hreflang="en" href="https://hi808.news/news">
+<link rel="alternate" hreflang="es" href="https://hi808.news/es/noticias">
+<link rel="alternate" hreflang="x-default" href="https://hi808.news/news">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<meta property="og:site_name" content="808.news">
+<meta property="og:site_name" content="HI808.news">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hawaii Local News & Breaking Updates | 808.news">
+<meta property="og:title" content="Hawaii Local News & Breaking Updates | HI808.news">
 <meta property="og:description" content="Verified local reporting across the Hawaiian Islands.">
-<meta property="og:url" content="https://808.news/news">
-<meta property="og:image" content="https://808.news/icon-512.png">
+<meta property="og:url" content="https://hi808.news/news">
+<meta property="og:image" content="https://hi808.news/icon-512.png">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@808news">
@@ -38,13 +38,13 @@
 <script src="translate.js?v=20261208.4" defer></script></head>
 <body>
 <header><div class="wrap"><div class="bar">
-  <a href="index.html" class="logo" aria-label="808.news home"><span class="wm"><span><b>808</b>.news</span><small>LOCAL NEWS</small></span></a>
+  <a href="index.html" class="logo" aria-label="HI808.news home"><span class="wm"><span><b>808</b>.news</span><small>LOCAL NEWS</small></span></a>
 </div><nav id="nav"><a href="index.html">Home</a><a href="/news" class="on">News</a><a href="live-wire.html">Claudia Green</a><a href="traffic.html">Traffic</a><a href="checkpoints.html">Checkpoints</a><a href="index.html#/sports">Local Sports</a><a href="/events">Events</a><a href="hotspots.html">Hot Spots</a><a href="community.html">citizen808report</a></nav></div></header>
 
 <main><div class="wrap">
   <h1>Local News Across the Hawaiian Islands</h1>
   <p class="muted">Independent local coverage for Honolulu, Hilo, Oahu, Maui, Hawaii Island, Kauai, Molokai, Lanai, Niihau and Kahoolawe.</p>
-  <p>808.news covers the communities of Southeast Hawaii with local reporting on public decisions, schools, public safety, roads, weather, local sports and community life. Reporting expands island by island as local sources, contributors and verified information become available.</p>
+  <p>HI808.news covers the communities of Southeast Hawaii with local reporting on public decisions, schools, public safety, roads, weather, local sports and community life. Reporting expands island by island as local sources, contributors and verified information become available.</p>
   <nav aria-label="Local news by area"><strong>Choose your local coverage:</strong> <a href="/hawaii-island.html">Hawaii Island</a> · <a href="/maui.html">Maui County</a> · <a href="/kauai.html">Kauai</a> · <a href="/areas">All island coverage areas</a>.</nav>
   <p>Stories are updated as information is verified. Developing public-safety reports are distinguished from confirmed facts; readers can use the <a href="/live-wire">Live Wire</a> for developing updates and the <a href="/traffic">traffic page</a> for road information.</p>
 
@@ -56,7 +56,7 @@
   <div id="newsList" class="news-grid"><p class="muted">Loading local stories&hellip;</p></div>
 </div></main>
 
-<footer><div class="wrap">&copy; 808.news — Independent local reporting for the Hawaiian Islands.</div></footer>
+<footer><div class="wrap">&copy; HI808.news — Independent local reporting for the Hawaiian Islands.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="edition-config.js?v=20261208.4"></script>
@@ -95,7 +95,7 @@
       var rows=(results[0].data||[]).map(function(x){return {type:'story',date:x.created_at,data:x};})
         .concat((results[1].data||[]).map(function(x){return {type:'wire',date:x.published_at,data:x};}))
         .sort(function(a,b){return new Date(b.date)-new Date(a.date);});
-      el.innerHTML=rows.length?rows.map(function(x){return x.type==='wire'?wireCard(x.data):card(x.data);}).join(''):'<p class="muted">No published stories or source headlines yet. Check back as 808.news adds verified reporting from across the islands.</p>';
+      el.innerHTML=rows.length?rows.map(function(x){return x.type==='wire'?wireCard(x.data):card(x.data);}).join(''):'<p class="muted">No published stories or source headlines yet. Check back as HI808.news adds verified reporting from across the islands.</p>';
     }).catch(function(e){el.innerHTML='<p class="muted">News could not load: '+esc(e.message||'connection error')+' <button type="button" id="newsRetry">Try again</button></p>';var b=document.getElementById('newsRetry');if(b)b.onclick=load;});
   }
   load();

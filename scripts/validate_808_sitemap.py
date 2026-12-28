@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 808.news sitemap against files in the standalone application."""
+"""Validate the HI808.news sitemap against files in the standalone application."""
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "application"
 SITEMAP = APP / "sitemap.xml"
-EXPECTED_HOST = "https://808.news/"
+EXPECTED_HOST = "https://hi808.news/"
 
 def resolve_path(url_path: str):
     relative = url_path.lstrip("/")
@@ -47,7 +47,7 @@ def main():
         for error in errors:
             print("ERROR:", error)
         return 1
-    print(f"OK: {len(urls)} canonical 808.news sitemap URLs resolve to application files")
+    print(f"OK: {len(urls)} canonical HI808.news sitemap URLs resolve to application files")
     return 0
 
 if __name__ == "__main__":

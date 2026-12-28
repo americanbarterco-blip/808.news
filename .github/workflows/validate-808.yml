@@ -1,4 +1,4 @@
-name: Validate 808.news
+name: Validate HI808.news
 
 on:
   push:

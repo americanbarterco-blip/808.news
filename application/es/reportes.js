@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var DATA_URL = '/es/reportes.json';
-  var ROOT = 'https://808.news';
+  var ROOT = 'https://hi808.news';
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -101,8 +101,8 @@
       dateModified: r.updated_at || r.published_at || r.ts || undefined,
       mainEntityOfPage: canonical,
       articleSection: r.section || 'Noticias locales',
-      author: { '@type': 'Organization', name: r.author || 'Redacción de 808.news' },
-      publisher: { '@type': 'NewsMediaOrganization', name: '808.news', url: ROOT }
+      author: { '@type': 'Organization', name: r.author || 'Redacción de HI808.news' },
+      publisher: { '@type': 'NewsMediaOrganization', name: 'HI808.news', url: ROOT }
     };
     var jsonld = document.getElementById('esArticleSchema');
     if (jsonld) jsonld.textContent = JSON.stringify(schema);
@@ -117,13 +117,13 @@
     target.innerHTML =
       '<div class="es-article-kicker">' + esc(r.section || 'Noticias locales') + (r.dateline ? ' · ' + esc(r.dateline) : '') + '</div>' +
       '<h1>' + esc(r.title) + '</h1>' +
-      '<p class="es-article-date">' + esc(date(r.published_at || r.ts)) + (r.author ? ' · Por ' + esc(r.author) : ' · Redacción de 808.news') + '</p>' +
+      '<p class="es-article-date">' + esc(date(r.published_at || r.ts)) + (r.author ? ' · Por ' + esc(r.author) : ' · Redacción de HI808.news') + '</p>' +
       (image ? '<figure><img src="' + esc(image) + '" alt="' + esc(r.image_alt || r.title) + '"><figcaption>' + esc(r.image_caption || '') + '</figcaption></figure>' : '') +
       (r.summary ? '<p class="es-article-summary">' + esc(r.summary) + '</p>' : '') +
       '<div class="es-article-body">' + body + '</div>' +
       (sources ? '<section class="es-sources"><h2>Fuentes y documentos</h2><ul>' + sources + '</ul></section>' : '') +
       (english ? '<p class="es-english-link"><a href="' + esc(english) + '" lang="en">Leer la versión original en inglés</a></p>' : '') +
-      '<p class="es-accuracy">808.news distingue la información confirmada de los reportes preliminares. Si hay una emergencia, llama al 911.</p>' +
+      '<p class="es-accuracy">HI808.news distingue la información confirmada de los reportes preliminares. Si hay una emergencia, llama al 911.</p>' +
       '<a class="es-read" href="/es/noticias.html">← Volver a Noticias 808</a>';
   }
   load().then(function (rows) { renderList(rows); renderArticle(rows); }).catch(function (error) {
