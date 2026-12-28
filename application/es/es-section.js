@@ -1,4 +1,4 @@
-/* Spanish newsroom feeds for 808.news. Original-source language is always disclosed. */
+/* Spanish newsroom feeds for HI808.news. Original-source language is always disclosed. */
 (function () {
   'use strict';
   var host = document.getElementById('es-feed');

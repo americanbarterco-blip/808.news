@@ -1,4 +1,4 @@
-/* 808.news — live 5-day forecast board (built from the 808.news forecast template), forecast video stage,
+/* HI808.news — live 5-day forecast board (built from the HI808.news forecast template), forecast video stage,
    and the editor upload panel. Mounts itself wherever it finds [data-fx="board" | "videos" | "editor"],
    and puts a forecast section on the home page, right under the live news block. */
 (function () {
@@ -164,11 +164,11 @@
   function mountBoard(el) {
     var cityName = el.getAttribute('data-city') || saved() || 'Honolulu';
     var showChips = el.getAttribute('data-chips') === '1';
-    el.innerHTML = '<div class="fx-alerts"></div><div class="fx-board"><div class="fx-head"><div class="fx-brand">808.NEWS WEATHER · HAWAII</div>' +
+    el.innerHTML = '<div class="fx-alerts"></div><div class="fx-board"><div class="fx-head"><div class="fx-brand">HI808.NEWS WEATHER · HAWAII</div>' +
       '<div class="fx-city" aria-live="polite"></div></div>' +
       '<div class="fx-rain" role="status" hidden></div>' +
       '<div class="fx-cards" role="list"><div class="fx-wait">Loading the forecast…</div></div>' +
-      '<div class="fx-foot"><div class="fx-brand-foot">808.news · Stay weather ready</div></div></div>' +
+      '<div class="fx-foot"><div class="fx-brand-foot">HI808.news · Stay weather ready</div></div></div>' +
       (showChips ? '<div class="fx-chips" role="group" aria-label="Choose a city"></div>' : '') +
       '<div class="fx-notify"></div><div class="fx-meta"></div>';
     var alertsEl = el.querySelector('.fx-alerts'), rainEl = el.querySelector('.fx-rain'), cardsEl = el.querySelector('.fx-cards'), cityEl = el.querySelector('.fx-city'), chipsEl = el.querySelector('.fx-chips'), meta = el.querySelector('.fx-meta');
@@ -225,7 +225,7 @@
     return fetch(url, { headers: h }).then(function (r) { if (!r.ok) throw new Error('videos ' + r.status); return r.json(); });
   }
   function stageHtml(v) {
-    var tag = '<div class="fx-lt"><span class="fx-lt-a">808.NEWS WEATHER</span><span class="fx-lt-b">' + esc(v.title) + '</span></div>';
+    var tag = '<div class="fx-lt"><span class="fx-lt-a">HI808.NEWS WEATHER</span><span class="fx-lt-b">' + esc(v.title) + '</span></div>';
     if (v.provider === 'file') {
       return '<div class="fx-stage"><canvas class="fx-amb" aria-hidden="true"></canvas><video class="fx-vid" controls playsinline preload="metadata" src="' + esc(v.ref) + '"></video>' + tag + '</div>';
     }

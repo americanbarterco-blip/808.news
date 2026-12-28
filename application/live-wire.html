@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FFF8E9">
 <title>Claudia Green Live Wire | HI 808!</title>
 <meta name="description" content="Claudia Green's published Hawaii newsroom reports and stories from across the eight Hawaiian island areas.">
-<link rel="canonical" href="https://808.news/live-wire">
-<link rel="alternate" hreflang="en" href="https://808.news/live-wire">
-<link rel="alternate" hreflang="es" href="https://808.news/es/live-wire">
+<link rel="canonical" href="https://hi808.news/live-wire">
+<link rel="alternate" hreflang="en" href="https://hi808.news/live-wire">
+<link rel="alternate" hreflang="es" href="https://hi808.news/es/live-wire">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="hi808-brand.css?v=20261209.1"><script src="hi808-brand.js?v=20261209.1" defer></script>
 <script src="translate.js?v=20261208.4" defer></script>
 <style>
@@ -34,13 +34,13 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="bar"><a href="index.html" class="logo" aria-label="808.news home"><span class="wm"><span><b>808</b>.news</span><small>CLAUDIA GREEN</small></span></a></div>
+<header><div class="wrap"><div class="bar"><a href="index.html" class="logo" aria-label="HI808.news home"><span class="wm"><span><b>808</b>.news</span><small>CLAUDIA GREEN</small></span></a></div>
 <nav id="nav"><a href="index.html">Home</a><a href="news.html">News</a><a href="live-wire.html" class="on">Claudia Green</a><a href="traffic.html">Traffic</a><a href="checkpoints.html">Road Safety</a><a href="events.html">Events</a><a href="community.html">Community Reports</a></nav></div></header>
 <main>
 <section class="hero">
-<div class="eyebrow">808.news · newsroom desk</div>
+<div class="eyebrow">HI808.news · newsroom desk</div>
 <h1>Claudia Green Live Wire</h1>
-<p>Published newsroom reports and verified 808.news stories from across Hawaii. Developing information is labeled clearly and is not presented as confirmed until verified.</p>
+<p>Published newsroom reports and verified HI808.news stories from across Hawaii. Developing information is labeled clearly and is not presented as confirmed until verified.</p>
 <div class="actions"><a href="index.html#/community">Send Claudia a tip</a><a class="secondary" href="news.html">Browse all news</a></div>
 </section>
 <div class="status"><strong>Service status:</strong> The 808 editorial feed is connected. Live scanner audio, official dispatch/CAD integrations, and automatic audio transcription are not connected yet. This page will not display unverified scanner claims or data from another region. For emergencies, call 911.</div>
@@ -49,7 +49,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
 </div>
 <div id="feed" class="feed" aria-live="polite"><div class="empty">Loading the 808 newsroom feed…</div></div>
 </main>
-<footer><div class="wrap">© 808.news — Independent reporting across the Hawaiian Islands. Claudia Green's published newsroom feed.</div></footer>
+<footer><div class="wrap">© HI808.news — Independent reporting across the Hawaiian Islands. Claudia Green's published newsroom feed.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="edition-config.js?v=20261208.4"></script>
 <script>
@@ -67,7 +67,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
  function storyCard(p){
   var href='story.html?slug='+encodeURIComponent(p.slug||'');
   var body=String(p.body||'').replace(/\[\[gps:[^\]]+\]\]/g,' ').trim().slice(0,280);
-  return '<article class="item"><div class="meta"><span class="tag">'+esc(p.section||'808 News')+'</span><span>'+esc(p.author_name||'808.news Desk')+'</span><time>'+esc(ago(p.created_at))+'</time></div><h2>'+esc(p.title||'808 newsroom story')+'</h2><p>'+esc(body)+'</p><a href="'+esc(href)+'">Read full story →</a></article>';
+  return '<article class="item"><div class="meta"><span class="tag">'+esc(p.section||'808 News')+'</span><span>'+esc(p.author_name||'HI808.news Desk')+'</span><time>'+esc(ago(p.created_at))+'</time></div><h2>'+esc(p.title||'808 newsroom story')+'</h2><p>'+esc(body)+'</p><a href="'+esc(href)+'">Read full story →</a></article>';
  }
  Promise.all([
   db.from('808_news_reports').select('id,ts,kind,dateline,confidence,headline,summary,safety,published,publish_after').eq('published',true).order('ts',{ascending:false}).limit(30),
@@ -78,7 +78,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
   var reports=(results[0].data||[]).map(function(x){return Object.assign({type:'report',date:x.ts},x);});
   var stories=(results[1].data||[]).map(function(x){return Object.assign({type:'story',date:x.created_at},x);});
   var all=reports.concat(stories).sort(function(a,b){return new Date(b.date)-new Date(a.date);});
-  el.innerHTML=all.length?all.map(function(x){return x.type==='report'?reportCard(x):storyCard(x);}).join(''):'<div class="empty">No published newsroom items yet. As 808.news publishes verified reports and stories, they will appear here.</div>';
+  el.innerHTML=all.length?all.map(function(x){return x.type==='report'?reportCard(x):storyCard(x);}).join(''):'<div class="empty">No published newsroom items yet. As HI808.news publishes verified reports and stories, they will appear here.</div>';
  }).catch(function(e){el.innerHTML='<div class="empty">The 808 newsroom feed could not load: '+esc(e.message||'connection error')+'. <button type="button" id="retryFeed">Try again</button></div>';var b=document.getElementById('retryFeed');if(b)b.onclick=function(){location.reload();};});
 })();
 </script>

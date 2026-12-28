@@ -1,4 +1,4 @@
-/* 808.news — site-wide categorized editorial imagery from Claudia's 95-image library.
+/* HI808.news — site-wide categorized editorial imagery from Claudia's 95-image library.
    Original publisher imagery always wins. Library assets are illustrative only. */
 (function () {
   'use strict';
@@ -166,7 +166,7 @@
     fig.className = 'cg-editorial-figure ' + (className || '');
     var img = document.createElement('img');
     img.src = item.data;
-    img.alt = item.title || '808.news editorial illustration';
+    img.alt = item.title || 'HI808.news editorial illustration';
     img.loading = 'lazy';
     img.decoding = 'async';
     var caption = document.createElement('figcaption');
@@ -331,7 +331,7 @@
     }));
     return window.ClaudiaImageLibrary;
   }).catch(function (error) {
-    console.warn('[808.news] Image library unavailable after ZIP retry and embedded-catalog fallback; text and source links remain available.', error);
+    console.warn('[HI808.news] Image library unavailable after ZIP retry and embedded-catalog fallback; text and source links remain available.', error);
     window.dispatchEvent(new CustomEvent('423:image-library-unavailable'));
     throw error;
   });

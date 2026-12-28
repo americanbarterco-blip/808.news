@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<title>Island Conditions | HI808.news</title>
+<meta name="description" content="Current weather and National Weather Service warnings for the Hawaiian Islands.">
+<link rel="canonical" href="https://hi808.news/conditions">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="HI808.news"><meta property="og:type" content="website">
+<meta property="og:title" content="Island Conditions | HI808.news"><meta property="og:description" content="Current weather and National Weather Service warnings for the Hawaiian Islands.">
+<meta property="og:url" content="https://hi808.news/conditions"><meta property="og:image" content="https://hi808.news/icon-512.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+.aw{max-width:1080px;margin:24px auto;padding:0 16px 52px}
+.hero,.card,.note{background:#0d1c2a;color:#edf5fb;border:1px solid #29445b;border-radius:14px;padding:18px}
+.hero{margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.6rem)}.hero p,.card p{color:#c5d2df;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+a.card{display:block;text-decoration:none}.card h2,.card h3{margin:0 0 7px;font-size:1.1rem}
+.note{border-left:4px solid #e6b94e;margin-top:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="bar"><a href="/" class="logo" aria-label="HI808.news home"><span>HI808.news</span></a><nav id="nav"><a href="/">Home</a><a href="/news">News</a><a href="/alerts">Alerts</a><a href="/conditions">Conditions</a><a href="/traffic">Traffic</a></nav></div></div></header>
+<main class="aw">
+<section class="hero"><h1>Island Conditions</h1><p id="stamp">Loading…</p></section>
+<h2>Warnings and advisories</h2>
+<div id="alerts" class="grid" aria-live="polite"></div>
+<h2>Weather now</h2>
+<div id="wx" class="grid" aria-live="polite"></div>
+<p><a href="/traffic">Road incidents →</a> · <a href="https://www.weather.gov/hfo">National Weather Service Honolulu →</a></p>
+<div class="note"><strong>Important:</strong> HI808.news is not an emergency service. In an emergency call 911, and follow official county and state instructions.</div>
+</main>
+<footer><div class="wrap">© HI808.news — Aloha, Hawaiʻi.</div></footer>
+<script>
+(function () {
+  var places = [['Oʻahu · Honolulu',21.31,-157.86],['Maui · Kahului',20.89,-156.47],['Hawaiʻi Island · Hilo',19.72,-155.08],['Hawaiʻi Island · Kona',19.64,-155.99],['Kauaʻi · Līhuʻe',21.98,-159.37],['Molokaʻi · Kaunakakai',21.09,-157.02],['Lānaʻi · Lānaʻi City',20.83,-156.92]];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function card(title, text) { return '<article class="card"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></article>'; }
+  function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function put(id, html) { document.getElementById(id).innerHTML = html; }
+  function load() {
+    get('https://api.weather.gov/alerts/active?area=HI').then(function (d) {
+      put('alerts', d.features.length ? d.features.map(function (f) { return card(f.properties.event, f.properties.areaDesc); }).join('') : card('No active warnings', 'The National Weather Service lists none for Hawaiʻi right now.'));
+    }).catch(function () { put('alerts', card('Warnings unavailable', 'Could not reach the National Weather Service. This does not mean there are no warnings.')); });
+    get('https://api.open-meteo.com/v1/forecast?latitude=' + places.map(function (p) { return p[1]; }) + '&longitude=' + places.map(function (p) { return p[2]; }) + '&current=temperature_2m,wind_speed_10m,precipitation&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=Pacific%2FHonolulu').then(function (d) {
+      put('wx', d.map(function (x, i) { var c = x.current; return card(places[i][0], Math.round(c.temperature_2m) + '°F · wind ' + Math.round(c.wind_speed_10m) + ' mph · rain ' + c.precipitation + ' in'); }).join(''));
+    }).catch(function () { put('wx', card('Weather unavailable', 'Please try again shortly.')); });
+    put('stamp', 'Checked ' + new Date().toLocaleTimeString('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' }) + ' Hawaiʻi time. Weather from Open-Meteo, warnings from the National Weather Service.');
+  }
+  load(); setInterval(load, 300000);
+})();
+</script>
+</body>
+</html>

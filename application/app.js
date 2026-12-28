@@ -1,4 +1,4 @@
-/* 808.news — live app. Hash-routed single page on Supabase (auth, posts, comments, photos, realtime). */
+/* HI808.news — live app. Hash-routed single page on Supabase (auth, posts, comments, photos, realtime). */
 (function () {
   'use strict';
 
@@ -54,7 +54,7 @@
   var POST_COLS = 'id,slug,section,topic,title,body,image_url,video_url,price,author_id,author_name,status,created_at';
 
   if (!SB_URL || !SB_KEY) {
-    document.getElementById('app').innerHTML = '<div class="err">808.news could not load its shared Supabase connection (the existing 423.rent project). Please refresh; if this message remains, the site configuration needs attention.</div>';
+    document.getElementById('app').innerHTML = '<div class="err">HI808.news could not load its shared Supabase connection (the existing 423.rent project). Please refresh; if this message remains, the site configuration needs attention.</div>';
     return;
   }
   if (!window.supabase || !window.supabase.createClient) {
@@ -300,10 +300,10 @@
       });
       var externalWire = feed.map(function (item) {
         var stamp = new Date(item.published_at || 0).getTime() || 0;
-        var url = /^https:\/\//i.test(item.article_url || '') ? item.article_url : 'https://808.news/news.html';
+        var url = /^https:\/\//i.test(item.article_url || '') ? item.article_url : 'https://hi808.news/news.html';
         var kicker = item.category === 'weather' ? 'Weather' : item.category === 'government' ? 'Government' : item.category === 'education' ? 'Education' : 'Island Wire';
         var heading = esc(item.title || 'Hawaii news update');
-        var byline = esc(item.source_name || item.source_domain || '808.news wire');
+        var byline = esc(item.source_name || item.source_domain || 'HI808.news wire');
         var areaName = esc(item.island_area || 'Statewide');
         var when = esc(ago(item.published_at));
         return {
@@ -412,7 +412,7 @@
     document.title = '5-Day Forecast & Weather Videos • HI808.news';
     return Promise.resolve('<div class="fx-page"><div class="sech"><h1 style="margin:0">5-Day Forecast</h1><a href="live-wire.html">Area conditions →</a></div>' +
       '<div data-fx="board" data-chips="1"></div>' +
-      '<div class="sech" style="margin-top:26px"><h2>808.news Forecast Videos</h2></div><div data-fx="videos" data-limit="12"></div>' +
+      '<div class="sech" style="margin-top:26px"><h2>HI808.news Forecast Videos</h2></div><div data-fx="videos" data-limit="12"></div>' +
       '<div data-fx="editor"></div></div>');
   };
 
@@ -464,7 +464,7 @@
 
   views.search = function (q) {
     return listPosts({ search: q, limit: 60 }).then(function (posts) {
-      return '<h1>Search</h1><form id="srch2" class="srch" style="max-width:none;margin:0 0 16px"><input name="q" type="search" value="' + esc(q) + '" placeholder="Search 808.news…"></form>' +
+      return '<h1>Search</h1><form id="srch2" class="srch" style="max-width:none;margin:0 0 16px"><input name="q" type="search" value="' + esc(q) + '" placeholder="Search HI808.news…"></form>' +
         (posts.length ? '<p class="muted">' + posts.length + ' result' + (posts.length === 1 ? '' : 's') + ' for “' + esc(q) + '”</p><div class="grid">' + posts.map(card).join('') + '</div>'
                       : empty('No results', 'Nothing matched “' + q + '”. Try a different word.'));
     });
@@ -515,7 +515,7 @@
   function pushPanel() {
     if (!isStaff()) return '';
     return '<div class="sech" style="margin-top:26px"><h2>Send a notification</h2></div>' +
-      '<form id="pushForm" class="panel pad" style="margin-bottom:12px"><p class="muted" style="margin-top:0">Goes to every phone that turned on 808.news alerts. Claudia\'s new reports already notify automatically.</p>' +
+      '<form id="pushForm" class="panel pad" style="margin-bottom:12px"><p class="muted" style="margin-top:0">Goes to every phone that turned on HI808.news alerts. Claudia\'s new reports already notify automatically.</p>' +
       '<label for="pft">Title</label><input id="pft" name="title" maxlength="80" required placeholder="e.g. Road closed on I-26">' +
       '<label for="pfb">Message</label><textarea id="pfb" name="body" rows="3" maxlength="200" required placeholder="One or two short sentences"></textarea>' +
       '<label for="pfu">Link inside the site (optional)</label><input id="pfu" name="url" maxlength="300" placeholder="e.g. live-wire.html">' +
@@ -771,7 +771,7 @@
     if (!state.user) { toast('Sign in to post'); openAuth('signin'); return; }
     section = SECTIONS[section] ? section : 'news';
     var opts = Object.keys(SECTIONS).map(function (k) { return '<option value="' + k + '"' + (k === section ? ' selected' : '') + '>' + SECTIONS[k].label + '</option>'; }).join('');
-    openModal('<h2 style="margin-top:0">Post to 808.news</h2><form id="postForm">' +
+    openModal('<h2 style="margin-top:0">Post to HI808.news</h2><form id="postForm">' +
       '<label for="ps">Section</label><select id="ps" name="section">' + opts + '</select>' +
       '<div id="topicWrap"></div>' +
       '<label for="pt">Title</label><input id="pt" name="title" maxlength="200" minlength="3" required>' +
@@ -780,7 +780,7 @@
       '<div id="priceWrap" hidden><label for="pp">Price (USD, optional)</label><input id="pp" name="price" type="number" min="0" step="0.01" inputmode="decimal"></div>' +
       '<label for="pi">Photo (optional, up to 5 MB)</label><input id="pi" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">' +
       '<label for="pv">Video (optional, up to 50 MB: tap to record or choose one)</label><input id="pv" name="video" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">' +
-      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="checkbox" id="pvc" name="vconsent" style="width:auto;margin-top:3px"><span>I shot this video or have permission to share it, and 808.news may publish it after review.</span></label>' +
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="checkbox" id="pvc" name="vconsent" style="width:auto;margin-top:3px"><span>I shot this video or have permission to share it, and HI808.news may publish it after review.</span></label>' +
       '<div class="hint" id="pnote"></div><div id="perr" style="color:#f87171;min-height:20px"></div>' +
       '<div class="row-actions"><button class="btn" type="submit" id="psubmit">Submit</button><button class="btn dark" type="button" data-close>Cancel</button></div></form>');
     var sel = $('#ps');
@@ -915,7 +915,7 @@
     }
     if (t.hasAttribute('data-share')) {
       var url = location.origin + location.pathname + '#/story/' + encodeURIComponent(t.getAttribute('data-share'));
-      if (navigator.share) { navigator.share({ title: '808.news', url: url }).catch(function () {}); }
+      if (navigator.share) { navigator.share({ title: 'HI808.news', url: url }).catch(function () {}); }
       else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast(url); }); }
       else toast(url);
       return;
@@ -971,7 +971,7 @@
           openModal('<h2 style="margin-top:0">Check your email</h2><p>We sent a confirmation link to <b>' + esc(email) + '</b>. Open it, then come back and sign in.</p><button class="btn" data-close>OK</button>');
           return;
         }
-        closeModal(); toast(mode === 'signup' ? 'Welcome to 808.news!' : 'Signed in');
+        closeModal(); toast(mode === 'signup' ? 'Welcome to HI808.news!' : 'Signed in');
       });
       return;
     }
@@ -1490,7 +1490,7 @@
         '<div class="pm-two"><div><label>Business category</label><select name="category"><option>Restaurant & Food</option><option>Shopping & Retail</option><option>Automotive</option><option>Home Services</option><option>Health & Wellness</option><option>Entertainment</option><option>Professional Services</option><option>Other</option></select></div><div><label>Service area *</label><select name="area"><option>Oahu</option><option>Maui</option><option>Hawaii Island</option><option>Kauai</option><option>Molokai</option><option>Lanai</option>' + HUB_AREAS.map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('') + '</select></div></div>' +
         '<div class="pm-two"><div><label>City</label><input name="city" maxlength="100"></div><div><label>Street address</label><input name="address" maxlength="180"></div></div>' +
         '<div class="pm-two"><div><label>Website</label><input name="website" type="url" placeholder="https://"></div><div><label>Business description</label><input name="description" maxlength="600"></div></div>' +
-        '<p class="pm-muted">Registration is reviewed by 808.news. Offers cannot be published until approval.</p><div id="pm-reg-error" class="pm-muted"></div><button class="btn" type="submit">Submit business registration</button></form></div>';
+        '<p class="pm-muted">Registration is reviewed by HI808.news. Offers cannot be published until approval.</p><div id="pm-reg-error" class="pm-muted"></div><button class="btn" type="submit">Submit business registration</button></form></div>';
       if (m.status !== 'approved') return '<div class="pm-head"><h1>' + esc(m.business_name) + '</h1><p>808 Perks Merchant Center</p></div><div class="panel pad"><span class="pm-status">' + esc(m.status || 'pending') + '</span><h2>Registration under review</h2><p class="muted">Once approved, you can publish offers, manage promotions, and redeem customer coupons.</p><button class="btn dark" type="button" data-mrefresh>Check approval status</button> <a href="#/perks">Back to 808 Perks</a></div>';
       return Promise.all([
         sb.from('news_perks').select('id,title,details,terms,address,image_url,area,status,starts_on,ends_on,max_claims,claims_count,redemptions_count,created_at').eq('merchant_id', m.id).order('created_at', { ascending: false }).limit(100),
@@ -1525,7 +1525,7 @@
           '<div class="pm-two"><div><label>Starts</label><input name="starts_on" type="date" value="' + esc(edit ? edit.starts_on : ymd(new Date())) + '" required></div><div><label>Ends</label><input name="ends_on" type="date" value="' + esc(edit ? edit.ends_on : ymd(new Date(Date.now() + 30 * 864e5))) + '" required></div></div>' +
           '<div class="pm-two"><div><label>Maximum claims</label><input name="max_claims" type="number" min="1" max="100000" value="' + esc(edit ? edit.max_claims : '') + '"></div><div><label>Offer photo or logo</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>' +
           (edit && edit.image_url ? '<div class="pm-muted">Current image will be kept unless you upload a replacement.</div>' : '') +
-          '<p class="pm-muted">Images use the existing 808.news news-media upload flow. New and edited offers return to editorial review before publication.</p><div id="pmo-error" class="pm-muted"></div><div class="pk-row"><button class="btn" type="submit">' + (edit ? 'Save changes for review' : 'Submit offer for approval') + '</button>' + (edit ? '<button class="btn dark" type="button" data-medit-cancel>Cancel edit</button>' : '') + '</div></form></section>' +
+          '<p class="pm-muted">Images use the existing HI808.news news-media upload flow. New and edited offers return to editorial review before publication.</p><div id="pmo-error" class="pm-muted"></div><div class="pk-row"><button class="btn" type="submit">' + (edit ? 'Save changes for review' : 'Submit offer for approval') + '</button>' + (edit ? '<button class="btn dark" type="button" data-medit-cancel>Cancel edit</button>' : '') + '</div></form></section>' +
           '<section class="panel pad"><h2 style="margin-top:0">Coupon redemption</h2><p class="pm-muted">Scan a customer’s short-lived 808 Perks QR token, or paste the token from their wallet. Each token can be redeemed once by its issuing merchant.</p><form id="perkMerchantRedeem" class="pm-form"><label>Secure QR token</label><input name="code" id="pm-code" required maxlength="100" autocomplete="off" placeholder="Scan or paste the customer token"><div class="pk-row"><button class="btn" type="submit">Verify and redeem</button><button class="btn dark" type="button" data-mscan>Use camera scanner</button></div><video id="pm-camera" class="pm-camera" playsinline muted></video><div id="pm-redeem-result" class="pm-muted" role="status"></div></form></section>' +
           '<section><h2>Promotion management</h2><div class="pm-wrap">' + (cards || '<div class="panel pad muted">You have not created any offers yet.</div>') + '</div></section>' +
           '<section class="panel pad"><h2 style="margin-top:0">Offer performance</h2><div style="overflow:auto"><table style="width:100%;min-width:520px"><thead><tr><th>Offer</th><th>Claims</th><th>Redeemed</th><th>Rate</th><th>Status</th></tr></thead><tbody>' + (performance || '<tr><td colspan="5">No offers yet.</td></tr>') + '</tbody></table></div></section>' +

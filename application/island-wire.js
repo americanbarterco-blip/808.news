@@ -1,4 +1,4 @@
-/* 808.news island-by-island source wire. Displays only attributed external source links. */
+/* HI808.news island-by-island source wire. Displays only attributed external source links. */
 (function () {
   'use strict';
   var names = {
@@ -14,7 +14,7 @@
   document.head.appendChild(style);
   var section = document.createElement('section');
   section.id = 'island-wire';
-  section.innerHTML = '<h2>Latest source-linked updates · ' + island + '</h2><p class="iw-note">Headlines are attributed to their original publishers. Open the source for the full report; 808.news does not republish full articles.</p><div class="iw-grid"><p>Loading local source headlines…</p></div>';
+  section.innerHTML = '<h2>Latest source-linked updates · ' + island + '</h2><p class="iw-note">Headlines are attributed to their original publishers. Open the source for the full report; HI808.news does not republish full articles.</p><div class="iw-grid"><p>Loading local source headlines…</p></div>';
   var main = document.querySelector('main');
   var nav = main && main.querySelector('nav.links');
   if (nav) main.insertBefore(section, nav); else if (main) main.appendChild(section);
