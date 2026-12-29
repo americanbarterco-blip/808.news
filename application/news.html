@@ -79,7 +79,8 @@
     var href=/^https:\/\//i.test(p.article_url||'')?p.article_url:'#';
     var area=esc(p.island_area||'Statewide'), source=esc(p.source_name||p.source_domain||'Source');
     var body=String(p.summary||'').slice(0,220);
-    return '<article class="ncard"><div class="npad"><div class="nmeta"><span>'+area+' · '+esc(p.category||'News')+'</span><time>'+esc(d)+'</time></div><h3><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(p.title)+'</a></h3><p>'+esc(body)+'</p><div class="nmeta"><span>Source: '+source+'</span><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div></article>';
+    var photo=/^https:\/\//i.test(p.image_url||'')?'<figure style="margin:0 0 8px"><img src="'+esc(p.image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption style="font-size:11px;opacity:.7;padding-top:4px">Photo via '+source+'</figcaption></figure>':'';
+    return '<article class="ncard"><div class="npad">'+photo+'<div class="nmeta"><span>'+area+' · '+esc(p.category||'News')+'</span><time>'+esc(d)+'</time></div><h3><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(p.title)+'</a></h3><p>'+esc(body)+'</p><div class="nmeta"><span>Source: '+source+'</span><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div></article>';
   }
   function load(){
     el.innerHTML='<p class="muted">Loading island stories and the Hawaii news wire…</p>';
@@ -87,7 +88,7 @@
       client.from('808_news_posts').select('id,slug,section,topic,title,body,image_url,author_name,created_at')
         .eq('status','published').in('section',['news','sports','schools','outdoors','government'])
         .order('created_at',{ascending:false}).limit(40),
-      client.from('808_news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at')
+      client.from('808_news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url')
         .eq('status','published').order('published_at',{ascending:false}).limit(60)
     ]).then(function(results){
       if(results[0].error) throw results[0].error;

@@ -30,7 +30,7 @@
   var areas = island === 'Maui County' ? ['Maui County','Statewide'] : [island,'Statewide'];
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   db.from('808_news_feed_items')
-    .select('title,summary,article_url,source_name,source_domain,category,island_area,published_at')
+    .select('title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url')
     .eq('status','published').in('island_area',areas)
     .order('published_at',{ascending:false}).limit(16)
     .then(function(r) {
@@ -41,7 +41,8 @@
         var href = /^https:\/\//i.test(x.article_url || '') ? x.article_url : '#';
         var date = new Date(x.published_at);
         var when = isNaN(date.getTime()) ? '' : date.toLocaleString([], {month:'short',day:'numeric',year:'numeric'});
-        return '<article><div class="iw-meta">' + esc(x.island_area) + ' · ' + esc(x.category) + ' · ' + esc(x.source_name || x.source_domain) + ' · ' + esc(when) + '</div><h3><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h3><p>' + esc(x.summary || '') + '</p></article>';
+        var photo = /^https:\/\//i.test(x.image_url || '') ? '<figure style="margin:0 0 8px"><img src="'+esc(x.image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption style="font-size:11px;opacity:.7;padding-top:4px">Photo via '+esc(x.source_name || x.source_domain)+'</figcaption></figure>' : '';
+        return '<article>' + photo + '<div class="iw-meta">' + esc(x.island_area) + ' · ' + esc(x.category) + ' · ' + esc(x.source_name || x.source_domain) + ' · ' + esc(when) + '</div><h3><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h3><p>' + esc(x.summary || '') + '</p></article>';
       }).join('') : '<p>No recent source-linked updates are tagged for this island yet. Local coverage will appear here as reliable sources publish relevant information.</p>';
     }).catch(function() {
       section.querySelector('.iw-grid').textContent = 'Island headlines could not be loaded. Please refresh to try again.';
