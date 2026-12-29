@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "publication": "HI808.news",
+  "purpose": [
+    "Editorial source discovery",
+    "Candidate source intake for Claudia Green",
+    "Source attribution and verification"
+  ],
+  "operating_rules": {
+    "discovery": "Discover RSS, Atom, sitemap, and newsroom pages from each source website. Record discovered endpoints and scan timestamps in the 808 source registry database when the intake service is connected.",
+    "intake": "Treat each item as a lead, not a confirmed story. Claudia must verify the original source, date, location, named entities, and material facts; seek independent corroboration for consequential claims.",
+    "republication": "Do not copy full articles, paywalled text, photographs, or broadcast material. Retain headline, short factual summary, canonical URL, publisher, timestamps, coverage area, and permitted metadata only. Respect robots.txt, publisher terms, and rate limits.",
+    "images": "Use images only when reuse rights are clear. Otherwise use a clearly labeled illustrative editorial image or an approved HI808 asset.",
+    "deduplication": "Deduplicate by canonical URL and normalized headline; retain provenance and update history.",
+    "publication": "External source items are not automatically confirmed HI808 reports. Preserve attribution and label developing information until verified.",
+    "scope": "Hawaii statewide and Neighbor Islands only. Exclude Tennessee and 423.news sources."
+  },
+  "sources": [
+    {
+      "name": "Honolulu Star-Advertiser",
+      "website": "https://www.staradvertiser.com",
+      "source_type": "newspaper",
+      "coverage": "statewide",
+      "topics": [
+        "government",
+        "public_safety",
+        "business",
+        "sports",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Honolulu Civil Beat",
+      "website": "https://www.civilbeat.org",
+      "source_type": "nonprofit_investigative",
+      "coverage": "statewide",
+      "topics": [
+        "government",
+        "investigations",
+        "environment",
+        "education"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Aloha State Daily",
+      "website": "https://alohastatedaily.com",
+      "source_type": "digital_news",
+      "coverage": "statewide",
+      "topics": [
+        "breaking",
+        "community",
+        "business",
+        "culture",
+        "sports"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii Free Press",
+      "website": "https://www.hawaiifreepress.com",
+      "source_type": "digital_news",
+      "coverage": "statewide",
+      "topics": [
+        "government",
+        "politics",
+        "opinion"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Pacific Business News",
+      "website": "https://www.bizjournals.com/pacific",
+      "source_type": "business_publication",
+      "coverage": "statewide",
+      "topics": [
+        "business",
+        "economy",
+        "real_estate",
+        "tourism"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "MidWeek",
+      "website": "https://www.midweek.com",
+      "source_type": "weekly_publication",
+      "coverage": "Oahu",
+      "topics": [
+        "community",
+        "features",
+        "lifestyle"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii Business Magazine",
+      "website": "https://www.hawaiibusiness.com",
+      "source_type": "business_magazine",
+      "coverage": "statewide",
+      "topics": [
+        "business",
+        "economy",
+        "leadership"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "HONOLULU Magazine",
+      "website": "https://www.honolulumagazine.com",
+      "source_type": "magazine",
+      "coverage": "Oahu",
+      "topics": [
+        "culture",
+        "dining",
+        "arts",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii Star",
+      "website": "https://www.hawaiistar.com",
+      "source_type": "digital_news",
+      "coverage": "statewide",
+      "topics": [
+        "local_news",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii News Now",
+      "website": "https://www.hawaiinewsnow.com",
+      "source_type": "television_news",
+      "coverage": "statewide",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "government",
+        "sports"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "KHON2",
+      "website": "https://www.khon2.com",
+      "source_type": "television_news",
+      "coverage": "statewide",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "KITV4 Island News",
+      "website": "https://www.kitv.com",
+      "source_type": "television_news",
+      "coverage": "statewide",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "government"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Spectrum News Hawaii",
+      "website": "https://spectrumlocalnews.com/hi/hawaii",
+      "source_type": "television_news",
+      "coverage": "statewide",
+      "topics": [
+        "government",
+        "politics",
+        "weather",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "PBS Hawaii",
+      "website": "https://www.pbshawaii.org",
+      "source_type": "public_broadcast",
+      "coverage": "statewide",
+      "topics": [
+        "public_affairs",
+        "education",
+        "culture"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii Public Radio",
+      "website": "https://www.hawaiipublicradio.org",
+      "source_type": "public_radio",
+      "coverage": "statewide",
+      "topics": [
+        "news",
+        "government",
+        "environment",
+        "culture"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "News Radio 830 KHVH",
+      "website": "https://khvh830.iheart.com",
+      "source_type": "radio",
+      "coverage": "Oahu",
+      "topics": [
+        "news",
+        "government",
+        "talk"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "The Answer Hawaii (KHKA/KHNR)",
+      "website": "https://theanswerhawaii.com",
+      "source_type": "radio",
+      "coverage": "Oahu",
+      "topics": [
+        "news",
+        "talk",
+        "sports"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "KAOI Radio",
+      "website": "https://www.kaoiradio.com",
+      "source_type": "radio",
+      "coverage": "Maui",
+      "topics": [
+        "news",
+        "community",
+        "talk"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Maui Now",
+      "website": "https://mauinow.com",
+      "source_type": "digital_news",
+      "coverage": "Maui County",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "traffic",
+        "surf",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "The Maui News",
+      "website": "https://www.mauinews.com",
+      "source_type": "newspaper",
+      "coverage": "Maui County",
+      "topics": [
+        "government",
+        "public_safety",
+        "business",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Lahaina News",
+      "website": "https://www.lahainanews.com",
+      "source_type": "community_publication",
+      "coverage": "West Maui",
+      "topics": [
+        "community",
+        "recovery",
+        "government"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "The Molokai Dispatch",
+      "website": "https://themolokaidispatch.com",
+      "source_type": "newspaper",
+      "coverage": "Molokai",
+      "topics": [
+        "community",
+        "government",
+        "environment"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Big Island Now",
+      "website": "https://bigislandnow.com",
+      "source_type": "digital_news",
+      "coverage": "Hawaii Island",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "volcano",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Hawaii Tribune-Herald",
+      "website": "https://www.hawaiitribune-herald.com",
+      "source_type": "newspaper",
+      "coverage": "Hawaii Island",
+      "topics": [
+        "government",
+        "public_safety",
+        "business",
+        "education"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "West Hawaii Today",
+      "website": "https://www.westhawaiitoday.com",
+      "source_type": "newspaper",
+      "coverage": "West Hawaii",
+      "topics": [
+        "government",
+        "public_safety",
+        "business",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "The Garden Island",
+      "website": "https://www.thegardenisland.com",
+      "source_type": "newspaper",
+      "coverage": "Kauai",
+      "topics": [
+        "government",
+        "public_safety",
+        "community",
+        "environment"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Kauai Now",
+      "website": "https://kauainownews.com",
+      "source_type": "digital_news",
+      "coverage": "Kauai",
+      "topics": [
+        "breaking",
+        "public_safety",
+        "weather",
+        "surf",
+        "community"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Governor of Hawaii Newsroom",
+      "website": "https://governor.hawaii.gov",
+      "source_type": "government",
+      "coverage": "statewide",
+      "topics": [
+        "official_releases",
+        "government",
+        "emergency"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Ka Wai Ola",
+      "website": "https://kawaiola.news",
+      "source_type": "community_publication",
+      "coverage": "statewide",
+      "topics": [
+        "Native_Hawaiian_community",
+        "culture",
+        "government"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "808nami",
+      "website": "https://808nami.com",
+      "source_type": "aggregator",
+      "coverage": "statewide",
+      "topics": [
+        "discovery_only"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Channel808.TV",
+      "website": "https://www.channel808.tv",
+      "source_type": "community_media",
+      "coverage": "statewide",
+      "topics": [
+        "events",
+        "high_school_sports",
+        "culture"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    },
+    {
+      "name": "Pacific Islands Report",
+      "website": "https://www.pireport.org",
+      "source_type": "regional_news",
+      "coverage": "Hawaii_and_Pacific",
+      "topics": [
+        "Pacific_region",
+        "community",
+        "government"
+      ],
+      "enabled": true,
+      "discovery": {
+        "methods": [
+          "website",
+          "rss_atom_autodiscovery",
+          "sitemap"
+        ],
+        "feed_url": null,
+        "feed_status": "discover_on_first_scan"
+      },
+      "intake": {
+        "claudia_research": true,
+        "use_as_lead": true,
+        "auto_publish": false,
+        "require_original_source_verification": true,
+        "attribution_required": true
+      }
+    }
+  ]
+}
