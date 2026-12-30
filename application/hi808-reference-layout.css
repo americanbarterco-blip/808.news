@@ -436,7 +436,7 @@ body {
 /* Final visual corrections from the supplied screenshot and screen recording.
    Presentation only: no app scripts, endpoints, data, or controls are changed. */
 body {
-  background-image: url('/application/hi808-floral-background.webp') !important;
+  background-image: url('/hi808-floral-background.webp') !important;
   background-position: center top !important;
   background-size: min(100vw, 864px) min(100vw, 864px) !important;
   background-repeat: repeat !important;
