@@ -81,3 +81,68 @@ footer { border-top-color: var(--hi808-line) !important; }
 .sech:nth-of-type(even) h2::after { content: "  🌴"; }
 .hi808-site-ornaments { display: inline-block; margin-left: 10px; letter-spacing: .35em; }
 @media (max-width: 620px) { .hi808-sunmark { width: 36px; height: 36px; } .wm small { font-size: 8px; } .hi808-secondary-logo { margin-bottom: 8px; } }
+
+
+/* Dark floral island identity: replace the former white surfaces site-wide. */
+:root {
+  color-scheme: dark;
+  --hi808-sunshine: #f2c66b;
+  --hi808-ocean: #43bfc0;
+  --hi808-coral: #ef8190;
+  --hi808-palm: #789d89;
+  --hi808-sand: #e8e0d1;
+  --hi808-ink: #e6eee8;
+  --hi808-accent: #e9a0a9;
+  --hi808-accent-strong: #f2c66b;
+  --hi808-bg: #061719;
+  --hi808-surface: rgba(5, 20, 23, .88);
+  --hi808-surface-soft: rgba(12, 39, 40, .92);
+  --hi808-line: rgba(133, 174, 164, .28);
+  --hi808-text: #edf0e9;
+  --hi808-muted: #a8bbb2;
+}
+html[data-hi808-daypart] {
+  --hi808-bg: #061719;
+  --hi808-surface: rgba(5, 20, 23, .88);
+  --hi808-surface-soft: rgba(12, 39, 40, .92);
+  --hi808-text: #edf0e9;
+  --hi808-muted: #a8bbb2;
+}
+html, body {
+  background-color: #061719 !important;
+}
+body {
+  background-image: linear-gradient(rgba(3, 15, 17, .20), rgba(3, 15, 17, .20)), url('/application/hi808-floral-pattern.svg') !important;
+  background-position: center top !important;
+  background-size: 720px 720px !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+  color: var(--hi808-text) !important;
+}
+header {
+  background: rgba(4, 19, 22, .92) !important;
+  color: var(--hi808-text) !important;
+  border-bottom: 1px solid var(--hi808-line) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28) !important;
+  backdrop-filter: blur(12px) saturate(120%);
+}
+.wm, .logo, #nav a, #bnav a, #bnav button {
+  color: var(--hi808-ink) !important;
+}
+.wm small, .muted, footer { color: var(--hi808-muted) !important; }
+.panel, .rail .mini, .quick, .tile, .srch input,
+input, textarea, select {
+  background: rgba(5, 20, 23, .91) !important;
+  color: var(--hi808-text) !important;
+  border-color: var(--hi808-line) !important;
+}
+.panel, .quick, .tile, .rail .mini {
+  backdrop-filter: blur(8px);
+}
+#bnav {
+  background: rgba(4, 19, 22, .96) !important;
+  border-top: 1px solid var(--hi808-line) !important;
+  backdrop-filter: blur(12px);
+}
+footer { border-top-color: var(--hi808-line) !important; }
+.hi808-secondary-logo { background: transparent !important; }
