@@ -87,6 +87,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
     '.hl-dot.on{background:#ef4444;animation:wpulse 2s infinite}' +
     '.hl-video{position:relative;aspect-ratio:16/9;background:#000}' +
     '.hl-video iframe,.hl-video video{position:absolute;inset:0;width:100%;height:100%;border:0}' +
+    '#homeLive .hl:has(>#hlVideo>.hl-empty){display:none}#homeLive:has(#hlVideo>.hl-empty){grid-template-columns:1fr}' +
     '.hl-empty{display:grid;place-items:center;text-align:center;height:100%;padding:20px;color:var(--muted);font-size:14px}' +
     '.hl-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0}' +
     '.hl-chips button{flex:0 0 auto;background:var(--s2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}' +

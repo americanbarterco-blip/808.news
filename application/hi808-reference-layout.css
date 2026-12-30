@@ -688,3 +688,28 @@ header img.hi808-tropical-mark {
   box-shadow: none !important;
   filter: none !important;
 }
+
+/* Fixes on top of the layout: visible menu, one-line logo and title, real report labels. */
+header #nav { background: linear-gradient(90deg,#f7b49b,#f5a18d 50%,#f7b49b) !important; }
+body { background-size: 420px 420px !important; }
+@media (max-width: 720px) {
+  header img.hi808-tropical-mark { width: 96px !important; height: 64px !important; }
+  header .hi808-global-brand strong { font-size: 24px !important; }
+  header .hi808-global-brand small { font-size: 14px !important; }
+  #nav a { min-height: 40px; }
+  #homeLive .cg-snd { right: 64px !important; }
+}
+#homeLive .hl-side > .hl:first-child .hl-h h2 { font-size: 17px !important; white-space: nowrap; }
+#homeLive .hl-side > .hl:first-child .hl-h h2::after,
+#homeLive .hl-side > .hl:first-child .hl-h .hl-cstamp::after,
+#homeLive .hl-side > .hl:first-child .hl-h .hl-acts a::after { content: none !important; }
+#homeLive .hl-side > .hl:first-child .hl-h .hl-cstamp,
+#homeLive .hl-side > .hl:first-child .hl-h .hl-acts a { font-size: 12px !important; }
+#homeLive .hl-side > .hl:first-child .hl-h .hl-acts { flex: 1; min-width: 0; }
+@media (max-width: 720px) {
+  header img.hi808-tropical-mark { width: 82px !important; }
+  html body header .hi808-global-brand { gap: 8px !important; }
+  html body header .hi808-global-brand strong { font-size: 21px !important; }
+  html body header .hi808-global-brand small { font-size: 13px !important; }
+  #wx { max-width: 76px; white-space: normal !important; text-align: right; }
+}

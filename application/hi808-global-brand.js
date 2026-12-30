@@ -1,7 +1,8 @@
 /* HI808.news global tropical identity. Safe to load on every public HTML page. */
 (function(){
   'use strict';
-  var mark = '<img class="hi808-tropical-mark" src="/hi808-approved-logo.webp" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
+  var words = '<span><strong>HI808.news</strong><small>Aloha, Hawaiʻi!</small></span>';
+  var mark = '<img class="hi808-tropical-mark" src="/hi808-logo-clear.png" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
   function pinHeader(){
     var header=document.querySelector('header');
     if(!header) return;
@@ -10,16 +11,23 @@
     if(window.ResizeObserver){var observer=new ResizeObserver(sync);observer.observe(header);}
     window.addEventListener('resize',sync,{passive:true});
   }
+  function theme(){
+    if(/^\/(es\/)?(index\.html)?$/.test(location.pathname)) return;
+    document.documentElement.classList.add('hi808-inner');
+    if(document.querySelector('link[href*="hi808-brand.css"]')) return;
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/hi808-brand.css?v=20261230.9';document.head.appendChild(l);
+  }
   function decorate(){
+    theme();
     document.querySelectorAll('header').forEach(function(header){
       var brand=header.querySelector('a.logo, a.brand, .logo, .brand');
       if(brand && !brand.dataset.hi808Branded){
         brand.dataset.hi808Branded='1';
         brand.classList.add('hi808-global-brand');
-        brand.innerHTML=mark;
+        brand.innerHTML=mark+words;
         if(brand.tagName!=='A') brand.setAttribute('role','img');
       } else if(!brand && !header.querySelector('.hi808-global-brand')){
-        var a=document.createElement('a');a.href='/';a.className='hi808-global-brand';a.innerHTML=mark;header.insertBefore(a,header.firstChild);
+        var a=document.createElement('a');a.href='/';a.className='hi808-global-brand';a.innerHTML=mark+words;header.insertBefore(a,header.firstChild);
       }
     });
     document.querySelectorAll('main').forEach(function(main){

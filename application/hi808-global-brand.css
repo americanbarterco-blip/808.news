@@ -12,3 +12,9 @@
 .hi808-header-copy small{font-size:clamp(13px,1.7vw,18px);font-weight:700}
 @media(max-width:560px){.hi808-global-brand .hi808-tropical-mark{width:76px;height:50px}.hi808-global-brand small{font-size:8px}.hi808-tropical-page-header{min-height:138px;border-radius:16px}.hi808-header-art .hi808-tropical-mark{width:126px}.hi808-header-copy b{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.hi808-tropical-page-header{scroll-behavior:auto}}
+
+/* Title stacked beside the logo, logo at full colour. */
+html body header .hi808-global-brand>span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0}
+html body header .hi808-global-brand strong{color:#ffd0b2!important;white-space:nowrap}
+html body header .hi808-global-brand small{color:#ffd0b2!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+html body header .hi808-global-brand img.hi808-tropical-mark{mix-blend-mode:normal!important;filter:none!important}
