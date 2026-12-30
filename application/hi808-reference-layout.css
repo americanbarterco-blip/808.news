@@ -14,8 +14,7 @@ html, body {
 }
 body {
   background-image:
-    linear-gradient(rgba(3, 13, 15, .14), rgba(3, 13, 15, .14)),
-    url('/hi808-floral-pattern.svg') !important;
+    url('/hi808-floral-background.webp') !important;
   background-position: center top !important;
   background-size: 720px 720px !important;
   background-repeat: repeat !important;
@@ -50,9 +49,13 @@ header .logo { grid-area: brand; min-width: 0; gap: 14px !important; }
   text-decoration: none !important;
 }
 .hi808-global-brand .hi808-tropical-mark {
-  width: clamp(82px, 10vw, 132px) !important;
-  height: clamp(60px, 7vw, 86px) !important;
+  width: clamp(128px, 19vw, 190px) !important;
+  height: clamp(88px, 13vw, 126px) !important;
+  flex: 0 0 auto !important;
   object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  mix-blend-mode: multiply !important;
 }
 .hi808-global-brand > span { gap: 5px; }
 .hi808-global-brand strong {
@@ -337,8 +340,9 @@ footer { color: #e9cabb !important; border-top-color: var(--hi808-ref-line) !imp
   }
   header .logo { gap: 8px !important; }
   .hi808-global-brand .hi808-tropical-mark {
-    width: 76px !important;
-    height: 58px !important;
+    width: clamp(132px, 22vw, 174px) !important;
+    height: clamp(90px, 15vw, 116px) !important;
+    mix-blend-mode: multiply !important;
   }
   .hi808-global-brand strong {
     font-size: clamp(24px, 6.5vw, 34px) !important;
@@ -373,7 +377,7 @@ footer { color: #e9cabb !important; border-top-color: var(--hi808-ref-line) !imp
   #bnav { min-height: 68px; }
 }
 @media (max-width: 390px) {
-  .hi808-global-brand .hi808-tropical-mark { width: 64px !important; }
+  .hi808-global-brand .hi808-tropical-mark { width: 126px !important; height: 86px !important; }
   .hi808-global-brand strong { font-size: 23px !important; }
   #wx { font-size: 12px; }
   header .acts #getAppTop, header .acts #acctBtn { padding-inline: 12px !important; font-size: 12px !important; }
@@ -387,7 +391,7 @@ footer { color: #e9cabb !important; border-top-color: var(--hi808-ref-line) !imp
    remove the white square around the existing logo artwork and give it the
    wide, transparent-looking footprint shown in the reference. */
 body {
-  background-image: url('/hi808-floral-pattern.svg') !important;
+  background-image: url('/hi808-floral-background.webp') !important;
   background-position: center top !important;
   background-size: min(100vw, 864px) min(100vw, 864px) !important;
   background-repeat: repeat !important;
