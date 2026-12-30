@@ -227,3 +227,61 @@ input, textarea, select {
 #bnav a, #bnav button { color: #101b1d !important; }
 footer { border-top-color: #ffad91 !important; }
 :focus-visible { outline-color: #ffc29a !important; }
+
+
+/* Screenshot-match refinement: soft peach rather than saturated coral. */
+:root {
+  --hi808-line: #f6b99e;
+  --hi808-text: #fff4ec;
+  --hi808-muted: #e9cabb;
+  --hi808-accent: #f49a86;
+  --hi808-accent-strong: #ffd0b2;
+}
+html[data-hi808-daypart] {
+  --hi808-line: #f6b99e;
+  --hi808-text: #fff4ec;
+  --hi808-muted: #e9cabb;
+  --hi808-accent: #f49a86;
+  --hi808-accent-strong: #ffd0b2;
+}
+header {
+  background: rgba(7, 22, 24, .60) !important;
+  border-color: #f6b99e !important;
+}
+#nav {
+  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  border-color: #ffd0b2 !important;
+}
+#nav a, #nav a.on, #nav a:hover {
+  color: #172326 !important;
+}
+#nav a.on, #nav a:hover {
+  border-bottom-color: #fff0df !important;
+}
+.btn, .badge {
+  background: #f28b79 !important;
+  color: #172326 !important;
+  border-color: #ffd0b2 !important;
+}
+.btn.dark {
+  background: rgba(8, 24, 26, .82) !important;
+  color: #ffd0b2 !important;
+  border-color: #f6b99e !important;
+}
+.panel, .rail .mini, .quick, .tile, .srch input,
+input, textarea, select {
+  background: rgba(8, 22, 24, .88) !important;
+  color: #fff4ec !important;
+  border-color: #f6b99e !important;
+}
+.sech h2 {
+  border-left-color: #f28b79 !important;
+  color: #ffd0b2 !important;
+}
+#bnav {
+  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  border-top-color: #ffd0b2 !important;
+}
+#bnav a, #bnav button {
+  color: #172326 !important;
+}
