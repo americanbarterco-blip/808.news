@@ -3,8 +3,8 @@
 :root {
   --hi808-ref-bg: #07191b;
   --hi808-ref-panel: rgba(10, 24, 27, .91);
-  --hi808-ref-line: #f6b99e;
-  --hi808-ref-coral: #f48f7d;
+  --hi808-ref-line: #ff8a50;
+  --hi808-ref-coral: #ff6236;
   --hi808-ref-peach: #ffd0b2;
   --hi808-ref-ink: #172326;
   --hi808-ref-white: #fff4ec;
@@ -138,7 +138,7 @@ header .srch input::placeholder { color: #f3ded3 !important; opacity: .95; }
   gap: clamp(15px, 3vw, 38px) !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
-  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  background: linear-gradient(90deg, #ff8a3d 0%, #f4542f 50%, #ff8a3d 100%) !important;
   border: 0 !important;
   border-top: 1px solid #ffd0b2 !important;
   border-bottom: 1px solid #ffd0b2 !important;
@@ -277,14 +277,14 @@ main > .wrap, main .wrap#app {
 #homeLive .hl-row {
   padding: 12px 0;
   color: var(--hi808-ref-white) !important;
-  border-bottom-color: rgba(246,185,158,.35) !important;
+  border-bottom-color: rgba(255,138,80,.35) !important;
   font-size: 15px !important;
 }
 #homeLive .hl-row small { color: var(--hi808-ref-peach) !important; }
 #homeLive .hl-clear { color: var(--hi808-ref-white) !important; }
 #homeLive .hl-foot {
   color: #e9cabb !important;
-  border-top: 1px solid rgba(246,185,158,.45) !important;
+  border-top: 1px solid rgba(255,138,80,.45) !important;
   font-size: 12px !important;
   line-height: 1.5;
   padding: 12px 16px 16px !important;
@@ -299,7 +299,7 @@ main > .wrap, main .wrap#app {
   z-index: 45 !important;
   min-height: 68px;
   padding: 7px 4px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
-  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  background: linear-gradient(90deg, #ff8a3d 0%, #f4542f 50%, #ff8a3d 100%) !important;
   border-top: 1px solid #ffd0b2 !important;
   box-shadow: 0 -7px 24px rgba(0,0,0,.18);
   backdrop-filter: blur(12px);
@@ -690,7 +690,7 @@ header img.hi808-tropical-mark {
 }
 
 /* Fixes on top of the layout: visible menu, one-line logo and title, real report labels. */
-header #nav { background: linear-gradient(90deg,#f7b49b,#f5a18d 50%,#f7b49b) !important; }
+header #nav { background: linear-gradient(90deg,#ff8a3d,#f4542f 50%,#ff8a3d) !important; }
 body { background-size: 420px 420px !important; }
 @media (max-width: 720px) {
   header img.hi808-tropical-mark { width: 96px !important; height: 64px !important; }

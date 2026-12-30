@@ -15,7 +15,7 @@
     if(/^\/(es\/)?(index\.html)?$/.test(location.pathname)) return;
     document.documentElement.classList.add('hi808-inner');
     if(document.querySelector('link[href*="hi808-brand.css"]')) return;
-    var l=document.createElement('link');l.rel='stylesheet';l.href='/hi808-brand.css?v=20261230.9';document.head.appendChild(l);
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/hi808-brand.css?v=20261230.10';document.head.appendChild(l);
   }
   function decorate(){
     theme();

@@ -154,24 +154,24 @@ footer { border-top-color: var(--hi808-line) !important; }
   --hi808-bg: #07191b;
   --hi808-surface: rgba(13, 25, 27, .91);
   --hi808-surface-soft: rgba(18, 35, 36, .94);
-  --hi808-line: #ffad91;
+  --hi808-line: #ff8a50;
   --hi808-text: #fff5ee;
   --hi808-muted: #e8c4b4;
   --hi808-ink: #101b1d;
-  --hi808-accent: #ff806f;
+  --hi808-accent: #ff6236;
   --hi808-accent-strong: #ffc29a;
-  --hi808-coral: #ff806f;
+  --hi808-coral: #ff6236;
   --hi808-sand: #ffd0ae;
 }
 html[data-hi808-daypart] {
   --hi808-bg: #07191b;
   --hi808-surface: rgba(13, 25, 27, .91);
   --hi808-surface-soft: rgba(18, 35, 36, .94);
-  --hi808-line: #ffad91;
+  --hi808-line: #ff8a50;
   --hi808-text: #fff5ee;
   --hi808-muted: #e8c4b4;
   --hi808-ink: #101b1d;
-  --hi808-accent: #ff806f;
+  --hi808-accent: #ff6236;
   --hi808-accent-strong: #ffc29a;
 }
 html, body { background-color: #07191b !important; }
@@ -186,7 +186,7 @@ body {
 header {
   background: rgba(5, 22, 24, .72) !important;
   color: #fff5ee !important;
-  border-bottom: 1px solid #ffad91 !important;
+  border-bottom: 1px solid #ff8a50 !important;
   box-shadow: 0 8px 28px rgba(0,0,0,.24) !important;
   backdrop-filter: blur(9px) saturate(120%);
 }
@@ -197,14 +197,14 @@ header {
   border-bottom-color: #ffc29a !important;
 }
 #nav {
-  background: linear-gradient(90deg, #ff8978, #ffad91 52%, #ff8978) !important;
+  background: linear-gradient(90deg, #ff6236, #ff8a50 52%, #ff6236) !important;
   border-color: #ffc29a !important;
 }
 #nav a { color: #101b1d !important; }
 .btn, .badge {
-  background: #ff806f !important;
+  background: #ff6236 !important;
   color: #101b1d !important;
-  border: 1px solid #ffad91 !important;
+  border: 1px solid #ff8a50 !important;
 }
 .btn.dark {
   background: rgba(7, 25, 27, .82) !important;
@@ -215,41 +215,41 @@ header {
 input, textarea, select {
   background: rgba(12, 24, 26, .91) !important;
   color: #fff5ee !important;
-  border-color: #ffad91 !important;
+  border-color: #ff8a50 !important;
 }
 .panel, .quick, .tile, .rail .mini { backdrop-filter: blur(8px); }
-.sech h2 { border-left-color: #ff806f !important; color: #ffc29a !important; }
+.sech h2 { border-left-color: #ff6236 !important; color: #ffc29a !important; }
 #bnav {
-  background: linear-gradient(90deg, #ff8978, #ffad91 52%, #ff8978) !important;
+  background: linear-gradient(90deg, #ff6236, #ff8a50 52%, #ff6236) !important;
   border-top: 1px solid #ffc29a !important;
   backdrop-filter: blur(12px);
 }
 #bnav a, #bnav button { color: #101b1d !important; }
-footer { border-top-color: #ffad91 !important; }
+footer { border-top-color: #ff8a50 !important; }
 :focus-visible { outline-color: #ffc29a !important; }
 
 
 /* Screenshot-match refinement: soft peach rather than saturated coral. */
 :root {
-  --hi808-line: #f6b99e;
+  --hi808-line: #ff8a50;
   --hi808-text: #fff4ec;
   --hi808-muted: #e9cabb;
-  --hi808-accent: #f49a86;
+  --hi808-accent: #ff6236;
   --hi808-accent-strong: #ffd0b2;
 }
 html[data-hi808-daypart] {
-  --hi808-line: #f6b99e;
+  --hi808-line: #ff8a50;
   --hi808-text: #fff4ec;
   --hi808-muted: #e9cabb;
-  --hi808-accent: #f49a86;
+  --hi808-accent: #ff6236;
   --hi808-accent-strong: #ffd0b2;
 }
 header {
   background: rgba(7, 22, 24, .60) !important;
-  border-color: #f6b99e !important;
+  border-color: #ff8a50 !important;
 }
 #nav {
-  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  background: linear-gradient(90deg, #ff8a3d 0%, #f4542f 50%, #ff8a3d 100%) !important;
   border-color: #ffd0b2 !important;
 }
 #nav a, #nav a.on, #nav a:hover {
@@ -259,27 +259,27 @@ header {
   border-bottom-color: #fff0df !important;
 }
 .btn, .badge {
-  background: #f28b79 !important;
+  background: #ff6236 !important;
   color: #172326 !important;
   border-color: #ffd0b2 !important;
 }
 .btn.dark {
   background: rgba(8, 24, 26, .82) !important;
   color: #ffd0b2 !important;
-  border-color: #f6b99e !important;
+  border-color: #ff8a50 !important;
 }
 .panel, .rail .mini, .quick, .tile, .srch input,
 input, textarea, select {
   background: rgba(8, 22, 24, .88) !important;
   color: #fff4ec !important;
-  border-color: #f6b99e !important;
+  border-color: #ff8a50 !important;
 }
 .sech h2 {
-  border-left-color: #f28b79 !important;
+  border-left-color: #ff6236 !important;
   color: #ffd0b2 !important;
 }
 #bnav {
-  background: linear-gradient(90deg, #f7b49b 0%, #f5a18d 50%, #f7b49b 100%) !important;
+  background: linear-gradient(90deg, #ff8a3d 0%, #f4542f 50%, #ff8a3d 100%) !important;
   border-top-color: #ffd0b2 !important;
 }
 #bnav a, #bnav button {
@@ -289,4 +289,4 @@ input, textarea, select {
 /* Inner pages: readable text on a dimmed floral background. */
 html.hi808-inner body { background-image: linear-gradient(rgba(5,18,20,.86), rgba(5,18,20,.86)), url('/hi808-floral-background.webp') !important; }
 html.hi808-inner main :is(h1,h2,h3,h4), html.hi808-inner .ncard h3 a { color: #ffd0b2 !important; }
-html.hi808-inner :is(.ncard,.wire-strip) { background: rgba(8,22,24,.92) !important; border-color: #f6b99e !important; color: #fff4ec !important; }
+html.hi808-inner :is(.ncard,.wire-strip) { background: rgba(8,22,24,.92) !important; border-color: #ff8a50 !important; color: #fff4ec !important; }
