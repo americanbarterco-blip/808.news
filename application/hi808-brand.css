@@ -146,3 +146,84 @@ input, textarea, select {
 }
 footer { border-top-color: var(--hi808-line) !important; }
 .hi808-secondary-logo { background: transparent !important; }
+
+
+/* Exact approved peach/coral HI808 presentation. Keep the dark floral artwork and layout. */
+:root {
+  color-scheme: dark;
+  --hi808-bg: #07191b;
+  --hi808-surface: rgba(13, 25, 27, .91);
+  --hi808-surface-soft: rgba(18, 35, 36, .94);
+  --hi808-line: #ffad91;
+  --hi808-text: #fff5ee;
+  --hi808-muted: #e8c4b4;
+  --hi808-ink: #101b1d;
+  --hi808-accent: #ff806f;
+  --hi808-accent-strong: #ffc29a;
+  --hi808-coral: #ff806f;
+  --hi808-sand: #ffd0ae;
+}
+html[data-hi808-daypart] {
+  --hi808-bg: #07191b;
+  --hi808-surface: rgba(13, 25, 27, .91);
+  --hi808-surface-soft: rgba(18, 35, 36, .94);
+  --hi808-line: #ffad91;
+  --hi808-text: #fff5ee;
+  --hi808-muted: #e8c4b4;
+  --hi808-ink: #101b1d;
+  --hi808-accent: #ff806f;
+  --hi808-accent-strong: #ffc29a;
+}
+html, body { background-color: #07191b !important; }
+body {
+  background-image: linear-gradient(rgba(3, 13, 15, .12), rgba(3, 13, 15, .12)), url('/application/hi808-floral-pattern.svg') !important;
+  background-position: center top !important;
+  background-size: 720px 720px !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+  color: #fff5ee !important;
+}
+header {
+  background: rgba(5, 22, 24, .72) !important;
+  color: #fff5ee !important;
+  border-bottom: 1px solid #ffad91 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.24) !important;
+  backdrop-filter: blur(9px) saturate(120%);
+}
+.wm, .logo, #nav a, #bnav a, #bnav button { color: #fff0e5 !important; }
+.wm small, .muted, footer { color: #e8c4b4 !important; }
+#nav a.on, #nav a:hover {
+  color: #101b1d !important;
+  border-bottom-color: #ffc29a !important;
+}
+#nav {
+  background: linear-gradient(90deg, #ff8978, #ffad91 52%, #ff8978) !important;
+  border-color: #ffc29a !important;
+}
+#nav a { color: #101b1d !important; }
+.btn, .badge {
+  background: #ff806f !important;
+  color: #101b1d !important;
+  border: 1px solid #ffad91 !important;
+}
+.btn.dark {
+  background: rgba(7, 25, 27, .82) !important;
+  color: #ffc29a !important;
+  border-color: #ffc29a !important;
+}
+.panel, .rail .mini, .quick, .tile, .srch input,
+input, textarea, select {
+  background: rgba(12, 24, 26, .91) !important;
+  color: #fff5ee !important;
+  border-color: #ffad91 !important;
+}
+.panel, .quick, .tile, .rail .mini { backdrop-filter: blur(8px); }
+.sech h2 { border-left-color: #ff806f !important; color: #ffc29a !important; }
+#bnav {
+  background: linear-gradient(90deg, #ff8978, #ffad91 52%, #ff8978) !important;
+  border-top: 1px solid #ffc29a !important;
+  backdrop-filter: blur(12px);
+}
+#bnav a, #bnav button { color: #101b1d !important; }
+footer { border-top-color: #ffad91 !important; }
+:focus-visible { outline-color: #ffc29a !important; }
