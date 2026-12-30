@@ -175,10 +175,12 @@ main > .wrap, main .wrap#app {
   width: 100%;
   margin: 0 !important;
 }
-/* The screenshot's first home feature is Claudia's Report, followed by Traffic.
-   Keep the live-video element mounted in the app, but do not let it displace that order. */
-#homeLive > .hl:first-child { display: none !important; }
+/* Keep every existing home module visible and functional.
+   CSS ordering presents Claudia and Traffic first, with Live news retained after them. */
+#homeLive > .hl:first-child { order: 3; }
 #homeLive .hl-side { display: contents !important; }
+#homeLive .hl-side > .hl:first-child { order: 1; }
+#homeLive .hl-side > .hl:nth-child(2) { order: 2; }
 #homeLive .hl {
   min-width: 0;
   overflow: hidden;
