@@ -112,9 +112,9 @@ html, body {
   background-color: #061719 !important;
 }
 body {
-  background-image: linear-gradient(rgba(3, 15, 17, .20), rgba(3, 15, 17, .20)), url('/application/hi808-floral-pattern.svg') !important;
+  background-image: linear-gradient(rgba(3, 15, 17, .20), rgba(3, 15, 17, .20)), url('/hi808-floral-pattern.svg?v=2') !important;
   background-position: center top !important;
-  background-size: 720px 720px !important;
+  background-size: 480px 480px !important;
   background-repeat: repeat !important;
   background-attachment: fixed !important;
   color: var(--hi808-text) !important;
@@ -176,9 +176,9 @@ html[data-hi808-daypart] {
 }
 html, body { background-color: #07191b !important; }
 body {
-  background-image: linear-gradient(rgba(3, 13, 15, .12), rgba(3, 13, 15, .12)), url('/application/hi808-floral-pattern.svg') !important;
+  background-image: linear-gradient(rgba(3, 13, 15, .12), rgba(3, 13, 15, .12)), url('/hi808-floral-pattern.svg?v=2') !important;
   background-position: center top !important;
-  background-size: 720px 720px !important;
+  background-size: 480px 480px !important;
   background-repeat: repeat !important;
   background-attachment: fixed !important;
   color: #fff5ee !important;
@@ -285,3 +285,43 @@ input, textarea, select {
 #bnav a, #bnav button {
   color: #172326 !important;
 }
+
+
+/* Match the approved phone design: header over the floral art, cream title, report tab. */
+header { background: transparent !important; box-shadow: none !important; border-bottom: 0 !important; backdrop-filter: none !important; }
+html body header .hi808-global-brand strong { color: #ffd9a8 !important; letter-spacing: -.02em !important; }
+html body header .hi808-global-brand small { color: #ffd9a8 !important; font-size: 15px !important; font-style: italic; letter-spacing: 0 !important; text-transform: none !important; }
+html body header .hi808-global-brand .hi808-tropical-mark { width: 96px; height: 64px; }
+header .acts .btn { border-radius: 99px !important; }
+#wx { color: #fff4ec !important; font-weight: 700; }
+#srch input { padding-right: 46px !important; background: rgba(8,22,24,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff4ec' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat right 16px center / 20px !important; }
+#srch input::placeholder { color: #fff4ec; }
+#nav a[href="#/home"]::before { content: "🏠 "; }
+#homeLive .hl { border-color: #f6b99e !important; background: rgba(8,22,24,.90) !important; }
+#homeLive .hl-h { border-bottom-color: #f6b99e; }
+#homeLive .hl-side > .hl:first-child > .hl-h { padding: 0 12px 0 0; }
+#homeLive .hl-side > .hl:first-child > .hl-h h2 { background: #f28b79; color: #fff; padding: 12px 16px; border-radius: 0 10px 0 0; font-size: 17px; }
+#homeLive .hl-side > .hl:nth-child(2) h2 { color: #f49a86; font-size: 19px; }
+@media (max-width: 620px) {
+  header { position: relative !important; }
+  header .bar { position: relative; }
+  header .bar .logo { max-width: calc(100% - 88px); }
+  html body header .hi808-global-brand strong { font-size: 24px !important; }
+  #wx { position: absolute; top: 22px; right: 0; width: 72px; white-space: normal; font-size: 14px; text-align: right; }
+  header > .wrap { padding: 0; }
+  header .bar { padding-left: 16px; padding-right: 16px; }
+  #wx { right: 16px; }
+  #nav { gap: 22px; padding: 6px 16px 0; }
+}
+@media (max-width: 620px) {
+  #homeLive .hl-side > .hl:first-child > .hl-h h2 { white-space: nowrap; font-size: 15px; padding: 12px 10px; }
+  #homeLive .hl-cstamp { font-size: 12px; }
+  #homeLive .cg-snd { right: 64px !important; }
+}
+
+/* Inner pages: light headings on the dark cards. */
+main h1, main h2, main h3, main h4, .ncard h3, .ncard h3 a { color: #ffd0b2 !important; }
+.hi808-tropical-page-header b { color: #174b4d; }
+.ncard, .wire-strip { background: rgba(8,22,24,.92) !important; border-color: #f6b99e !important; color: #fff4ec !important; }
+/* Keep inner-page text readable over the flowers. */
+html.hi808-inner body { background-image: linear-gradient(rgba(5,18,20,.86), rgba(5,18,20,.86)), url('/hi808-floral-pattern.svg?v=2') !important; }

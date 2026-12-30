@@ -1,8 +1,14 @@
 /* HI808.news global tropical identity. Safe to load on every public HTML page. */
 (function(){
   'use strict';
-  var mark = '<img class="hi808-tropical-mark" src="/hi808-approved-logo.png" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
+  var mark = '<img class="hi808-tropical-mark" src="/hi808-logo-clear.png" alt="HI808.news approved tropical logo" loading="eager" decoding="async">';
+  function theme(){
+    if(document.querySelector('link[href*="hi808-brand.css"]')) return;
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/hi808-brand.css?v=20261230.1';document.head.appendChild(l);
+  }
   function decorate(){
+    theme();
+    if(!/^\/(es\/)?(index\.html)?$/.test(location.pathname)) document.documentElement.classList.add('hi808-inner');
     document.querySelectorAll('header').forEach(function(header){
       var brand=header.querySelector('a.logo, a.brand, .logo, .brand');
       if(brand && !brand.dataset.hi808Branded){
