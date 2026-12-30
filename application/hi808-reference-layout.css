@@ -382,3 +382,48 @@ footer { color: #e9cabb !important; border-top-color: var(--hi808-ref-line) !imp
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* Final asset treatment from the supplied mobile reference:
+   remove the white square around the existing logo artwork and give it the
+   wide, transparent-looking footprint shown in the reference. */
+body {
+  background-image: url('/hi808-floral-pattern.svg') !important;
+  background-position: center top !important;
+  background-size: min(100vw, 864px) min(100vw, 864px) !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+}
+.hi808-global-brand .hi808-tropical-mark {
+  width: clamp(150px, 22vw, 198px) !important;
+  height: clamp(104px, 14vw, 128px) !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: multiply;
+  filter: saturate(1.16) contrast(1.05);
+}
+@media (max-width: 720px) {
+  .hi808-global-brand .hi808-tropical-mark {
+    width: clamp(150px, 22vw, 198px) !important;
+    height: clamp(104px, 14vw, 128px) !important;
+  }
+  .hi808-global-brand { gap: 10px !important; }
+  .hi808-global-brand strong {
+    font-size: clamp(27px, 5.3vw, 38px) !important;
+  }
+  .hi808-global-brand small {
+    font-size: clamp(13px, 2.5vw, 18px) !important;
+    letter-spacing: 0 !important;
+  }
+}
+@media (max-width: 390px) {
+  .hi808-global-brand .hi808-tropical-mark {
+    width: 132px !important;
+    height: 94px !important;
+  }
+  .hi808-global-brand strong { font-size: 25px !important; }
+}
+
