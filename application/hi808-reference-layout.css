@@ -431,3 +431,156 @@ body {
   .hi808-global-brand strong { font-size: 25px !important; }
 }
 
+
+
+/* Final visual corrections from the supplied screenshot and screen recording.
+   Presentation only: no app scripts, endpoints, data, or controls are changed. */
+body {
+  background-image: url('/application/hi808-floral-background.webp') !important;
+  background-position: center top !important;
+  background-size: min(100vw, 864px) min(100vw, 864px) !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+}
+header {
+  background: rgba(5, 22, 24, .18) !important;
+  backdrop-filter: none !important;
+}
+.hi808-global-brand {
+  position: relative !important;
+  isolation: auto !important;
+  gap: 12px !important;
+}
+.hi808-global-brand .hi808-tropical-mark {
+  mix-blend-mode: multiply !important;
+  filter: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: clamp(154px, 22vw, 196px) !important;
+  height: clamp(104px, 15vw, 132px) !important;
+  object-fit: contain !important;
+}
+/* The approved raster artwork has a white canvas. Multiply removes that canvas
+   against the floral page; these two labels restore the white/gold lettering
+   that is intentionally part of the badge. */
+.hi808-global-brand::before,
+.hi808-global-brand::after {
+  position: absolute;
+  z-index: 3;
+  left: 29px;
+  width: 145px;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 950;
+  line-height: 1;
+}
+.hi808-global-brand::before {
+  content: "HI808.news";
+  top: 52px;
+  color: #fff8ef;
+  font-size: 15px;
+  letter-spacing: -.5px;
+  text-shadow: 1px 2px 2px #062d57, 0 0 3px #062d57;
+}
+.hi808-global-brand::after {
+  content: "Aloha, Hawaiʻi!";
+  top: 75px;
+  color: #f5f4ff;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  text-shadow: 1px 2px 2px #063c79, 0 0 3px #063c79;
+}
+.hi808-global-brand strong {
+  font-size: clamp(30px, 4.2vw, 46px) !important;
+}
+.hi808-global-brand small {
+  font-size: clamp(15px, 2vw, 21px) !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h {
+  position: relative;
+  min-height: 60px;
+  padding-left: 0 !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h h2 {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: -10px 0 -10px -16px;
+  padding: 0 18px;
+  background: var(--hi808-ref-coral);
+  color: #fff8f0 !important;
+  border-radius: 17px 0 0 0;
+  font-size: 22px !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h h2 .hl-dot { display: none !important; }
+#homeLive .hl-side > .hl:first-child .hl-h h2 {
+  font-size: 0 !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h h2::after {
+  content: "Report";
+  font-size: 22px;
+}
+#homeLive .hl-side > .hl:first-child .hl-h .hl-cstamp {
+  font-size: 0 !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h .hl-cstamp::after {
+  content: "AM";
+  font-size: 20px;
+  color: var(--hi808-ref-white);
+}
+#homeLive .hl-side > .hl:first-child .hl-h .hl-acts a {
+  font-size: 0 !important;
+}
+#homeLive .hl-side > .hl:first-child .hl-h .hl-acts a::after {
+  content: "reports →";
+  font-size: 17px;
+}
+@media (max-width: 720px) {
+  header .bar {
+    gap: 8px 8px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  .hi808-global-brand .hi808-tropical-mark {
+    width: clamp(154px, 24vw, 190px) !important;
+    height: clamp(104px, 16vw, 126px) !important;
+  }
+  .hi808-global-brand::before {
+    left: 26px;
+    top: 48px;
+    width: 137px;
+    font-size: 14px;
+  }
+  .hi808-global-brand::after {
+    left: 25px;
+    top: 69px;
+    width: 139px;
+    font-size: 10px;
+  }
+  .hi808-global-brand strong {
+    font-size: clamp(29px, 5.8vw, 39px) !important;
+  }
+  .hi808-global-brand small {
+    font-size: clamp(14px, 2.8vw, 18px) !important;
+  }
+  #homeLive .hl-side > .hl:first-child .hl-h {
+    min-height: 58px;
+  }
+  #homeLive .hl-side > .hl:first-child .hl-h h2 {
+    margin-left: -13px;
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 390px) {
+  .hi808-global-brand .hi808-tropical-mark {
+    width: 145px !important;
+    height: 98px !important;
+  }
+  .hi808-global-brand::before { left: 24px; top: 45px; width: 126px; font-size: 13px; }
+  .hi808-global-brand::after { left: 23px; top: 64px; width: 128px; font-size: 9px; }
+  .hi808-global-brand strong { font-size: 24px !important; }
+}
