@@ -218,6 +218,14 @@
     return q.then(function (r) { if (r.error) throw r.error; return r.data || []; });
   }
 
+  /* Wire items reach the home page only if they name Hawaiʻi or come from a local source,
+     so mainland stories carried by island outlets stay off it. */
+  var HAWAII_WORDS = /\b(?:hawai|o[ʻ'‘]?ahu|honolulu|waikik|maui|kaua|moloka|l[aā]na|ni[ʻ'‘]?ihau|kaho|hilo|kona|lahaina|kahului|wailuku|kihei|lihu|kapa|kailua|kaneohe|kapolei|waipahu|pearl city|mililani|wai[ʻ'‘]?anae|puna|p[aā]hoa|volcano|k[iī]lauea|mauna|waimea|kohala|h[aā]na\b|aloha|keiki|kupuna|H-[123]\b|bishop museum|HPD\b|HNL\b)/i;
+  var LOCAL_SOURCE = /police department|county of|civil defense|department of|volcano observatory|civil beat|big island now|maui now|kaua.{0,2}i now|public radio.*local/i;
+  function isHawaii(item) {
+    return HAWAII_WORDS.test((item.title || '') + ' ' + (item.summary || '')) || LOCAL_SOURCE.test(item.source_name || '');
+  }
+
   /* ---------- views ---------- */
   var views = {};
 
@@ -240,21 +248,42 @@
       listPosts({ section: 'classifieds', limit: 4 }),
       sb.from('news_reports').select('id,kind,dateline,headline,ts').eq('published', true).order('ts', { ascending: false }).limit(4),
       sb.from('news_scores').select('*').in('status', ['in', 'pre']).gte('start_time', new Date(Date.now() - 12 * 3600e3).toISOString()).lte('start_time', new Date(Date.now() + 3 * 86400e3).toISOString()).order('start_time', { ascending: true }).limit(12),
-      sb.from('news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url').eq('status', 'published').order('published_at', { ascending: false }).limit(12)
+      sb.from('news_feed_items').select('id,title,summary,article_url,source_name,source_domain,category,island_area,published_at,image_url').eq('status', 'published').order('published_at', { ascending: false }).limit(150)
     ]).then(function (r) {
       var news = r[0], comm = r[1], cls = r[2], wire = (r[3] && r[3].data) || [], feed = (r[5] && r[5].data) || [];
-      var out = '<section class="hi808-welcome panel pad" style="margin:18px 0 24px"><p class="hi808-eyebrow">ALOHA • HAWAIʻI</p><h1>HI808.news</h1><h2>Your island connection</h2><p class="hi808-greeting">HI 808! 👋 • Aloha, Hawaiʻi!</p><p>Welcome to HI808.news — your connection to news, alerts, resources and communities across the Hawaiian Islands.</p><div class="hi808-actions"><a class="btn" href="/news.html">Read local news</a><a class="btn dark" href="/community.html">Visit the community</a><a class="btn dark" href="/horoscopes.html">✨ Ask Seraphina</a></div><h2>Find local information</h2><div class="hi808-home-grid"><a class="hi808-home-card" href="/news.html"><strong>📰 Local news</strong><span>Reporting and events from our region.</span></a><a class="hi808-home-card" href="/traffic.html"><strong>🚗 Traffic &amp; roads</strong><span>Plan your island travel.</span></a><a class="hi808-home-card" href="/events.html"><strong>📅 Community events</strong><span>Activities and local gatherings.</span></a><a class="hi808-home-card" href="/sports.html"><strong>🏈 Local sports</strong><span>Teams, schools and sports.</span></a><a class="hi808-home-card" href="/community.html"><strong>🤝 Community</strong><span>Share information, photos and local news.</span></a><a class="hi808-home-card" href="/live-wire.html"><strong>🚨 Claudia Green • Live Wire</strong><span>Developing information and reports.</span></a><a class="hi808-home-card" href="/outdoors.html"><strong>🌿 808 Outdoors</strong><span>Trails, beaches, ocean and nature.</span></a><a class="hi808-home-card" href="/perks.html"><strong>🎁 808 Perks</strong><span>Local business offers and benefits.</span></a><a class="hi808-home-card" href="/report.html"><strong>✍️ Submit a story</strong><span>Share a tip or community announcement.</span></a><a class="hi808-home-card" href="/horoscopes.html"><strong>✨ Horoscopes · Seraphina</strong><span>Explore your daily horoscope.</span></a></div><div class="hi808-community-callout"><strong>Have a story or community announcement?</strong><p>We want to hear from residents across all the Hawaiian Islands. Share local information and help keep our communities connected.</p><a href="/community.html">Join the community →</a></div><p class="hi808-language-note">Our bilingual coverage is growing. Some sections and posts may still be available only in English. <a href="/es/">Leer en español</a>.</p></section>';
+      var out = '';
+      var welcome = '<section class="hi808-welcome panel pad" style="margin:18px 0 24px"><p class="hi808-eyebrow">ALOHA • HAWAIʻI</p><h1>HI808.news</h1><h2>Your island connection</h2><p class="hi808-greeting">HI 808! 👋 • Aloha, Hawaiʻi!</p><p>Welcome to HI808.news — your connection to news, alerts, resources and communities across the Hawaiian Islands.</p><div class="hi808-actions"><a class="btn" href="/news.html">Read local news</a><a class="btn dark" href="/community.html">Visit the community</a><a class="btn dark" href="/horoscopes.html">✨ Ask Seraphina</a></div><h2>Find local information</h2><div class="hi808-home-grid"><a class="hi808-home-card" href="/news.html"><strong>📰 Local news</strong><span>Reporting and events from our region.</span></a><a class="hi808-home-card" href="/traffic.html"><strong>🚗 Traffic &amp; roads</strong><span>Plan your island travel.</span></a><a class="hi808-home-card" href="/events.html"><strong>📅 Community events</strong><span>Activities and local gatherings.</span></a><a class="hi808-home-card" href="/sports.html"><strong>🏈 Local sports</strong><span>Teams, schools and sports.</span></a><a class="hi808-home-card" href="/community.html"><strong>🤝 Community</strong><span>Share information, photos and local news.</span></a><a class="hi808-home-card" href="/live-wire.html"><strong>🚨 Claudia Green • Live Wire</strong><span>Developing information and reports.</span></a><a class="hi808-home-card" href="/outdoors.html"><strong>🌿 808 Outdoors</strong><span>Trails, beaches, ocean and nature.</span></a><a class="hi808-home-card" href="/perks.html"><strong>🎁 808 Perks</strong><span>Local business offers and benefits.</span></a><a class="hi808-home-card" href="/report.html"><strong>✍️ Submit a story</strong><span>Share a tip or community announcement.</span></a><a class="hi808-home-card" href="/horoscopes.html"><strong>✨ Horoscopes · Seraphina</strong><span>Explore your daily horoscope.</span></a></div><div class="hi808-community-callout"><strong>Have a story or community announcement?</strong><p>We want to hear from residents across all the Hawaiian Islands. Share local information and help keep our communities connected.</p><a href="/community.html">Join the community →</a></div><p class="hi808-language-note">Our bilingual coverage is growing. Some sections and posts may still be available only in English. <a href="/es/">Leer en español</a>.</p></section>';
       var quick = '<div class="quick">' +
         [['news', '#db2777'], ['sports', '#2563eb'], ['schools', '#0d9488'], ['outdoors', '#ca8a04'], ['government', '#475569'], ['classifieds', '#ea580c'], ['community', '#7c3aed']].map(function (x) {
           return '<a href="#/' + x[0] + '"><span style="background:' + x[1] + '" aria-hidden="true">' + SECTIONS[x[0]].emoji + '</span>' + SECTIONS[x[0]].label + '</a>';
         }).join('') + '<a href="#/news/weather">☀️ Weather</a><a href="#/news/traffic">🚗 Traffic</a></div>';
 
-      if (news.length) {
-        var lead = news[0], rail = news.slice(1, 4);
-        out += '<div class="hero"><a class="lead" href="' + href(lead) + '">' + media(lead) +
-          '<div class="lc"><span class="badge">' + esc(label(lead)) + '</span><h1>' + esc(lead.title) + '</h1>' +
-          '<p>' + esc(excerpt(splitGps(lead.body).text, 160)) + '</p><p class="muted">' + esc(lead.author_name) + ' · ' + esc(ago(lead.created_at)) + '</p></div></a>' +
-          '<div class="rail">' + rail.map(mini).join('') + '</div></div>';
+      /* Home feed, same shape as 423.news: lead story, three-story rail, Latest, More stories. */
+      var stories = news.map(function (p) {
+        return { stamp: new Date(p.created_at || 0).getTime() || 0, photo: !!safeImg(p.image_url), slug: p.slug,
+          url: href(p), target: '', image: media(p), badge: label(p), title: p.title,
+          text: excerpt(splitGps(p.body).text, 160), by: p.author_name + ' · ' + ago(p.created_at) };
+      }).concat(feed.filter(isHawaii).map(function (item) {
+        var img = safeImg(item.image_url);
+        var source = item.source_name || item.source_domain || 'HI808.news wire';
+        return { stamp: new Date(item.published_at || 0).getTime() || 0, photo: !!img,
+          url: /^https:\/\//i.test(item.article_url || '') ? item.article_url : '/news.html',
+          target: ' target="_blank" rel="noopener noreferrer"',
+          image: img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<div class="ph" aria-hidden="true">📰</div>',
+          badge: item.island_area || 'Statewide', title: item.title || 'Hawaiʻi news update',
+          text: excerpt(item.summary || '', 160), by: source + ' · ' + ago(item.published_at) };
+      })).sort(function (x, y) { return y.stamp - x.stamp; });
+      function wrap(cls, x, inner) { return '<a class="' + cls + '" href="' + esc(x.url) + '"' + x.target + '>' + inner + '</a>'; }
+      function feedTile(x) { return wrap('tile', x, x.image + '<span class="badge">' + esc(x.badge) + '</span><h3>' + esc(x.title) + '</h3><p class="muted">' + esc(x.by) + '</p>'); }
+      function feedMini(x) { return wrap('mini', x, x.image + '<div><span class="badge">' + esc(x.badge) + '</span><h3>' + esc(x.title) + '</h3><p class="muted">' + esc(x.by) + '</p></div>'); }
+      var leadIndex = stories.findIndex(function (x) { return x.photo; });
+      if (leadIndex < 0) leadIndex = 0;
+      var lead = stories[leadIndex];
+      var others = stories.filter(function (_, i) { return i !== leadIndex; });
+      var rail = others.slice(0, 3);
+      if (lead) {
+        out += '<div class="hero">' + wrap('lead', lead, lead.image + '<div class="lc"><span class="badge">' + esc(lead.badge) + '</span><h1>' + esc(lead.title) + '</h1><p>' + esc(lead.text) + '</p><p class="muted">' + esc(lead.by) + '</p></div>') +
+          '<div class="rail">' + rail.map(feedMini).join('') + '</div></div>';
       } else {
         out += '<div class="panel pad" style="margin-bottom:18px"><span class="badge">Welcome</span><h1>Local news, written by the people who live here</h1>' +
           '<p class="muted">Be the first to file a story, post to citizen808report, or list something for sale.</p>' +
@@ -273,13 +302,7 @@
 
       /* Claudia Green's reports now live in the merged card at the top of the home page (home-live.js). */
       var archivedSlugs = news.map(function (p) { return String(p.slug || ''); });
-      var latestItems = news.slice(4, 16).map(function (post) {
-        return {
-          stamp: new Date(post.created_at || 0).getTime() || 0,
-          tile: tile(post),
-          mini: mini(post)
-        };
-      });
+      var latestItems = others.slice(3, 15).map(function (x) { return { stamp: x.stamp, tile: feedTile(x), mini: feedMini(x) }; });
       var recentField = wire.filter(function (report) {
         if (String(report.kind || '').trim().toUpperCase() !== 'FIELD') return false;
         var suffix = String(report.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(-16);
@@ -298,21 +321,6 @@
           mini: '<a class="mini" href="' + url + '"><div><span class="badge">News</span><h3>' + title + '</h3><p class="muted">' + place + ' · ' + when + '</p></div></a>'
         };
       });
-      var externalWire = feed.map(function (item) {
-        var stamp = new Date(item.published_at || 0).getTime() || 0;
-        var url = /^https:\/\//i.test(item.article_url || '') ? item.article_url : 'https://hi808.news/news.html';
-        var kicker = item.category === 'weather' ? 'Weather' : item.category === 'government' ? 'Government' : item.category === 'education' ? 'Education' : 'Island Wire';
-        var heading = esc(item.title || 'Hawaii news update');
-        var byline = esc(item.source_name || item.source_domain || 'HI808.news wire');
-        var areaName = esc(item.island_area || 'Statewide');
-        var when = esc(ago(item.published_at));
-        return {
-          stamp: stamp,
-          tile: '<a class="tile" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span class="badge">' + kicker + '</span><h3>' + heading + '</h3><p class="muted">' + areaName + ' · ' + byline + ' · ' + when + '</p></a>',
-          mini: '<a class="mini" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><div><span class="badge">' + kicker + '</span><h3>' + heading + '</h3><p class="muted">' + areaName + ' · ' + byline + ' · ' + when + '</p></div></a>'
-        };
-      });
-      /* Hold third-party wire items until each record is verified as Hawaiʻi-relevant. */
       latestItems = latestItems.concat(recentField).sort(function (x, y) { return y.stamp - x.stamp; });
       if (latestItems.length) {
         out += '<div class="sech"><h2>Latest</h2><a href="#/news">More news →</a></div><div class="g4">' +
@@ -322,6 +330,7 @@
             latestItems.slice(4, 12).map(function (item) { return item.mini; }).join('') + '</div></div></div>';
         }
       }
+      out += welcome;
       if (cls.length) out += '<div class="sech"><h2>Classifieds</h2><a href="#/classifieds">See all →</a></div><div class="g4">' + cls.map(tile).join('') + '</div>';
       out += comm.length ? citizenMini(comm) : '<div class="sech"><h2>citizen808report</h2><a href="#/community">Join in →</a></div><p class="muted" style="margin-bottom:26px">No posts yet. <a href="#/community" style="text-decoration:underline">Be the first to post →</a></p>';
       return out;
