@@ -264,14 +264,15 @@
           url: href(p), target: '', image: media(p), badge: label(p), title: p.title,
           text: excerpt(splitGps(p.body).text, 160), by: p.author_name + ' · ' + ago(p.created_at) };
       }).concat(feed.filter(isHawaii).map(function (item) {
-        var img = safeImg(item.image_url);
+        var surf = !safeImg(item.image_url) && /high surf (advisory|warning)/i.test(item.title || '');
+        var img = surf ? '/hi808-high-surf.jpg' : safeImg(item.image_url);
         var source = item.source_name || item.source_domain || 'HI808.news wire';
         return { stamp: new Date(item.published_at || 0).getTime() || 0, photo: !!img,
           url: /^https:\/\//i.test(item.article_url || '') ? item.article_url : '/news.html',
           target: ' target="_blank" rel="noopener noreferrer"',
           image: img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<div class="ph" aria-hidden="true">📰</div>',
           badge: item.island_area || 'Statewide', title: item.title || 'Hawaiʻi news update',
-          text: excerpt(item.summary || '', 160), by: source + ' · ' + ago(item.published_at) };
+          text: excerpt(item.summary || '', 160), by: source + ' · ' + ago(item.published_at) + (surf ? ' · Illustration' : '') };
       })).sort(function (x, y) { return y.stamp - x.stamp; });
       function wrap(cls, x, inner) { return '<a class="' + cls + '" href="' + esc(x.url) + '"' + x.target + '>' + inner + '</a>'; }
       function feedTile(x) { return wrap('tile', x, x.image + '<span class="badge">' + esc(x.badge) + '</span><h3>' + esc(x.title) + '</h3><p class="muted">' + esc(x.by) + '</p>'); }

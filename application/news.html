@@ -79,7 +79,8 @@
     var href=/^https:\/\//i.test(p.article_url||'')?p.article_url:'#';
     var area=esc(p.island_area||'Statewide'), source=esc(p.source_name||p.source_domain||'Source');
     var body=String(p.summary||'').slice(0,220);
-    var photo=/^https:\/\//i.test(p.image_url||'')?'<figure style="margin:0 0 8px"><img src="'+esc(p.image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption style="font-size:11px;opacity:.7;padding-top:4px">Photo via '+source+'</figcaption></figure>':'';
+    if(!p.image_url&&/high surf (advisory|warning)/i.test(p.title||''))return wireCard(Object.assign({},p,{image_url:location.origin+'/hi808-high-surf.jpg',illustration:true}));
+    var photo=/^https?:\/\//i.test(p.image_url||'')?'<figure style="margin:0 0 8px"><img src="'+esc(p.image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption style="font-size:11px;opacity:.7;padding-top:4px">'+(p.illustration?'Illustration':'Photo via '+source)+'</figcaption></figure>':'';
     return '<article class="ncard"><div class="npad">'+photo+'<div class="nmeta"><span>'+area+' · '+esc(p.category||'News')+'</span><time>'+esc(d)+'</time></div><h3><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(p.title)+'</a></h3><p>'+esc(body)+'</p><div class="nmeta"><span>Source: '+source+'</span><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div></article>';
   }
   function load(){
