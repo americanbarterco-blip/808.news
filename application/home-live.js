@@ -17,7 +17,7 @@
     refreshSeconds: 120,
     sportsRefreshSeconds: 30,   /* how often the Live sports spaces check for new videos */
 
-    /* Hawaii island hubs; live incidents remain disabled until an 808 source is connected. */
+    /* Hawaii island hubs; keep in step with the list in worker.js (/api/traffic/incidents). */
     hubs: [
       { name: 'Oahu · Honolulu', lat: 21.3099, lon: -157.8581 },
       { name: 'Maui · Kahului', lat: 20.8893, lon: -156.4743 },
@@ -25,8 +25,7 @@
       { name: 'Hawaii Island · Kona', lat: 19.6390, lon: -155.9969 },
       { name: 'Kauai · Lihue', lat: 21.9811, lon: -159.3711 },
       { name: 'Molokai · Kaunakakai', lat: 21.0936, lon: -157.0281 },
-      { name: 'Lanai · Lanai City', lat: 20.8270, lon: -156.9234 },
-      { name: 'Kahoolawe · Hakioawa', lat: 20.55, lon: -156.62 }
+      { name: 'Lanai · Lanai City', lat: 20.8270, lon: -156.9234 }
     ],
 
     /* Commercials on the news feed: ad plays for adMinutes after every liveMinutes of live video.
@@ -307,7 +306,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
       if (err || !window.L) { note.textContent = 'The map could not be loaded. Use the List view.'; return; }
       var L = window.L;
       if (!lmap) {
-        lmap = L.map(box).setView([35.9, -84.2], 8);
+        lmap = L.map(box).setView([20.8, -157.4], 7);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(lmap);
         mlayer = L.layerGroup().addTo(lmap); fitSig = '';
       }
@@ -324,7 +323,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
         var hub = CFG.hubs.filter(function (x) { return x.name === hubFilter; })[0];
         if (pts.length) lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
         else if (hub) lmap.setView([hub.lat, hub.lon], 11);
-        else lmap.setView([35.9, -84.2], 8);
+        else lmap.setView([20.8, -157.4], 7);
       }
       note.textContent = pts.length + ' incident' + (pts.length === 1 ? '' : 's') + ' on the map' + (missing ? ' · ' + missing + ' without a map location (see List)' : '');
     });

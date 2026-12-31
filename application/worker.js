@@ -86,6 +86,38 @@ export default {
         return new Response(JSON.stringify({ok:false,error:"Official Hawaii weather alerts could not be reached."}),{status:502,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
       }
     }
+    // Saved incident snapshot for the home page. One shared copy per Cloudflare
+    // location, so visitors and the Refresh button cannot use up the TomTom quota.
+    if (url.pathname === "/api/traffic/incidents") {
+      if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
+      const json=(body,status,cacheControl)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":cacheControl,"x-content-type-options":"nosniff"}});
+      const key=String(env.TOMTOM_API_KEY||"").trim();
+      if(!key) return json({error:"Live traffic is not set up yet (no TomTom key on the server)."},503,"no-store");
+      const cacheKey=new Request("https://hi808.news/__cache/traffic/incidents");
+      const cache=caches.default;const cached=await cache.match(cacheKey);if(cached)return cached;
+      const hubs=[["Oahu · Honolulu",21.3099,-157.8581],["Maui · Kahului",20.8893,-156.4743],["Hawaii Island · Hilo",19.7297,-155.0900],["Hawaii Island · Kona",19.6390,-155.9969],["Kauai · Lihue",21.9811,-159.3711],["Molokai · Kaunakakai",21.0936,-157.0281],["Lanai · Lanai City",20.8270,-156.9234]];
+      const data={},errors={};
+      await Promise.all(hubs.map(async([name,lat,lon])=>{
+        const d=12/111,dl=d/Math.cos(lat*Math.PI/180);
+        const target=new URL("https://api.tomtom.com/traffic/services/5/incidentDetails");
+        target.searchParams.set("key",key);
+        target.searchParams.set("bbox",[lon-dl,lat-d,lon+dl,lat+d].map(n=>n.toFixed(4)).join(","));
+        target.searchParams.set("fields","{incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,events{description,iconCategory},from,to,length,delay,roadNumbers}}}");
+        target.searchParams.set("language","en-US");
+        target.searchParams.set("timeValidityFilter","present");
+        try{
+          const upstream=await fetch(target.toString(),{signal:AbortSignal.timeout(9000)});
+          if(!upstream.ok){errors[name]=String(upstream.status);return;}
+          const payload=await upstream.json();
+          if(!Array.isArray(payload.incidents)){errors[name]="bad response";return;}
+          data[name]={incidents:payload.incidents};
+        }catch(_){errors[name]="unreachable";}
+      }));
+      const ok=Object.keys(data).length>0;
+      // Failures are kept briefly too, so a bad key is not retried on every visit.
+      const response=json({updated:ok?new Date().toISOString():null,data,errors},200,ok?"public, max-age=60, s-maxage=900":"public, max-age=60, s-maxage=120");
+      await cache.put(cacheKey,response.clone());return response;
+    }
     if (url.pathname.startsWith("/api/traffic/tiles/")) {
       if (request.method !== "GET") return new Response("Method Not Allowed", {status:405,headers:{Allow:"GET"}});
       const match=url.pathname.match(/^\/api\/traffic\/tiles\/(flow|incidents)\/(\d{1,2})\/(\d+)\/(\d+)\.png$/);
