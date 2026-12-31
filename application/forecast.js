@@ -38,9 +38,9 @@
     if (code === 71) return { t: 'Light Snow', i: 'snow' };
     if (code === 73) return { t: 'Snow', i: 'snow' };
     if (code === 75 || code === 77) return { t: 'Heavy Snow', i: 'snow' };
-    if (code === 80) return { t: 'Scattered Showers', i: 'storm' };
-    if (code === 81) return { t: 'Showers', i: 'storm' };
-    if (code === 82) return { t: 'Heavy Showers', i: 'storm' };
+    if (code === 80) return { t: 'Scattered Showers', i: 'rain' };
+    if (code === 81) return { t: 'Showers', i: 'rain' };
+    if (code === 82) return { t: 'Heavy Showers', i: 'rain' };
     if (code === 85 || code === 86) return { t: 'Snow Showers', i: 'snow' };
     if (code === 95) return { t: 'Thunderstorms', i: 'storm' };
     if (code === 96 || code === 99) return { t: 'Severe Storms', i: 'storm' };
@@ -55,11 +55,11 @@
 
   /* ---- data ---- */
   function load(city) {
-    var key = 'fx_' + city.name, now = Date.now();
+    var key = 'fx2_' + city.name, now = Date.now();
     try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && now - c.t < 15 * 60 * 1000) return Promise.resolve(c.d); } catch (e) {}
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_probability_max' +
-      '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=5';
+      '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=Pacific%2FHonolulu&forecast_days=5';
     return fetch(url).then(function (r) { if (!r.ok) throw new Error('Weather service returned ' + r.status); return r.json(); }).then(function (j) {
       var d = j.daily, out = [];
       for (var i = 0; i < d.time.length && i < 5; i++) {
@@ -93,8 +93,8 @@
   function untilTxt(iso) {
     if (!iso) return '';
     var d = new Date(iso); if (isNaN(d)) return '';
-    var day = d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString([], { weekday: 'short' }) + ' ';
-    return 'until ' + day + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    var day = d.toLocaleDateString([], { timeZone: 'Pacific/Honolulu' }) === new Date().toLocaleDateString([], { timeZone: 'Pacific/Honolulu' }) ? '' : d.toLocaleDateString([], { weekday: 'short', timeZone: 'Pacific/Honolulu' }) + ' ';
+    return 'until ' + day + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: 'Pacific/Honolulu' }) + ' HST';
   }
   function alertsHtml(list) {
     if (!list.length) return '';
@@ -110,10 +110,10 @@
 
   /* ---- when rain starts / stops: Open-Meteo, 15-minute steps for the next 24 hours ---- */
   function loadRain(city) {
-    var key = 'fxr_' + city.name, now = Date.now();
+    var key = 'fxr2_' + city.name, now = Date.now();
     try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && now - c.t < 5 * 60 * 1000) return Promise.resolve(c.d); } catch (e) {}
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon +
-      '&minutely_15=precipitation&forecast_minutely_15=96&precipitation_unit=inch&timezone=America%2FNew_York';
+      '&minutely_15=precipitation&forecast_minutely_15=96&precipitation_unit=inch&timezone=Pacific%2FHonolulu';
     return fetch(url).then(function (r) { if (!r.ok) throw new Error('rain ' + r.status); return r.json(); }).then(function (j) {
       var m = j.minutely_15; if (!m || !m.time) throw new Error('rain data');
       var d = { t: m.time, p: m.precipitation };
@@ -121,7 +121,7 @@
       return d;
     });
   }
-  function etNow() { return new Date().toLocaleString('sv-SE', { timeZone: 'America/New_York' }).slice(0, 16).replace(' ', 'T'); }
+  function hiNow() { return new Date().toLocaleString('sv-SE', { timeZone: 'Pacific/Honolulu' }).slice(0, 16).replace(' ', 'T'); }
   function clock(iso, base) {
     var h = +iso.slice(11, 13), m = iso.slice(14, 16), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
     var day = iso.slice(0, 10) === base.slice(0, 10) ? '' : 'tomorrow ';
@@ -134,7 +134,7 @@
     return 'in about ' + h + ' hr' + (r >= 30 ? ' 30 min' : '');
   }
   function rainSummary(rd) {
-    var base = etNow(), T = rd.t, P = rd.p, WET = 0.01, cur = -1, i;
+    var base = hiNow(), T = rd.t, P = rd.p, WET = 0.01, cur = -1, i;
     for (i = 0; i < T.length; i++) { if (T[i] <= base) cur = i; else break; }
     if (cur < 0) cur = 0;
     var wet = function (k) { return (P[k] || 0) >= WET; };
@@ -178,7 +178,7 @@
       var wx = pf.topics && pf.topics.indexOf('weather') > -1;
       notifyEl.innerHTML = wx
         ? '<span>🔔 Severe weather alerts are on for this phone</span><button type="button" data-n="1">Change</button>'
-        : '<span>Get tornado, storm and flood warnings the moment they are issued.</span><button type="button" data-n="1" class="go">🔔 Turn on weather alerts</button>';
+        : '<span>Get storm and flood warnings the moment they are issued.</span><button type="button" data-n="1" class="go">🔔 Turn on weather alerts</button>';
     }
     notifyEl.addEventListener('click', function (e) { if (e.target.closest('button[data-n]') && window.Push808) window.Push808.open({ weather: true }); });
     el.__notify = notify; notify();
@@ -199,7 +199,7 @@
       load(city).then(function (days) {
         if (!el.isConnected) return;
         cardsEl.innerHTML = days.map(cardHtml).join('');
-        meta.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · Forecast and rain timing: Open-Meteo.com · Alerts: National Weather Service';
+        meta.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: 'Pacific/Honolulu' }) + ' HST · Forecast and rain timing: Open-Meteo.com · Alerts: National Weather Service';
         timer = setTimeout(function () { if (el.isConnected) paint(city.name); }, 3 * 60 * 1000);
       }).catch(function () {
         if (!el.isConnected) return;

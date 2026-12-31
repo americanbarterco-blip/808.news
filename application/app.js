@@ -1141,10 +1141,16 @@
   /* ---------- header weather (Open-Meteo, no key) ---------- */
   function weather() {
     var el = $('#wx'); if (!el) return;
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=21.3069&longitude=-157.8583&current=temperature_2m&temperature_unit=fahrenheit')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=21.3069&longitude=-157.8583&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit')
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.current && typeof j.current.temperature_2m === 'number') el.textContent = '☀️ ' + Math.round(j.current.temperature_2m) + '°F Honolulu'; })
+      .then(function (j) {
+        var c = j && j.current; if (!c || typeof c.temperature_2m !== 'number') return;
+        var w = c.weather_code, day = c.is_day !== 0;
+        var icon = w >= 95 ? '⛈️' : w >= 51 ? '🌧️' : w >= 45 ? '🌫️' : w === 3 ? '☁️' : !day ? '🌙' : w === 2 ? '⛅' : '☀️';
+        el.textContent = icon + ' ' + Math.round(c.temperature_2m) + '°F Honolulu';
+      })
       .catch(function () {});
+    clearTimeout(weather.timer); weather.timer = setTimeout(weather, 10 * 60 * 1000);
   }
 
   /* ---------- Local Sports: ESPN-style front page ---------- */
