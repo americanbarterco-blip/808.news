@@ -36,12 +36,17 @@
     return '<h3>Surf forecast</h3><p>Issued ' + esc(hst(fc.issued)) + (old ? ' — <b>more than a day old</b>' : '') + '</p>' +
       '<details' + (open ? ' open' : '') + '><summary>Show wave heights by island and shore</summary><pre>' + esc(fc.text) + '</pre></details>';
   }
+  function live(p) {
+    return /^high surf (advisory|warning)$/i.test(p.event || '') && !(Date.parse(p.ends || p.expires) < Date.now());
+  }
   function mount() {
     var app = document.getElementById('app'), box = document.getElementById('surfAlerts');
     if (!app || !home()) { if (box) box.remove(); return; }
-    if (!failed && !(list && list.length) && !fc && !fcFailed) { if (box) box.remove(); return; }
+    /* The box shows only while a High Surf Advisory or Warning is in effect. */
+    var active = (list || []).filter(live);
+    if (!active.length) { if (box) box.remove(); return; }
     var html = '<img src="/hi808-high-surf.jpg" alt="Illustration of high surf"><div class="surf-body"><h2>🌊 Surf report</h2>' +
-      (failed ? '<p>Surf alerts could not load. This does not mean there are none.</p>' : (list || []).map(card).join('')) +
+      (failed ? '<p>Surf alerts could not be refreshed. Showing the last alerts received.</p>' : '') + active.map(card).join('') +
       forecast() +
       '<p class="surf-src">Official National Weather Service text · <a href="https://www.weather.gov/hfo/SRF" target="_blank" rel="noopener">Full surf forecast →</a> · Picture is an illustration</p></div>';
     if (!box) { box = document.createElement('section'); box.id = 'surfAlerts'; }
@@ -55,8 +60,7 @@
       .then(function (j) {
         var seen = {};
         list = (j.features || []).map(function (f) { return f.properties || {}; }).filter(function (p) {
-          var end = Date.parse(p.ends || p.expires);
-          if (!/surf/i.test(p.event || '') || end < Date.now()) return false;
+          if (!live(p)) return false;
           var key = p.event + '|' + p.description; if (seen[key]) return false; seen[key] = 1; return true;
         });
         failed = false; mount();
