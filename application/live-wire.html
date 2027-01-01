@@ -62,7 +62,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
  function reportCard(r){
   var confidence=String(r.confidence||'developing').toLowerCase();
   var label=/verified|confirmed/.test(confidence)?'Published report':'Developing report';
-  return '<article class="item"><div class="meta"><span class="tag">'+esc(label)+'</span><span>'+esc(r.kind||'Newsroom report')+'</span><span>'+esc(r.dateline||'808 Desk')+'</span><time>'+esc(ago(r.ts))+'</time></div><h2>'+esc(r.headline||'808 newsroom update')+'</h2><p>'+esc(r.summary||'')+'</p>'+(r.safety?'<p><strong>Safety note:</strong> '+esc(r.safety)+'</p>':'')+'</article>';
+  return '<article class="item"><div class="meta"><span class="tag">'+esc(label)+'</span><span>'+esc(r.kind||'Newsroom report')+'</span><span>'+esc(r.dateline||'808 Desk')+'</span><time>'+esc(ago(r.ts))+'</time></div><h2>'+esc(r.headline||'808 newsroom update')+'</h2><p>'+esc(r.summary||'')+'</p>'+(r.safety&&r.safety.length?'<p><strong>Safety note:</strong> '+esc([].concat(r.safety).join(' '))+'</p>':'')+(r.sources||[]).filter(function(s){return /^https:\/\//i.test(s.url||'');}).map(function(s){return '<p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Original report: '+esc(s.label||'source')+' →</a></p>';}).join('')+'</article>';
  }
  function storyCard(p){
   var href='story.html?slug='+encodeURIComponent(p.slug||'');
@@ -70,7 +70,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px 60px}
   return '<article class="item"><div class="meta"><span class="tag">'+esc(p.section||'808 News')+'</span><span>'+esc(p.author_name||'HI808.news Desk')+'</span><time>'+esc(ago(p.created_at))+'</time></div><h2>'+esc(p.title||'808 newsroom story')+'</h2><p>'+esc(body)+'</p><a href="'+esc(href)+'">Read full story →</a></article>';
  }
  Promise.all([
-  db.from('808_news_reports').select('id,ts,kind,dateline,confidence,headline,summary,safety,published,publish_after').eq('published',true).order('ts',{ascending:false}).limit(30),
+  db.from('808_news_reports').select('id,ts,kind,dateline,confidence,headline,summary,safety,sources,published,publish_after').eq('published',true).order('ts',{ascending:false}).limit(30),
   db.from('808_news_posts').select('id,slug,section,topic,title,body,author_name,created_at').eq('status','published').order('created_at',{ascending:false}).limit(30)
  ]).then(function(results){
   if(results[0].error)throw results[0].error;
