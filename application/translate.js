@@ -68,7 +68,7 @@
     btn.href = articleEnglish ? articleEnglish.href : target;
     btn.lang=spanish?'en':'es';
     btn.setAttribute('aria-label',spanish?'Cambiar a inglés':'Switch to Spanish');
-    btn.textContent=spanish?'🌐 English':'🌐 Español';
+    btn.textContent=window.matchMedia('(max-width:720px)').matches?(spanish?'🌐 EN':'🌐 ES'):(spanish?'🌐 English':'🌐 Español');
     btn.addEventListener('click',function(){
       if (spanish && location.pathname === '/es/reporte.html') {
         var original = document.querySelector('.es-english-link a[lang="en"]');

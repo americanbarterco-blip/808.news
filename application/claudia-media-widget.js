@@ -11,7 +11,7 @@
     #cg-launch img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px #000a);transition:transform .15s}
     #cg-launch:active img{transform:scale(.96)}
     #cg-launch:focus-visible{outline:3px solid #f5c451;outline-offset:3px;border-radius:8px}
-    @media(max-width:480px){#cg-float{right:8px;bottom:128px}}
+    @media(max-width:720px){#cg-float{right:12px;bottom:calc(108px + env(safe-area-inset-bottom,0px))}#cg-launch{width:52px;height:52px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #ff8a4c;background:#06181c}#cg-launch img{object-fit:cover;object-position:50% 0;filter:none}}
     body:has(#cg-livekit-panel[style*="display: block"]) #cg-float{display:none}
   `;
   document.head.appendChild(style);

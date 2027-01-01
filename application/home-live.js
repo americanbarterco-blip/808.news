@@ -415,6 +415,7 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
       var gen = Date.parse(feed.generated_at || ''), fresh = !isNaN(gen) && gen >= cutoff;
       var line = fresh && feed.claudia && feed.claudia.line ? '<div class="hl-note" style="padding:8px 0">' + esc(feed.claudia.line) + '</div>' : '';
       var ago = function (ts) { var s = Math.max(0, (Date.now() - Date.parse(ts)) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' hr ago' : 'yesterday'; };
+      if (!rows.length) { paintHeadlines(el, stamp); return; }
       el.innerHTML = line + (rows.map(function (r) {
         var kind = String(r.kind || 'Report');
         if (kind.toUpperCase() === 'FIELD') kind = 'News';
@@ -423,6 +424,28 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
       }).join('') || '<div class="hl-note">No new reports in the last ' + CFG.claudiaFreshHours + ' hours. Claudia files here the moment something develops. <a href="' + esc(CFG.claudiaUrl) + '" style="text-decoration:underline">Earlier reports</a>.</div>');
       if (stamp) stamp.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     });
+  }
+
+  /* No Claudia reports yet: show outlet headlines, credited and linked, never as her writing. */
+  function paintHeadlines(el, stamp) {
+    var none = '<div class="hl-note">No new reports from Claudia in the last ' + CFG.claudiaFreshHours + ' hours. <a href="' + esc(CFG.claudiaUrl) + '" style="text-decoration:underline">Earlier reports</a>.</div>';
+    if (!SB_URL || !SB_KEY) { el.innerHTML = none; return; }
+    var now = Date.now();
+    fetch(SB_URL + '/rest/v1/808_news_feed_items?select=title,source_name,article_url,published_at&status=eq.published&category=eq.news' +
+      '&published_at=gte.' + encodeURIComponent(new Date(now - CFG.claudiaFreshHours * 3600e3).toISOString()) +
+      '&published_at=lte.' + encodeURIComponent(new Date(now).toISOString()) + '&order=published_at.desc&limit=' + CFG.claudiaCount,
+      { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('headlines ' + r.status); return r.json(); })
+      .then(function (items) {
+        items = items.filter(function (i) { return /^https:\/\//i.test(i.article_url); });
+        if (!items.length) { el.innerHTML = none; return; }
+        el.innerHTML = '<div class="hl-note">Latest Hawaii headlines from local outlets</div>' + items.map(function (i) {
+          var source = String(i.source_name || '').replace(/\s+—\s+Latest News$/i, '');
+          return '<a class="hl-row" href="' + esc(i.article_url) + '" target="_blank" rel="noopener noreferrer"><span class="hl-t">News</span><div>' + esc(i.title) +
+            '<small>' + esc(source) + ' · ' + esc(new Date(i.published_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) + '</small></div></a>';
+        }).join('');
+        if (stamp) stamp.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      }).catch(function () { el.innerHTML = none; });
   }
 
   /* ---------------- live sports: videos come from Scores & Live (news_streams) ---------------- */
