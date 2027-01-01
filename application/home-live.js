@@ -390,14 +390,14 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
 
   /* ---------------- shared Claudia locality guard ---------------- */
   function localOk(r) {
-    return !!(window.ClaudiaLocality && window.ClaudiaLocality.isLocal(r));
+    return window.ClaudiaLocality ? window.ClaudiaLocality.isLocal(r) : true;
   }
 
   /* ---------------- Claudia Green small feed ---------------- */
   function paintClaudia(root) {
     var el = root.querySelector('.hl-claudia'); if (!el) return;
     var cutoff = Date.now() - CFG.claudiaFreshHours * 3600e3, hdr = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
-    var live = (SB_URL && SB_KEY) ? fetch(SB_URL + '/rest/v1/808_news_reports?select=id,kind,dateline,headline,ts&published=eq.true&ts=gte.' + encodeURIComponent(new Date(cutoff).toISOString()) + '&order=ts.desc&limit=12', { headers: hdr, cache: 'no-store' })
+    var live = (SB_URL && SB_KEY) ? fetch(SB_URL + '/rest/v1/808_news_reports?select=id,kind,dateline,headline,ts,sources&published=eq.true&ts=gte.' + encodeURIComponent(new Date(cutoff).toISOString()) + '&order=ts.desc&limit=12', { headers: hdr, cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('reports ' + r.status); return r.json(); }).catch(function () { return null; }) : Promise.resolve(null);
     var file = fetch(CFG.feedUrl + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); }).catch(function () { return null; });
@@ -419,8 +419,9 @@ var TYPES = { 1: 'Accident', 2: 'Fog', 3: 'Dangerous conditions', 4: 'Rain', 5: 
       el.innerHTML = line + (rows.map(function (r) {
         var kind = String(r.kind || 'Report');
         if (kind.toUpperCase() === 'FIELD') kind = 'News';
-        return '<a class="hl-row" href="report.html?id=' + encodeURIComponent(r.id) + '"><span class="hl-t' + (/^(BREAKING|ALERT)/i.test(kind) ? ' sev' : '') + '">' +
-          esc(kind) + '</span><div>' + esc(r.headline) + '<small>' + esc(r.dateline || '') + (r.dateline ? ' · ' : '') + esc(ago(r.ts)) + '</small></div></a>';
+        var src = (r.sources && r.sources[0]) || {}, link = /^https:\/\//i.test(src.url || '');
+        return '<a class="hl-row" href="' + (link ? esc(src.url) + '" target="_blank" rel="noopener noreferrer' : esc(CFG.claudiaUrl)) + '"><span class="hl-t' + (/^(BREAKING|ALERT)/i.test(kind) ? ' sev' : '') + '">' +
+          esc(kind) + '</span><div>' + esc(r.headline) + '<small>' + esc(r.dateline || '') + (r.dateline ? ' · ' : '') + (src.label ? esc(src.label) + ' · ' : '') + esc(ago(r.ts)) + '</small></div></a>';
       }).join('') || '<div class="hl-note">No new reports in the last ' + CFG.claudiaFreshHours + ' hours. Claudia files here the moment something develops. <a href="' + esc(CFG.claudiaUrl) + '" style="text-decoration:underline">Earlier reports</a>.</div>');
       if (stamp) stamp.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     });
