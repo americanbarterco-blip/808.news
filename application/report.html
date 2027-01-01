@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Report | HI808.news</title>
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:760px;margin:auto;padding:28px 18px 80px;line-height:1.7}main h1{line-height:1.2}main a{color:#ff8a3d;font-weight:700;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="bar"><a href="/" class="logo"><span class="wm"><span><b>808</b>.news</span><small>CLAUDIA GREEN</small></span></a></div></div></header>
+<main id="report"><p>Loading…</p></main>
+<script src="/edition-config.js?v=20261208.4"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('id');
+  /* Without an id this address means "send a tip or report a problem". */
+  if (!id) { location.replace('/#/community'); return; }
+  var el = document.getElementById('report'), cfg = window.EDITION_CONFIG || {};
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function show(title, html) { el.innerHTML = '<h1>' + esc(title) + '</h1>' + html + '<p><a href="/live-wire.html">← All of Claudia’s reports</a></p>'; }
+  fetch(cfg.supabaseUrl + '/rest/v1/808_news_reports?select=headline,summary,dateline,ts,sources&published=eq.true&id=eq.' + encodeURIComponent(id),
+    { headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey }, cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rows) {
+      var r = rows[0];
+      if (!r) { show('Report not available', '<p>This report is no longer published.</p>'); return; }
+      document.title = r.headline + ' | HI808.news';
+      var links = (r.sources || []).filter(function (s) { return /^https:\/\//i.test(s.url || ''); }).map(function (s) {
+        return '<p><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Read the original at ' + esc(s.label || 'the source') + ' →</a></p>';
+      }).join('');
+      show(r.headline, '<p>' + esc(r.dateline || '') + ' · ' + esc(new Date(r.ts).toLocaleString()) + '</p><p>' + esc(r.summary) + '</p>' + links);
+    })
+    .catch(function () { show('Could not load this report', '<p>Check your connection and try again.</p>'); });
+})();
+</script>
+</body>
+</html>
